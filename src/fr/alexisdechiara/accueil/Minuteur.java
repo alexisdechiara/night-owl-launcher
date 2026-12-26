@@ -28,13 +28,19 @@ public final class Minuteur extends BroadcastReceiver {
     private static void jusqua(Context c, long fin) {
         AlarmManager a = c.getSystemService(AlarmManager.class);
         a.cancel(intention(c));
-        Prive.de(c).reglages().edit().putLong("minuteur", fin).apply();
+        Prive.de(c).reglages().edit().putLong("minuteur", fin).putLong("minuteurDebut", System.currentTimeMillis()).apply();
         if (fin > 0) a.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, fin, intention(c));
     }
 
     static long fin(Context c) {
         long f = Prive.de(c).reglages().getLong("minuteur", 0);
         return f > System.currentTimeMillis() ? f : 0;
+    }
+
+    /** Ce qui reste sur ce qui était prévu, de 1 à 0. Plein si le départ est inconnu. */
+    static float part(Context c) {
+        long f = fin(c), d = Prive.de(c).reglages().getLong("minuteurDebut", 0), t = System.currentTimeMillis();
+        return f == 0 ? 0 : d <= 0 || d > t ? 1 : (float) (f - t) / (f - d);
     }
 
     @Override public void onReceive(Context c, Intent i) {

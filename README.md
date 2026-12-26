@@ -60,7 +60,9 @@ It was designed for a Pixel C running LineageOS 22.2 (Android 15). This is a per
 - Eight languages: English, French, Spanish, Portuguese, Hindi, Indonesian, Russian and simplified Chinese. The app follows the tablet's language, and Android 13 or later lets you pick one for this app only. The translations were made by an AI and have not been reviewed by native speakers: corrections are welcome.
 - Four layouts, nine colour themes including Android's own, three text sizes.
 - A main colour that follows the theme, the day of the week (seven colours to choose) or the large image.
-- Shortcuts at the top of the screen: nineteen buttons to choose from, reordered by dragging.
+- Shortcuts at the top of the screen: twenty-four buttons to choose from, reordered by dragging.
+- Two double buttons with a bubble: “Twitch live” stacks the previews of the channels you added that are live, and “End of the evening” shows the time left before the sleep timer pauses the video, with the episodes that still fit in it. When the platform doesn't give the length of the video, only the time left is shown.
+- Three more of them: “Pick up again” stacks the posters of unfinished titles, with the time left in each; “Battery” says when it will be empty and whether it lasts until the end of the movie (Android 12 or later, when Android gives an estimate); “My week” shows the time watched over the last seven evenings. That count needs playback tracking, stops in private mode and stays on the tablet, encrypted with the history.
 - The apps pinned to the bottom bar.
 - The order, name and visibility of each row, the shape and size of the logos, the texts shown.
 - A status page for services: app installed, catalog received, playback tracking on.

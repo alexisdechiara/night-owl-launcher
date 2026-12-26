@@ -60,7 +60,9 @@ Foi criado para um Pixel C com LineageOS 22.2 (Android 15). É um projeto pessoa
 - Oito idiomas: inglês, francês, espanhol, português, hindi, indonésio, russo e chinês simplificado. O app segue o idioma do tablet, e o Android 13 ou mais recente permite escolher um só para este app. As traduções foram feitas por uma IA e não foram revisadas por falantes nativos: correções são bem-vindas.
 - Quatro layouts, nove temas de cor, incluindo o do Android, e três tamanhos de texto.
 - Uma cor principal que segue o tema, o dia da semana (sete cores à escolha) ou a imagem grande.
-- Os atalhos no topo da tela: dezenove botões à escolha, reordenados arrastando.
+- Os atalhos no topo da tela: vinte e quatro botões à escolha, reordenados arrastando.
+- Dois botões duplos com um balão: “Twitch ao vivo” empilha as imagens dos canais adicionados que estão ao vivo, e “Fim da noite” mostra o tempo até a pausa do timer, com os episódios que ainda cabem. Quando a plataforma não informa a duração do vídeo, só o tempo restante aparece.
+- Outros três do mesmo tipo: “Para retomar” empilha os pôsteres dos títulos não terminados, com o tempo que falta em cada um; “Bateria” diz quando ela vai acabar e se dura até o fim do filme (Android 12 ou mais recente, quando o Android dá uma estimativa); “Minha semana” mostra o tempo assistido nas últimas sete noites. Essa contagem precisa do acompanhamento da reprodução, para no modo privado e fica no tablet, criptografada com o histórico.
 - Os apps fixados na barra de baixo.
 - A ordem, o nome e a visibilidade de cada fileira, a forma e o tamanho dos logos, os textos mostrados.
 - Uma página de status dos serviços: app instalado, catálogo recebido, acompanhamento da reprodução ativado.

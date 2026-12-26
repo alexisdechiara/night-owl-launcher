@@ -25,6 +25,8 @@ public final class Suivi extends NotificationListenerService {
     private String dernier = "", dernierNote = "";
     /** Vrai si la lecture en cours a été vue en mode privé : elle ne sera pas notée après. */
     private boolean discrete;
+    /** Quand la lecture a été vue la dernière fois, pour compter le temps regardé. 0 si rien ne jouait. */
+    private long vueA;
     private static volatile Suivi ici;
     /** Le titre ouvert depuis l'accueil, noté dans « Reprendre » seulement si sa lecture commence. */
     private Titre attendu;
@@ -85,6 +87,7 @@ public final class Suivi extends NotificationListenerService {
         List<MediaController> l;
         try { l = getSystemService(MediaSessionManager.class).getActiveSessions(nom(this)); } catch (SecurityException e) { Presence.arreter(this); return; }
         Presence.voir(this, l);
+        Titre regarde = null; // la première lecture suffit : deux à la fois ne comptent pas double
         for (MediaController m : l) {
             Plat p = Plat.duPaquet(m.getPackageName());
             if (p == null || !p.suivi) continue;
@@ -106,6 +109,7 @@ public final class Suivi extends NotificationListenerService {
             long position = Presence.position(e), duree = d == null ? 0 : d.getLong(MediaMetadata.METADATA_KEY_DURATION);
             if (!lecture.equals(dernier)) { dernier = lecture; dernierNote = ""; discrete = prive.mode(); }
             if (discrete || prive.mode()) continue;
+            if (regarde == null) regarde = t;
             if (Series.inconnue(t) && !prive.exclu(t.id)) {
                 String nom = Ecran.serie(t.id);
                 if (!nom.isEmpty()) Series.nommer(prive, t, nom, b, Suivi::maintenant);
@@ -120,6 +124,10 @@ public final class Suivi extends NotificationListenerService {
             if (lu != null && !transmis.isEmpty() && !prive.exclu(t.id)) prive.oublier(local(p, transmis), t.id);
             if (Series.inconnue(t) && !prive.exclu(t.id)) Series.garder(prive.dossier(), t.id, image);
         }
+        long maintenant = android.os.SystemClock.elapsedRealtime(), ecart = maintenant - vueA;
+        // Plus long que deux tours, on ne sait pas ce qui s'est passé entre-temps.
+        if (regarde != null && vueA > 0 && ecart <= 125_000) prive.regarde(regarde, ecart);
+        vueA = regarde == null ? 0 : maintenant;
     }
 
     /** Vrai si la plateforme donne l'épisode comme titre et la série à côté. */

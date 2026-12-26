@@ -36,6 +36,7 @@ final class Prive {
     private final AtomicFile fichier;
     private final SharedPreferences reglages;
     final List<Titre> vus = new ArrayList<>(), liste = new ArrayList<>();
+    final Semaine semaine = new Semaine();
     private final Set<String> jamais = new HashSet<>();
     /** « plateforme:empreinte de l'image » vers la série que tu as nommée (voir Series). */
     private final Map<String, Titre> series = new LinkedHashMap<>();
@@ -89,6 +90,7 @@ final class Prive {
         JSONObject c = o.optJSONObject("corriges"), e = o.optJSONObject("numeros");
         if (c != null) for (Iterator<String> i = c.keys(); i.hasNext();) { String k = i.next(); corriges.putIfAbsent(k, Titre.de(c.getJSONObject(k))); }
         if (e != null) for (Iterator<String> i = e.keys(); i.hasNext();) { String k = i.next(); numeros.putIfAbsent(k, e.getString(k)); }
+        semaine.lire(o.optJSONArray("semaine"));
         dernierLancement = Math.max(dernierLancement, o.optLong("dernier"));
     }
 
@@ -105,7 +107,7 @@ final class Prive {
             for (Map.Entry<String, Titre> e : series.entrySet()) n.put(e.getKey(), e.getValue().json());
             JSONObject c = new JSONObject();
             for (Map.Entry<String, Titre> e : corriges.entrySet()) c.put(e.getKey(), e.getValue().json());
-            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("series", n).put("corriges", c).put("numeros", new JSONObject(numeros)).put("dernier", dernierLancement)
+            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("series", n).put("corriges", c).put("numeros", new JSONObject(numeros)).put("semaine", semaine.json()).put("dernier", dernierLancement)
                 .toString().getBytes(StandardCharsets.UTF_8));
             s = fichier.startWrite();
             s.write(d);
@@ -201,6 +203,13 @@ final class Prive {
         if (System.currentTimeMillis() - ecrit > 55_000) ecrire();
     }
 
+    /** Ajoute du temps regardé à la soirée en cours. Écrit au plus une fois par minute. */
+    synchronized void regarde(Titre t, long ms) {
+        if (mode() || jamais.contains(t.id)) return;
+        semaine.ajouter(Semaine.soir(java.time.LocalDateTime.now()), t.id, t.titre(), t.plat, ms);
+        if (System.currentTimeMillis() - ecrit > 55_000) ecrire();
+    }
+
     // ---- Tes corrections, qui passent avant ce que l'accueil détecte
 
     private static String parNom(String plat, String nom) { return plat + "=" + Affiches.normal(nom); }
@@ -253,8 +262,8 @@ final class Prive {
         ecrire();
     }
 
-    /** Vide l'historique. « Ma liste », les titres exclus et tes corrections restent. */
-    synchronized void viderHistorique() { vus.clear(); ecrire(); }
+    /** Vide l'historique et le temps regardé. « Ma liste », les titres exclus et tes corrections restent. */
+    synchronized void viderHistorique() { vus.clear(); semaine.vider(); ecrire(); }
 
     /** Une correction faite à la main : elle vaut aussi quand la même chose sera détectée de nouveau. */
     synchronized void corriger(Titre ancien, Titre nom) {
@@ -276,7 +285,11 @@ final class Prive {
     /** Retire de « Reprendre » une entrée remplacée par une autre. */
     synchronized void oublier(String id, String remplacant) {
         int i = id.equals(remplacant) ? -1 : place(vus, id);
-        if (i >= 0) { vus.remove(i); ecrire(); }
+        if (i < 0) return;
+        Titre a = vus.remove(i);
+        int j = place(vus, remplacant);
+        if (j >= 0) semaine.renommer(id, a.plat, remplacant, vus.get(j).titre());
+        ecrire();
     }
 
     File dossier() { return fichier.getBaseFile().getParentFile(); }
@@ -294,6 +307,7 @@ final class Prive {
     synchronized void nommer(Titre ancien, Titre nom) {
         if (Series.inconnue(ancien)) series.put(ancien.plat + ":" + Series.empreinteDe(ancien.id), nom);
         for (Map.Entry<String, Titre> e : series.entrySet()) if (e.getValue().id.equals(ancien.id) && e.getValue().plat.equals(ancien.plat)) e.setValue(nom);
+        semaine.renommer(ancien.id, ancien.plat, nom.id, nom.titre());
         for (List<Titre> l : Arrays.asList(vus, liste)) {
             int i = place(l, ancien.id);
             if (i < 0) continue;
@@ -318,12 +332,13 @@ final class Prive {
     synchronized void retirer(Titre t, boolean pourToujours) {
         int i = place(vus, t.id);
         if (i >= 0) vus.remove(i);
+        semaine.retirer(t.id, t.plat);
         if (pourToujours) jamais.add(t.id);
         ecrire();
     }
 
     synchronized void toutEffacer() {
-        vus.clear(); liste.clear(); jamais.clear(); series.clear(); corriges.clear(); numeros.clear(); Series.menage(dossier(), new ArrayList<>()); dernierLancement = 0; illisible = false;
+        vus.clear(); semaine.vider(); liste.clear(); jamais.clear(); series.clear(); corriges.clear(); numeros.clear(); Series.menage(dossier(), new ArrayList<>()); dernierLancement = 0; illisible = false;
         fichier.delete();
         new File(fichier.getBaseFile().getPath() + ".perdu").delete();
     }
