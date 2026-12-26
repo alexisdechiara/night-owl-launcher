@@ -53,6 +53,7 @@ Aplikasi ini dirancang untuk Pixel C dengan LineageOS 22.2 (Android 15). Ini pro
 - Crunchyroll dan Prime Video tidak memberikan nama serial: jika kamu mengizinkan, layar utama membacanya di pemutar mereka.
 - Netflix tidak memberi tahu serial mana yang diputar. Dengan izin yang sama, layar utama membaca namanya di halaman detail atau tombol putar, lalu mengenali serial dari gambarnya. Tanpa izin itu, kamu bisa mengetik namanya sekali saja.
 - Ikon mata di kanan atas membuka pengaturan riwayat, dalam versi beta. Ikonnya berwarna saat judul dicatat dan dicoret dalam mode privat: riwayat disembunyikan dan tidak ada yang dicatat.
+- Panel yang sama menampilkan riwayat: posisi terakhirmu, serta nama, gambar, dan episode yang bisa kamu koreksi. Koreksi diingat saat judul itu muncul lagi.
 
 **Menyesuaikan**
 

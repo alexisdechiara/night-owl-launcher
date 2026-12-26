@@ -627,9 +627,9 @@
     <string name="arrete_sur">%2$s में से %1$s पर रोका गया</string>
     <string name="modifier_court">बदलें</string>
     <string name="modifier_titre">%1$s बदलें</string>
-    <string name="aujourdhui_a">आज %1$s बजे</string>
-    <string name="hier_a">कल %1$s बजे</string>
-    <string name="le_a">%1$s को %2$s बजे</string>
+    <string name="aujourdhui_a">आज %1$s</string>
+    <string name="hier_a">कल %1$s</string>
+    <string name="le_a">%1$s को %2$s</string>
     <string name="nom_donner">नाम दें</string>
     <string name="nom_changer">नाम बदलें</string>
     <string name="nom_changer_texte">यह टाइटल जब भी दोबारा आएगा, आपका सुधार इस्तेमाल होगा।</string>

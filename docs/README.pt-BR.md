@@ -53,6 +53,7 @@ Foi criado para um Pixel C com LineageOS 22.2 (Android 15). É um projeto pessoa
 - Crunchyroll e Prime Video não informam o nome da série: se você permitir, a tela inicial o lê no player deles.
 - A Netflix não diz qual série está passando. Com a mesma permissão, a tela inicial lê o nome na página do título ou no botão de reprodução e depois reconhece a série pela imagem. Sem ela, você pode digitar o nome uma única vez.
 - O olho no canto superior direito abre as configurações do histórico, em beta. Ele fica colorido quando os títulos são registrados e riscado no modo privado: o histórico fica então oculto e nada é registrado.
+- O mesmo painel mostra o histórico: onde você parou, com nome, imagem e episódio que você pode corrigir. As correções são lembradas quando o título volta.
 
 **Personalizar**
 

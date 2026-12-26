@@ -53,6 +53,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - Crunchyroll et Prime Video ne transmettent pas le nom de la série : si tu l'autorises, l'accueil le lit dans leur lecteur vidéo.
 - Netflix ne dit pas quelle série passe. Avec la même autorisation, l'accueil lit son nom sur la fiche ou le bouton de lecture, puis la reconnaît à son image. Sans elle, tu peux écrire le nom une fois.
 - L'œil en haut à droite ouvre les réglages des titres à reprendre, en bêta. Il est coloré quand les titres sont notés, barré en mode privé : l'historique est alors caché et rien n'est noté.
+- Le même panneau montre l'historique : où tu t'es arrêté, avec un nom, une image et un épisode modifiables. Les corrections sont retenues quand le titre revient.
 
 **Personnaliser**
 
