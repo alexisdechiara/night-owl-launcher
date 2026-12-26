@@ -337,7 +337,7 @@ final class Catalogue {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         try {
             h.setConnectTimeout(12000); h.setReadTimeout(40000);
-            h.setRequestProperty("User-Agent", "NightOwlLauncher/2.0 (+https://github.com/alexisdechiara/night-owl-launcher)");
+            h.setRequestProperty("User-Agent", "NightOwlLauncher/1.0 (+https://github.com/alexisdechiara/night-owl-launcher)");
             if (corps != null) {
                 h.setRequestProperty("Accept", attendu);
                 h.setRequestProperty("Content-Type", type);
