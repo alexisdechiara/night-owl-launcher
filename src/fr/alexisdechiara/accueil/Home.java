@@ -964,7 +964,8 @@ public final class Home extends Activity {
     private Titre aOuvrir;
 
     private void ouvrir(Plat p, Titre t) {
-        prive.noter(t, null);
+        // Un titre ouvert n'est pas forcément lu : s'il peut voir la lecture, c'est Suivi qui le notera.
+        if (!Suivi.attendre(p, t)) prive.noter(t, null);
         finVue = 0; choisiMain = false;
         if (!p.ouvrir(this, t)) dire(Mots.de(R.string.lien_introuvable, t.titre(), p.nom));
     }

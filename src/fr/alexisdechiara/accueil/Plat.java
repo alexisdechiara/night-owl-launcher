@@ -128,7 +128,10 @@ final class Plat {
         if (p == null) return false;
         if (Site.est(p)) return Site.ouvrir(c, p);
         if (t != null) for (String a : adresses(t)) try {
-            c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(a)).setPackage(p).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(a)).setPackage(p).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            // Déjà ouverte, Disney+ ignore un lien de lecture et reste sur le titre d'avant : elle repart de zéro.
+            if (cle.equals("disney") && a.contains("/play/")) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            c.startActivity(i);
             return true;
         } catch (ActivityNotFoundException | SecurityException e) { /* l'appli ne connaît pas cette adresse : la suivante, puis l'appli seule */ }
         c.startActivity(c.getPackageManager().getLaunchIntentForPackage(p));

@@ -9,6 +9,7 @@ import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.service.notification.NotificationListenerService;
 import java.util.List;
@@ -25,6 +26,12 @@ public final class Suivi extends NotificationListenerService {
     /** Vrai si la lecture en cours a été vue en mode privé : elle ne sera pas notée après. */
     private boolean discrete;
     private static volatile Suivi ici;
+    /** Le titre ouvert depuis l'accueil, noté dans « Reprendre » seulement si sa lecture commence. */
+    private Titre attendu;
+    private long attenduA;
+    /** La dernière lecture vue avant de l'ouvrir : si elle continue, le titre n'a pas démarré. */
+    private String avant = "";
+    private static final long ATTENTE = 10 * 60_000;
     private final Runnable tour = new Runnable() {
         @Override public void run() { regarder(); h.postDelayed(this, Presence.active(Prive.de(Suivi.this).reglages()) ? 15_000 : 60_000); }
     };
@@ -44,6 +51,24 @@ public final class Suivi extends NotificationListenerService {
 
     /** Regarde tout de suite, sans attendre le prochain tour. */
     static void maintenant() { Suivi s = ici; if (s != null) { s.h.removeCallbacks(s.tour); s.h.post(s.tour); } }
+
+    /** Attend la lecture de ce titre pour le noter. Faux si la lecture ne peut pas être vue : à l'appelant de le noter. */
+    static boolean attendre(Plat p, Titre t) {
+        Suivi s = ici;
+        if (s == null || !p.suivi) return false;
+        s.attendu = Prive.de(s).mode() ? null : t;
+        s.attenduA = SystemClock.elapsedRealtime();
+        s.avant = s.dernier;
+        return true;
+    }
+
+    /** Vrai si cette lecture est celle du titre attendu. Les plateformes ne donnent souvent que l'épisode, sans le nom de la série. */
+    private boolean estAttendu(Plat p, String a, String b, String lecture) {
+        if (attendu == null || !attendu.plat.equals(p.cle)) return false;
+        if (SystemClock.elapsedRealtime() - attenduA > ATTENTE) { attendu = null; return false; }
+        if (correspond(attendu, a, b)) return true;
+        return !lecture.equals(avant) && (a.isEmpty() || attendu.serie && (Series.sansNom(a, b) || Series.episode(a)));
+    }
 
     /** Met en pause tout ce qui joue, si l'accès a été donné. */
     static void pause() {
@@ -69,13 +94,14 @@ public final class Suivi extends NotificationListenerService {
             String transmis = titre(d), a = transmis, b = info(d);
             Ecran.Lu lu = Ecran.pour(p, a);
             if (lu != null) { a = lu.episode; b = lu.serie; }
+            // Le nom lu à l'écran arrive après le titre transmis : ce n'est pas une nouvelle lecture pour autant.
+            String lecture = p.cle + (transmis.isEmpty() ? a + b : transmis + info(d));
+            if (estAttendu(p, a, b, lecture)) { prive.noter(attendu, null); attendu = null; }
             Bitmap image = image(d);
             // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
             if (a.isEmpty() || Series.sansNom(a, b) && image == null) continue;
             Titre trouve = trouver(p, a, b, image), t = prive.corrige(trouve);
             long position = Presence.position(e), duree = d == null ? 0 : d.getLong(MediaMetadata.METADATA_KEY_DURATION);
-            // Le nom lu à l'écran arrive après le titre transmis : ce n'est pas une nouvelle lecture pour autant.
-            String lecture = p.cle + (transmis.isEmpty() ? a + b : transmis + info(d));
             if (!lecture.equals(dernier)) { dernier = lecture; dernierNote = ""; discrete = prive.mode(); }
             if (discrete || prive.mode()) continue;
             if (Series.inconnue(t) && !prive.exclu(t.id)) {
