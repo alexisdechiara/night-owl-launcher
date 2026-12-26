@@ -116,6 +116,7 @@ final class Plat {
     boolean ouvrir(Context c, Titre t) {
         String p = installe(c);
         if (p == null) return false;
+        Ecran.lancer(t);
         if (Site.est(p)) return Site.ouvrir(c, p);
         String a = t == null ? null : adresse(t);
         if (a != null) try {

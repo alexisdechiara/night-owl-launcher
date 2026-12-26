@@ -70,6 +70,8 @@ public final class Suivi extends NotificationListenerService {
             Ecran.Lu lu = Ecran.pour(p, a);
             if (lu != null) { a = lu.episode; b = lu.serie; }
             Bitmap image = image(d);
+            // Un film Crunchyroll porte deux fois le même nom, comme série et comme épisode.
+            if (normal(a).equals(normal(b))) b = "";
             // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
             if (a.isEmpty() || Series.sansNom(a, b) && image == null) continue;
             Titre trouve = trouver(p, a, b, image), t = prive.corrige(trouve);
@@ -82,7 +84,7 @@ public final class Suivi extends NotificationListenerService {
                 String nom = Ecran.serie(t.id);
                 if (!nom.isEmpty()) Series.nommer(prive, t, nom, b, Suivi::maintenant);
             }
-            String brut = Series.episode(b) || lu == null && !parEpisode(trouve, b) ? b : a;
+            String brut = b.isEmpty() || Series.episode(b) || lu == null && !parEpisode(trouve, b) ? b : a;
             String numero = prive.numero(t, brut, Series.corriger(t, brut, Suivi::maintenant));
             // Noté une deuxième fois si la série vient d'être nommée, ou son numéro corrigé.
             if ((t.id + numero).equals(dernierNote)) { prive.avancer(t, position, duree); continue; }

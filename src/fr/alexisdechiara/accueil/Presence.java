@@ -137,6 +137,7 @@ final class Presence {
         String a = Suivi.titre(d), b = Suivi.info(d);
         Ecran.Lu lu = p.suivi ? Ecran.pour(p, a) : null;
         if (lu != null) { a = lu.episode; b = lu.serie; }
+        if (Suivi.normal(a).equals(Suivi.normal(b))) b = "";
         String nom = nom(s, p, paquet);
         if (a.isEmpty()) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         if (!p.suivi) return new Affichage.Brute(paquet, p.cle, nom, a, b, "");
@@ -144,7 +145,7 @@ final class Presence {
         if (prive.exclu(x.id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         // Série pas encore nommée : l'épisode est tout ce qu'on sait, et le chercher donnerait l'affiche d'autre chose.
         if (Series.sansNom(a, b) && (Suivi.image(d) == null || !x.serie) || Series.inconnue(x)) return new Affichage.Brute(paquet, p.cle, nom, a, Series.numero(b), "");
-        String id = x.id, brut = Series.episode(b) || lu == null && !Suivi.parEpisode(trouve, b) ? b : a;
+        String id = x.id, brut = b.isEmpty() || Series.episode(b) || lu == null && !Suivi.parEpisode(trouve, b) ? b : a;
         SharedPreferences r = prive.reglages();
         // Le nom n'est cherché en ligne que si son affiche doit partir sur Discord.
         if (affiche(id).isEmpty() && r.getBoolean("discordTitre", true) && Affichage.image(r) == Affichage.AFFICHE) id = Affiches.identifiant(x.titre(), Suivi::maintenant);
