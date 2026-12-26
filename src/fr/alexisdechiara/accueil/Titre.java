@@ -9,6 +9,9 @@ final class Titre {
     String id = "", nom = "", nomFr = "", plat = "", annee = "", desc = "", lien = "", episode = "";
     /** L'épisode tel que la plateforme l'a donné, avant toute correction. */
     String brut = "";
+    /** Les adresses de la lecture et de la fiche dans la plateforme (voir Liens), et quand elles ont été trouvées. Vides si inconnues. */
+    String lecture = "", page = "";
+    long lie;
     boolean serie;
     int minutes;
     double note;
@@ -17,6 +20,13 @@ final class Titre {
     long vu, position, duree;
 
     String titre() { return Series.inconnue(this) ? Mots.de(R.string.serie_a_nommer) : nomFr.isEmpty() ? nom : nomFr; }
+
+    boolean direct() { return !lien.isEmpty() || !lecture.isEmpty() || !page.isEmpty(); }
+
+    /** Une adresse peut changer : elle est redemandée au bout d'un mois. */
+    boolean aLier() { return lecture.isEmpty() && page.isEmpty() || System.currentTimeMillis() - lie > 30 * 86_400_000L; }
+
+    void lier(String lecture, String page, long quand) { this.lecture = lecture; this.page = page; lie = quand; }
 
     JSONObject json() {
         JSONObject o = new JSONObject();
@@ -27,6 +37,7 @@ final class Titre {
                 .put("desc", desc).put("lien", lien).put("episode", episode).put("serie", serie)
                 .put("minutes", minutes).put("note", note).put("genres", g).put("vu", vu);
             if (!brut.isEmpty()) o.put("brut", brut);
+            if (lie > 0) o.put("lecture", lecture).put("page", page).put("lie", lie);
             if (position > 0) o.put("position", position).put("duree", duree);
         } catch (org.json.JSONException e) { throw new IllegalStateException(e); }
         return o;
@@ -39,6 +50,7 @@ final class Titre {
         t.lien = o.optString("lien"); t.episode = o.optString("episode"); t.serie = o.optBoolean("serie");
         t.minutes = o.optInt("minutes"); t.note = o.optDouble("note", 0); t.vu = o.optLong("vu");
         t.brut = o.optString("brut"); t.position = o.optLong("position"); t.duree = o.optLong("duree");
+        t.lier(o.optString("lecture"), o.optString("page"), o.optLong("lie"));
         JSONArray g = o.optJSONArray("genres");
         t.genres = new String[g == null ? 0 : g.length()];
         for (int i = 0; i < t.genres.length; i++) t.genres[i] = g.optString(i);

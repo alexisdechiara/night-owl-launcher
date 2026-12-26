@@ -26,13 +26,15 @@ import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Tendances par plateforme (catalogue public), puis titres dans la langue affichée et liens directs (Wikidata). */
+/** Tendances par plateforme (catalogue public), titres dans la langue affichée (Wikidata) et liens directs (JustWatch, puis Wikidata). */
 final class Catalogue {
     private static final String FRANCE = "https://5cfe2edf73d5-omnicatalogs.baby-beamup.club/";
     private static final String BASE = "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/";
     private static final long FRAIS = 12 * 3600_000L, RESSAI = 3 * 60_000L;
     private static Catalogue seul;
     private final ExecutorService fil = Executors.newSingleThreadExecutor();
+    /** À part : un titre touché n'attend pas la fin d'un long rafraîchissement. */
+    private final ExecutorService filLien = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final AtomicFile fichier, fiches;
     private volatile Map<String, List<Titre>> parPlat = new HashMap<>();
@@ -41,7 +43,7 @@ final class Catalogue {
     /** Celle des noms et des descriptions gardés ici. */
     private final String langue = Mots.langue();
     /** Dernière réception et dernier essai de chaque plateforme. */
-    private final Map<String, Long> dates = new java.util.concurrent.ConcurrentHashMap<>(), essais = new HashMap<>();
+    private final Map<String, Long> dates = new java.util.concurrent.ConcurrentHashMap<>(), essais = new HashMap<>(), essaisLiens = new HashMap<>();
     private long dernierWiki;
     /** Les plateformes dont la dernière demande de catalogue a échoué. */
     final Set<String> echecs = java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -97,6 +99,7 @@ final class Catalogue {
             if (tendances(false)) ui.post(fini);
             long t = System.currentTimeMillis();
             if (t - dernierWiki > RESSAI && fiches()) ui.post(fini);
+            if (liens()) ui.post(fini);
         });
     }
 
@@ -234,6 +237,64 @@ final class Catalogue {
         } catch (Exception e) { Log.w("Accueil", "Wikidata : " + e.getMessage()); return false; }
     }
 
+    /** Deux demandes par plateforme, pour tous ses titres à la fois, et seulement s'il en manque. Les liens trouvés sont gardés dans fiches.json. */
+    private boolean liens() {
+        boolean bien = false;
+        for (Plat p : Plat.TOUTES) {
+            if (p.catalogue == null || p.installe(contexte) == null) continue;
+            long t = System.currentTimeMillis();
+            if (t - essaisLiens.getOrDefault(p.cle, 0L) < FRAIS) continue;
+            try {
+                for (boolean serie : new boolean[] {false, true}) {
+                    boolean manque = false;
+                    for (Titre x : de(p)) manque |= x.serie == serie && x.id.matches("tt\\d+") && x.aLier();
+                    if (!manque) continue;
+                    essaisLiens.put(p.cle, t);
+                    Map<String, Liens.Lien> l = Liens.tendances(p, serie);
+                    for (Titre x : de(p)) { Liens.Lien y = x.serie == serie ? l.get(x.id) : null; if (y != null) { garder(x, y); bien = true; } }
+                }
+            } catch (Exception e) { essaisLiens.put(p.cle, t - FRAIS + 5 * 60_000L); Log.w("Accueil", "liens " + p.nom + " : " + e.getMessage()); }
+        }
+        if (bien) { enregistrer(); try { ecrire(fiches, wiki); } catch (IOException e) { Log.w("Accueil", "liens non écrits", e); } }
+        return bien;
+    }
+
+    /** Sur le fil du catalogue seulement. */
+    private void garder(Titre t, Liens.Lien l) throws org.json.JSONException {
+        long m = System.currentTimeMillis();
+        if (!wiki.has(t.id)) wiki.put(t.id, new JSONObject());
+        wiki.getJSONObject(t.id).put("j." + t.plat, new JSONObject().put("lecture", l.lecture).put("page", l.page).put("lie", m));
+        t.lier(l.lecture, l.page, m);
+    }
+
+    /**
+     * Cherche le lien d'un titre touché qui n'en a pas, ou plus de récent. fini est appelé une fois, au plus tard après le délai.
+     * Celui d'un titre hors des tendances n'est pas écrit ici, ce serait un historique en clair : il est gardé, chiffré, avec le titre (voir Prive).
+     */
+    void lier(Titre t, long delai, Runnable fini) {
+        Plat p = Plat.de(t.plat);
+        if (p == null || p.catalogue == null || Series.inconnue(t) || !t.aLier()) { fini.run(); return; }
+        boolean[] dit = new boolean[1];
+        Runnable une = () -> { if (!dit[0]) { dit[0] = true; fini.run(); } };
+        ui.postDelayed(une, delai);
+        filLien.execute(() -> {
+            Liens.Lien l = null;
+            try { l = Liens.chercher(p, t); } catch (Exception e) { Log.w("Accueil", "lien : " + e.getClass().getSimpleName()); /* sans le titre, pour ne pas l'écrire dans le journal */ }
+            Liens.Lien r = l;
+            ui.post(() -> {
+                if (r != null) {
+                    t.lier(r.lecture, r.page, System.currentTimeMillis());
+                    Prive.de(contexte).lier(t);
+                    fil.execute(() -> {
+                        try { for (Titre x : de(p)) if (x.id.equals(t.id)) { garder(x, r); ecrire(fiches, wiki); } }
+                        catch (Exception e) { Log.w("Accueil", "lien non écrit : " + e.getClass().getSimpleName()); }
+                    });
+                }
+                une.run();
+            });
+        });
+    }
+
     private void appliquer(Titre t) {
         JSONObject f = wiki.optJSONObject(t.id);
         if (f == null) return;
@@ -241,6 +302,8 @@ final class Catalogue {
         if (t.desc.isEmpty()) t.desc = f.optString("d");
         if (t.annee.isEmpty()) t.annee = f.optString("y");
         if (t.minutes == 0 && f.optInt("m") >= 5) t.minutes = f.optInt("m");
+        JSONObject j = f.optJSONObject("j." + t.plat);
+        if (j != null) t.lier(j.optString("lecture"), j.optString("page"), j.optLong("lie"));
         switch (t.plat) {
             case "netflix": t.lien = f.optString("n"); break;
             case "disney": t.lien = f.optString(t.serie ? "ds" : "df"); break;
@@ -268,14 +331,16 @@ final class Catalogue {
         catch (IOException e) { f.failWrite(s); throw e; }
     }
 
-    static String lire(String url, String corps) throws IOException {
+    static String lire(String url, String corps) throws IOException { return lire(url, corps, "application/x-www-form-urlencoded", "application/sparql-results+json"); }
+
+    static String lire(String url, String corps, String type, String attendu) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         try {
             h.setConnectTimeout(12000); h.setReadTimeout(40000);
             h.setRequestProperty("User-Agent", "NightOwlLauncher/2.0 (+https://github.com/alexisdechiara/night-owl-launcher)");
             if (corps != null) {
-                h.setRequestProperty("Accept", "application/sparql-results+json");
-                h.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+                h.setRequestProperty("Accept", attendu);
+                h.setRequestProperty("Content-Type", type);
                 h.setDoOutput(true);
                 try (OutputStream o = h.getOutputStream()) { o.write(corps.getBytes(StandardCharsets.UTF_8)); }
             }

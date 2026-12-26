@@ -164,6 +164,8 @@
         <item quantity="other">opened %1$d days ago</item>
     </plurals>
     <string name="lien_introuvable">No direct link found. Search for “%1$s” in %2$s.</string>
+    <string name="ouverture">Opening “%1$s”…</string>
+    <string name="details_voir">View details</string>
     <string name="batterie_pourcent">%1$d%%</string>
     <string name="batterie_charge">%1$d%%, charging</string>
     <string name="pause_a">Pause at %1$s</string>

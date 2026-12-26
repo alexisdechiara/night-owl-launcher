@@ -355,7 +355,7 @@ final class Perso extends FrameLayout {
     private void sectionFilms(LinearLayout p) {
         Context c = home;
         titre(p, Mots.de(R.string.films_series));
-        choix(p, Mots.de(R.string.toucher_film), new String[] {Mots.de(R.string.voir_fiche), Mots.de(R.string.le_lancer)}, new String[] {"fiche", "lancer"}, r.getBoolean("direct", false) ? 1 : 0, i -> r.edit().putBoolean("direct", i == 1));
+        choix(p, Mots.de(R.string.toucher_film), new String[] {Mots.de(R.string.voir_fiche), Mots.de(R.string.le_lancer)}, new String[] {"fiche", "lancer"}, r.getBoolean("direct", true) ? 1 : 0, i -> r.edit().putBoolean("direct", i == 1));
         choix(p, Mots.de(R.string.format), new String[] {Mots.de(R.string.paysage), Mots.de(R.string.affiche)}, new String[] {"paysage", "portrait"}, r.getString("format", "").equals("affiche") ? 1 : 0, i -> r.edit().putString("format", i == 1 ? "affiche" : "paysage"));
         choix(p, Mots.de(R.string.taille), new String[] {Mots.de(R.string.petite), Mots.de(R.string.moyenne), Mots.de(R.string.grande)}, new String[] {"carte0", "carte1", "carte2"}, r.getInt("carte", 1), i -> r.edit().putInt("carte", i));
     }
@@ -510,7 +510,7 @@ final class Perso extends FrameLayout {
             if (x.installe(c) == null && !x.ajoutee() && !retirees.contains(x.cle)) absentes.add(x);
             if (!ici.contains(x)) continue;
             int n = k.de(x).size(), d = 0;
-            for (Titre t : k.de(x)) if (!t.lien.isEmpty()) d++;
+            for (Titre t : k.de(x)) if (t.direct()) d++;
             String s = x.catalogue == null ? Mots.de(R.string.installee_simple)
                 : k.echecs.contains(x.cle) ? Mots.de(R.string.installee_injoignable)
                 : n == 0 ? Mots.de(R.string.installee_attente)

@@ -184,7 +184,7 @@ public final class Home extends Activity {
         h.postDelayed(proposer, 1200);
     }
 
-    @Override protected void onPause() { super.onPause(); apercu = false; h.removeCallbacks(horloge); h.removeCallbacks(proposer); fermerBulle();
+    @Override protected void onPause() { super.onPause(); apercu = false; aOuvrir = null; h.removeCallbacks(horloge); h.removeCallbacks(proposer); fermerBulle();
         // Écran éteint, personne ne regarde : inutile de rester en ligne sur Discord.
         Discord.suivreAmis(this, false, getSystemService(android.os.PowerManager.class).isInteractive() ? 60_000 : 0);
     }
@@ -491,7 +491,7 @@ public final class Home extends Activity {
             if (!t.isEmpty()) { noms.add(e.getValue()); cles.add(c); l.add(t); }
         }
         StringBuilder s = new StringBuilder();
-        for (int i = 0; i < noms.size(); i++) { s.append(noms.get(i)); for (Titre t : l.get(i)) s.append(t.id).append(t.titre()).append(t.episode).append(t.lien).append(t.minutes); }
+        for (int i = 0; i < noms.size(); i++) { s.append(noms.get(i)); for (Titre t : l.get(i)) s.append(t.id).append(t.titre()).append(t.episode).append(t.lien).append(t.lecture).append(t.page).append(t.minutes); }
         String v = voulue();
         if (v.equals("derniere")) poser(visibles(prive.vus).get(0), v);
         else if (!v.isEmpty()) decor(v);
@@ -708,7 +708,7 @@ public final class Home extends Activity {
         if (reglages.getBoolean("tags", true)) c.addView(d, Ui.lp(this, Ui.W, Ui.W, 0, ecrits ? 6 : 9));
         c.setFocusable(true);
         c.setContentDescription(t.titre() + ", " + nom(p) + ", " + sous);
-        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t, false); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
+        c.setOnClickListener(v -> { if (reglages.getBoolean("direct", true) && !Series.inconnue(t)) lancer(t); else presenter(t); });
         c.setOnLongClickListener(v -> { menuTitre(t, reprise); return true; });
         return c;
     }
@@ -747,6 +747,13 @@ public final class Home extends Activity {
     private void grande(Titre t) { Img.grande(fond, image(t), b -> { if (choisi == t) teinter(b); }); }
 
     private void choisir(Titre t) { poser(t, ""); }
+
+    /** Montre un titre sans le lancer : dans la grande image, ou dans une fenêtre si elle n'est pas à l'écran. */
+    private void presenter(Titre t) {
+        choisiMain = true;
+        choisir(t);
+        if (Series.inconnue(t)) nommer(t, false); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t);
+    }
 
     /** Un film dans la grande image. La scène « derniere » le présente comme la dernière lecture. */
     private void poser(Titre t, String s) {
@@ -947,6 +954,16 @@ public final class Home extends Activity {
     private void lancer(Titre t) {
         Plat p = Plat.de(t.plat);
         if (p.installe(this) == null) { dire(Mots.de(R.string.non_installe, p.nom)); return; }
+        aOuvrir = t;
+        if (t.aLier() && p.catalogue != null && !Series.inconnue(t)) dire(Mots.de(R.string.ouverture, t.titre()));
+        // Entre-temps, un autre titre a pu être touché, ou l'accueil quitté.
+        catalogue.lier(t, 2500, () -> { if (aOuvrir == t && !isDestroyed()) { aOuvrir = null; ouvrir(p, t); } });
+    }
+
+    /** Le titre touché dont le lien est en cours de recherche. */
+    private Titre aOuvrir;
+
+    private void ouvrir(Plat p, Titre t) {
         prive.noter(t, null);
         finVue = 0; choisiMain = false;
         if (!p.ouvrir(this, t)) dire(Mots.de(R.string.lien_introuvable, t.titre(), p.nom));
@@ -2382,13 +2399,16 @@ public final class Home extends Activity {
 
     private void menuTitre(Titre t, boolean reprise) {
         List<String> n = new ArrayList<>();
-        n.add(prive.dansListe(t.id) ? Mots.de(R.string.liste_retirer) : Mots.de(R.string.liste_ajouter));
-        if (reprise) { n.add(Mots.de(R.string.reprendre_retirer)); n.add(Mots.de(R.string.ne_plus_noter)); }
-        if (prive.mode()) return;
-        if (reprise) n.add(Series.inconnue(t) ? Mots.de(R.string.serie_nommer) : Mots.de(R.string.infos_modifier));
+        boolean direct = reglages.getBoolean("direct", true);
+        // L'autre action que celle du toucher simple.
+        n.add(direct ? Mots.de(R.string.details_voir) : Mots.de(R.string.regarder_sur, nom(Plat.de(t.plat))));
+        if (!prive.mode()) n.add(prive.dansListe(t.id) ? Mots.de(R.string.liste_retirer) : Mots.de(R.string.liste_ajouter));
+        if (reprise && !prive.mode()) { n.add(Mots.de(R.string.reprendre_retirer)); n.add(Mots.de(R.string.ne_plus_noter)); }
+        if (reprise && !prive.mode()) n.add(Series.inconnue(t) ? Mots.de(R.string.serie_nommer) : Mots.de(R.string.infos_modifier));
         choix(t.titre(), n.toArray(new String[0]), i -> {
-            if (reprise && i == 3) { if (Series.inconnue(t)) nommer(t, false); else modifier(t); return; }
-            if (i == 0) prive.basculerListe(t); else prive.retirer(t, i == 2);
+            if (i == 0) { if (direct) presenter(t); else lancer(t); return; }
+            if (reprise && i == 4) { if (Series.inconnue(t)) nommer(t, false); else modifier(t); return; }
+            if (i == 1) prive.basculerListe(t); else prive.retirer(t, i == 3);
             remplir(true);
         });
     }

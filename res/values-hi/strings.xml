@@ -164,6 +164,8 @@
         <item quantity="other">%1$d दिन पहले खोला गया</item>
     </plurals>
     <string name="lien_introuvable">सीधा लिंक नहीं मिला। %2$s में “%1$s” खोजें।</string>
+    <string name="ouverture">“%1$s” खुल रहा है…</string>
+    <string name="details_voir">विवरण देखें</string>
     <string name="batterie_pourcent">%1$d%%</string>
     <string name="batterie_charge">%1$d%%, चार्ज हो रहा है</string>
     <string name="pause_a">%1$s पर रुकेगा</string>

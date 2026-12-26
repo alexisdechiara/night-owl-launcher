@@ -20,7 +20,7 @@ It was designed for a Pixel C running LineageOS 22.2 (Android 15). This is a per
 - Rows of trending titles for Netflix, Disney+, Prime Video, Crunchyroll, Canal+, HBO Max, TF1+ and France TV, and also ARTE, M6+, Apple TV, Paramount+, MUBI, Pluto TV, Rakuten TV and Plex if you install them.
 - Your Twitch channels, live ones first, with their picture. Just type their name. They open in the app set as default in Android, Twitch or Xtra.
 - "Continue watching", "My list" and "For you". Suggestions are computed on the tablet.
-- Movies and series open directly when the platform allows it. Otherwise you get a search for the title, or simply the app.
+- Touching a movie or a series opens it in its app: a movie starts, a series shows its page so you can resume it, or an episode on the platforms that offer nothing better. Links are remembered. Without one, you get a search for the title, or simply the app. Hold a title to see its details, or choose in "Customize" what a touch does.
 - Twitch, YouTube, Kick and Jellyfin have a tile, without a row of trending titles. So do Molotov and Free TV, but only if you add them.
 - Any streaming app can be removed from the home screen, then put back, without uninstalling it.
 - Any other app can become a platform. If it is not in the catalogs it simply opens, without recommendations.
@@ -140,6 +140,7 @@ It contacts these servers directly, so they see your IP address:
 | OmniCatalogs and Streaming Catalogs (`*.baby-beamup.club`) | The platform requested. The second one is a fallback | When the home screen opens, at most every 12 hours, or on request |
 | Wikidata (`query.wikidata.org`) | The IMDb IDs of the titles received, and the language of the app. The name of titles in "Continue watching" and "My list" that are not trending, and of the current title for Discord | When new titles arrive, then weekly for those still incomplete. Once per title and per start to find its image |
 | Cinemeta (`v3-cinemeta.strem.io`) | The ID of the title shown in the large image. The name of those same titles if Wikidata does not know them. The name of a Netflix series, read on screen or typed by you, then its ID to correct the episode number | When the year and duration are missing. Once per title and per start for its image and seasons |
+| JustWatch (`apis.justwatch.com`) | The platforms installed. The name of a title you open when its link is not known yet | When a trending title has no link, at most every 12 hours. When you open a title without a recent link |
 | Metahub (`images.metahub.space`) | The ID of the titles whose image is displayed | When displayed, then the image is kept, except for a title searched by name |
 | Twitch (`static-cdn.jtvnw.net`) | The name of the channels you added | Every two minutes while the home screen is visible. Never in private mode |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | The coordinates of the chosen city, or the name you search for | Daytime clock, every 30 minutes. The weather can be turned off |
@@ -169,6 +170,7 @@ Private mode stops the history, not these exchanges. When you open a movie, its 
 
 - Titles and trends: OmniCatalogs, Streaming Catalogs, Cinemeta and Metahub.
 - Translated titles, descriptions and direct links: [Wikidata](https://www.wikidata.org/), under CC0.
+- Direct links: JustWatch, through a service it does not document or offer to other apps. It may stop working; the links from Wikidata then take over.
 - Weather: [Open-Meteo](https://open-meteo.com/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Fonts: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Instrument Sans](https://github.com/Instrument/instrument-sans), under the [SIL Open Font License 1.1](licences/OFL-1.1.txt).
 - "All apps" button: Android Open Source Project, Launcher3, under [Apache 2.0](licences/Apache-2.0.txt).

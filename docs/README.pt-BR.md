@@ -20,7 +20,7 @@ Foi criado para um Pixel C com LineageOS 22.2 (Android 15). É um projeto pessoa
 - Fileiras de tendências de Netflix, Disney+, Prime Video, Crunchyroll, Canal+, HBO Max, TF1+ e France TV, e também de ARTE, M6+, Apple TV, Paramount+, MUBI, Pluto TV, Rakuten TV e Plex se você os instalar.
 - Seus canais da Twitch, os que estão ao vivo primeiro, com a imagem deles. Basta digitar o nome. Eles abrem no app padrão do Android, Twitch ou Xtra.
 - "Continuar assistindo", "Minha lista" e "Para você". As sugestões são calculadas no tablet.
-- Filmes e séries abrem diretamente quando a plataforma permite. Senão, abre uma busca pelo título ou simplesmente o app.
+- Tocar em um filme ou uma série abre o título no app dele: o filme começa, a série mostra sua página para você continuar, ou um episódio nas plataformas que não oferecem nada melhor. Os links são lembrados. Sem link, abre uma busca pelo título ou simplesmente o app. Mantenha um título pressionado para ver os detalhes, ou escolha em "Personalizar" o que um toque faz.
 - Twitch, YouTube, Kick e Jellyfin têm um ícone, sem fileira de tendências. Molotov e Free TV também, mas só se você os adicionar.
 - Qualquer app de streaming pode ser retirado da tela inicial e recolocado, sem desinstalar.
 - Qualquer outro app pode virar uma plataforma. Se não estiver nos catálogos, ele simplesmente abre, sem recomendações.
@@ -140,6 +140,7 @@ Ele contata diretamente estes servidores, que portanto veem seu endereço IP:
 | OmniCatalogs e Streaming Catalogs (`*.baby-beamup.club`) | A plataforma pedida. O segundo serve de reserva | Ao abrir a tela inicial, no máximo a cada 12 horas, ou se você pedir |
 | Wikidata (`query.wikidata.org`) | Os identificadores IMDb dos títulos recebidos e o idioma do app. O nome dos títulos de "Continuar assistindo" e "Minha lista" que não estão nas tendências, e o do título atual para o Discord | Quando chegam títulos novos e depois toda semana para os ainda incompletos. Uma vez por título e por inicialização para achar a imagem |
 | Cinemeta (`v3-cinemeta.strem.io`) | O identificador do título na imagem grande. O nome desses mesmos títulos se o Wikidata não os conhecer. O nome de uma série da Netflix, lido na tela ou digitado por você, e depois o identificador dela para corrigir o número do episódio | Quando faltam o ano e a duração. Uma vez por título e por inicialização para a imagem e as temporadas |
+| JustWatch (`apis.justwatch.com`) | As plataformas instaladas. O nome de um título que você abre se o link ainda não for conhecido | Quando um título das tendências não tem link, no máximo a cada 12 horas. Quando você abre um título sem link recente |
 | Metahub (`images.metahub.space`) | O identificador dos títulos cuja imagem é mostrada | Ao mostrar; depois a imagem é guardada, exceto a de um título buscado pelo nome |
 | Twitch (`static-cdn.jtvnw.net`) | O nome dos canais que você adicionou | A cada dois minutos enquanto a tela inicial está visível. Nunca no modo privado |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | As coordenadas da cidade escolhida, ou o nome que você busca | Relógio de dia, a cada 30 minutos. A previsão pode ser desativada |
@@ -169,6 +170,7 @@ O modo privado para o histórico, não essas trocas. Quando você abre um filme,
 
 - Títulos e tendências: OmniCatalogs, Streaming Catalogs, Cinemeta e Metahub.
 - Títulos traduzidos, descrições e links diretos: [Wikidata](https://www.wikidata.org/), sob CC0.
+- Links diretos: JustWatch, por um serviço que ele não documenta nem oferece a outros apps. Pode parar de funcionar; os links do Wikidata assumem então.
 - Previsão do tempo: [Open-Meteo](https://open-meteo.com/), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Fontes: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) e [Instrument Sans](https://github.com/Instrument/instrument-sans), sob [SIL Open Font License 1.1](../licences/OFL-1.1.txt).
 - Botão "Todos os apps": Android Open Source Project, Launcher3, sob [Apache 2.0](../licences/Apache-2.0.txt).

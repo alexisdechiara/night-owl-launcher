@@ -20,7 +20,7 @@ Aplikasi ini dirancang untuk Pixel C dengan LineageOS 22.2 (Android 15). Ini pro
 - Baris tren dari Netflix, Disney+, Prime Video, Crunchyroll, Canal+, HBO Max, TF1+, dan France TV, serta ARTE, M6+, Apple TV, Paramount+, MUBI, Pluto TV, Rakuten TV, dan Plex jika kamu memasangnya.
 - Channel Twitch-mu, yang sedang live lebih dulu, lengkap dengan gambarnya. Cukup ketik namanya. Channel dibuka di aplikasi default Android, Twitch atau Xtra.
 - "Lanjut menonton", "Daftarku", dan "Untukmu". Saran dihitung di tablet.
-- Film dan serial langsung terbuka jika platform mengizinkan. Jika tidak, yang terbuka adalah pencarian judul atau aplikasinya saja.
+- Mengetuk film atau serial membukanya di aplikasinya: film langsung diputar, serial menampilkan halamannya agar bisa kamu lanjutkan, atau sebuah episode di platform yang tidak punya pilihan lebih baik. Tautannya diingat. Tanpa tautan, yang terbuka adalah pencarian judul atau aplikasinya saja. Tahan sebuah judul untuk melihat detailnya, atau pilih di pengaturan apa yang dilakukan ketukan.
 - Twitch, YouTube, Kick, dan Jellyfin punya ikon, tanpa baris tren. Molotov dan Free TV juga, tetapi hanya jika kamu menambahkannya.
 - Setiap aplikasi streaming bisa dihapus dari layar utama lalu dikembalikan, tanpa mencopotnya.
 - Aplikasi lain apa pun bisa menjadi platform. Jika tidak ada di katalog, aplikasi itu hanya terbuka, tanpa rekomendasi.
@@ -140,6 +140,7 @@ Aplikasi menghubungi server berikut secara langsung, sehingga mereka melihat ala
 | OmniCatalogs dan Streaming Catalogs (`*.baby-beamup.club`) | Platform yang diminta. Yang kedua adalah cadangan | Saat layar utama dibuka, paling sering setiap 12 jam, atau atas permintaan |
 | Wikidata (`query.wikidata.org`) | ID IMDb dari judul yang diterima dan bahasa aplikasi. Nama judul di "Lanjut menonton" dan "Daftarku" yang tidak ada di tren, serta judul yang sedang diputar untuk Discord | Saat ada judul baru, lalu setiap minggu untuk yang belum lengkap. Sekali per judul dan per mulai untuk mencari gambarnya |
 | Cinemeta (`v3-cinemeta.strem.io`) | ID judul di gambar besar. Nama judul yang sama jika Wikidata tidak mengenalnya. Nama serial Netflix, dibaca di layar atau kamu ketik, lalu ID-nya untuk memperbaiki nomor episode | Saat tahun dan durasi tidak ada. Sekali per judul dan per mulai untuk gambar dan musimnya |
+| JustWatch (`apis.justwatch.com`) | Platform yang terpasang. Nama judul yang kamu buka jika tautannya belum diketahui | Saat judul tren belum punya tautan, paling sering setiap 12 jam. Saat kamu membuka judul tanpa tautan terbaru |
 | Metahub (`images.metahub.space`) | ID judul yang gambarnya ditampilkan | Saat ditampilkan, lalu gambar disimpan, kecuali untuk judul yang dicari berdasarkan nama |
 | Twitch (`static-cdn.jtvnw.net`) | Nama channel yang kamu tambahkan | Setiap dua menit selama layar utama terlihat. Tidak pernah dalam mode privat |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Koordinat kota yang dipilih, atau nama yang kamu cari | Jam siang, setiap 30 menit. Cuaca bisa dinonaktifkan |
@@ -169,6 +170,7 @@ Mode privat menghentikan riwayat, bukan pertukaran data ini. Saat kamu membuka f
 
 - Judul dan tren: OmniCatalogs, Streaming Catalogs, Cinemeta, dan Metahub.
 - Judul terjemahan, deskripsi, dan tautan langsung: [Wikidata](https://www.wikidata.org/), berlisensi CC0.
+- Tautan langsung: JustWatch, lewat layanan yang tidak didokumentasikan dan tidak ditawarkan ke aplikasi lain. Layanan ini bisa berhenti; tautan dari Wikidata lalu menggantikannya.
 - Cuaca: [Open-Meteo](https://open-meteo.com/), berlisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Font: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) dan [Instrument Sans](https://github.com/Instrument/instrument-sans), berlisensi [SIL Open Font License 1.1](../licences/OFL-1.1.txt).
 - Tombol "Semua aplikasi": Android Open Source Project, Launcher3, berlisensi [Apache 2.0](../licences/Apache-2.0.txt).

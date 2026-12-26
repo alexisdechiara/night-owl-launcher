@@ -164,6 +164,8 @@
         <item quantity="other">abierto hace %1$d días</item>
     </plurals>
     <string name="lien_introuvable">No hay enlace directo. Busca «%1$s» en %2$s.</string>
+    <string name="ouverture">Abriendo «%1$s»…</string>
+    <string name="details_voir">Ver los detalles</string>
     <string name="batterie_pourcent">%1$d %%</string>
     <string name="batterie_charge">%1$d %%, cargando</string>
     <string name="pause_a">Pausa a las %1$s</string>
