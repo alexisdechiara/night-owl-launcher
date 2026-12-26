@@ -19,14 +19,17 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import org.json.JSONObject;
 
 /**
- * Le compte Discord et l'envoi de la présence. La connexion passe par le navigateur (OAuth2 avec PKCE) : l'accueil ne voit jamais
- * le mot de passe et reçoit un jeton limité à la présence, gardé chiffré. L'envoi passe par le Social SDK de Discord, qui n'est
+ * Le compte Discord, l'envoi de la présence et la lecture de la liste d'amis. La connexion passe par le navigateur (OAuth2 avec PKCE) : l'accueil ne voit jamais
+ * le mot de passe et reçoit un jeton limité à la présence et aux amis, gardé chiffré. L'envoi passe par le Social SDK de Discord, qui n'est
  * pas dans le dépôt : sans lui, l'appli se construit quand même et module() répond faux (voir construire.sh).
  */
 final class Discord {
@@ -59,6 +62,10 @@ final class Discord {
     private static native void connecter(long application, byte[] jeton);
     private static native void publier(byte[] nom, byte[] details, byte[] etat, byte[] image, byte[] badge, byte[] motBadge, int statut, long debut, long fin);
     private static native void quitter();
+    /** Ne montre plus rien, sans se déconnecter. */
+    private static native void effacer();
+    /** Les amis, à lire avec Ami.lire(), ou null si rien n'a changé depuis le dernier appel. */
+    private static native byte[] amis();
     /** Fait avancer le SDK et renvoie l'état de la connexion. */
     private static native int pomper();
 
@@ -120,6 +127,7 @@ final class Discord {
     /** Oublie le compte ici, et demande à Discord d'annuler le jeton. */
     static void oublier(Context c) {
         Context a = c.getApplicationContext();
+        amisVoulus = false; liste = Collections.emptyList();
         fermer();
         FIL.execute(() -> {
             JSONObject j = null;
@@ -173,7 +181,7 @@ final class Discord {
 
     private static String erreur(String t) { try { return new JSONObject(t).optString("error", "refus"); } catch (org.json.JSONException e) { return "refus"; } }
 
-    // ---- L'envoi
+    // ---- La connexion, ouverte pour montrer une vidéo ou pour voir ses amis
 
     /** Prévient l'accueil que le compte ou la connexion a changé. */
     static Runnable change;
@@ -187,11 +195,39 @@ final class Discord {
 
     static boolean enLigne() { return etat == PRETE; }
 
-    /** Ce que Discord doit montrer, ou null pour rien. La connexion n'existe que pendant une diffusion : elle montre aussi le compte en ligne. */
+    /** Prévient l'accueil que la liste d'amis a changé. */
+    static Runnable amisChange;
+    private static boolean amisVoulus;
+    private static List<Ami> liste = Collections.emptyList();
+    private static final Runnable LACHER = () -> { amisVoulus = false; ajuster(); };
+
+    /** Les amis, connectés d'abord. Vide avant la première connexion. */
+    static List<Ami> liste() { return liste; }
+    static Ami ami(String id) { for (Ami a : liste) if (a.id.equals(id)) return a; return null; }
+    /** Le statut à montrer : hors connexion, le dernier reçu n'est peut-être plus vrai. */
+    static int statut(Ami a) { return enLigne() ? a.statut : Ami.INCONNU; }
+
+    /** Ce que Discord doit montrer, ou null pour rien. La connexion montre aussi le compte en ligne : elle se ferme dès qu'elle ne sert plus. */
     static void montrer(Context c, Presence.Lecture l) {
         contexte = c.getApplicationContext();
         voulue = l;
-        if (l == null || !connecte(c)) { fermer(); return; }
+        ajuster();
+    }
+
+    /** Tient la liste d'amis à jour, ou arrête après delai : un aller-retour dans une appli ne doit pas couper puis rouvrir la connexion. */
+    static void suivreAmis(Context c, boolean oui, long delai) {
+        contexte = c.getApplicationContext();
+        UI.removeCallbacks(LACHER);
+        if (!oui) { if (amisVoulus) { if (delai > 0) UI.postDelayed(LACHER, delai); else LACHER.run(); } return; }
+        if (amisVoulus && ouverte) return;
+        amisVoulus = true;
+        ajuster();
+    }
+
+    private static boolean utile() { return voulue != null || amisVoulus; }
+
+    private static void ajuster() {
+        if (!utile() || !connecte(contexte)) { fermer(); return; }
         if (!lance) return; // l'accueil n'a pas encore été affiché depuis le démarrage
         UI.removeCallbacks(TOUR);
         UI.post(TOUR);
@@ -205,15 +241,26 @@ final class Discord {
 
     private static void etat(int e) { if (e == etat) return; etat = e; if (change != null) change.run(); }
 
+    private static void relireAmis() {
+        byte[] b = amis();
+        if (b == null) return;
+        List<Ami> l = Ami.lire(b);
+        if (l.equals(liste)) return;
+        liste = l;
+        if (amisChange != null) amisChange.run();
+    }
+
     private static void tour() {
-        if (voulue == null) return;
+        if (!utile()) return;
         UI.postDelayed(TOUR, 1000);
         if (ouverte) etat(pomper());
         if (etat == PRETE) {
             echecs = 0;
-            if (voulue.equals(envoyee)) return;
+            if (amisVoulus) relireAmis();
+            if (Objects.equals(voulue, envoyee)) return;
             envoyee = voulue;
-            publier(octets(voulue.nom), octets(voulue.details), octets(voulue.etat), octets(voulue.image), octets(voulue.badge), octets(voulue.motBadge), voulue.statut, voulue.debut, voulue.fin);
+            if (voulue == null) effacer();
+            else publier(octets(voulue.nom), octets(voulue.details), octets(voulue.etat), octets(voulue.image), octets(voulue.badge), octets(voulue.motBadge), voulue.statut, voulue.debut, voulue.fin);
             if (change != null) change.run();
             return;
         }
@@ -233,7 +280,7 @@ final class Discord {
             UI.post(() -> {
                 demandee = false;
                 if (perdu) { fermer(); if (change != null) change.run(); return; }
-                if (x == null || voulue == null || !connecte(c)) return;
+                if (x == null || !utile() || !connecte(c)) return;
                 if (ouverte) quitter();
                 ouverte = true;
                 connecter(Long.parseUnsignedLong(application(c)), octets(x));

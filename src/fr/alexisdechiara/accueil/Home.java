@@ -152,6 +152,7 @@ public final class Home extends Activity {
                 if (erreur == null) { reglages.edit().putBoolean("discord", true).apply(); Discord.preparer(this); Suivi.maintenant(); }
                 if (isDestroyed()) return;
                 dire(erreur == null ? "Compte Discord connecté." : erreur);
+                suivreAmis();
                 discord();
             });
         }
@@ -171,7 +172,9 @@ public final class Home extends Activity {
     @Override protected void onResume() {
         super.onResume();
         horloge.run();
-        Discord.change = () -> { if (!isDestroyed()) { remplirRonds(); if (refaireDiscord != null) refaireDiscord.run(); } };
+        Discord.change = () -> { if (!isDestroyed()) { remplirRonds(); garnirBulle(); if (refaireDiscord != null) refaireDiscord.run(); if (refaireAmis != null) refaireAmis.run(); } };
+        Discord.amisChange = () -> { if (!isDestroyed()) { montrerAmi(); garnirPile(); garnirBulle(); if (refaireAmis != null) refaireAmis.run(); } };
+        suivreAmis();
         Suivi.maintenant();
         remplir(false);
         actualiserChaines();
@@ -182,7 +185,10 @@ public final class Home extends Activity {
         h.postDelayed(proposer, 1200);
     }
 
-    @Override protected void onPause() { super.onPause(); apercu = false; h.removeCallbacks(horloge); h.removeCallbacks(proposer); }
+    @Override protected void onPause() { super.onPause(); apercu = false; h.removeCallbacks(horloge); h.removeCallbacks(proposer); fermerBulle();
+        // Écran éteint, personne ne regarde : inutile de rester en ligne sur Discord.
+        Discord.suivreAmis(this, false, getSystemService(android.os.PowerManager.class).isInteractive() ? 60_000 : 0);
+    }
 
     @Override public void onWindowFocusChanged(boolean a) {
         super.onWindowFocusChanged(a);
@@ -408,6 +414,7 @@ public final class Home extends Activity {
 
     @Override public void onConfigurationChanged(android.content.res.Configuration c) {
         super.onConfigurationChanged(c);
+        fermerBulle();
         if (c.screenWidthDp != largeurEcran) rebatir();
     }
 
@@ -1252,13 +1259,14 @@ public final class Home extends Activity {
                 epingles.addView(v, Ui.lp(this, tailleDock(), tailleDock(), (epingles.getChildCount() == 1 ? 26.5f : 23) * echelleDock(), 0));
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
-        for (String c : accesChoisis()) { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
+        portraitAmi = null; pileAmis = null;
+        for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, "Toutes les applis", false, v -> autres(false));
     }
 
     // ---- Accès rapides, en haut à droite. L'ordre et le choix se font dans Personnaliser.
 
-    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android", "discord"};
+    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android", "discord", "amis", "pile", "ami"};
 
     static final class Acces {
         final String court, nom; final int icone; final boolean allume; final Runnable action;
@@ -1312,6 +1320,9 @@ public final class Home extends Activity {
                 if (l != null) a.appli = l.paquet;
                 return a;
             }
+            case "amis": return new Acces("Amis Discord", "Amis Discord connectés", R.drawable.ic_amis, false, this::amis);
+            case "pile": return new Acces("Photos des amis", "Photos des amis Discord connectés", R.drawable.ic_pile, false, this::amis);
+            case "ami": return new Acces("Un ami Discord", "Un ami Discord et son statut", R.drawable.ic_ami, false, this::amis);
             case "applis": return new Acces("Toutes les applis", "Tiroir d'applis", R.drawable.ic_applis, false, () -> autres(false));
             case "android": return new Acces("Paramètres Android", "Paramètres d'Android", R.drawable.ic_engrenage, false, () -> reglageAndroid(Settings.ACTION_SETTINGS));
             default: return new Acces("Personnaliser", "Personnaliser l'accueil", R.drawable.ic_regler, false, this::personnaliser);
@@ -1329,6 +1340,7 @@ public final class Home extends Activity {
     private void prive(boolean oui) {
         prive.mode(oui);
         if (oui) Presence.arreter(this); else Suivi.maintenant();
+        suivreAmis();
         choisi = null;
         remplir(true); remplirRonds();
         if (refaireTitres != null) refaireTitres.run();
@@ -1684,7 +1696,7 @@ public final class Home extends Activity {
         }
         LinearLayout c = carteDetente(p, "Compte");
         if (!Discord.connecte(this)) {
-            texteDiscord(c, "Discord s'ouvre dans ton navigateur et te demande ton accord. L'accueil ne voit pas ton mot de passe. Il garde un accès limité à ta présence et à ta liste d'amis, qu'il ne lit pas, chiffré sur la tablette.");
+            texteDiscord(c, "Discord s'ouvre dans ton navigateur et te demande ton accord. L'accueil ne voit pas ton mot de passe. Il garde un accès limité à ta présence et à ta liste d'amis, chiffré sur la tablette. Il ne lit tes amis que si tu le demandes.");
             c.addView(Ui.bouton(this, "Connecter mon compte", Ui.SOLEIL, Ui.FOND, 56, 19, v -> {
                 try { Discord.autoriser(this); } catch (android.content.ActivityNotFoundException x) { dire("Aucun navigateur trouvé."); }
             }), Ui.lp(this, Ui.W, Ui.W, 0, 14));
@@ -1698,7 +1710,10 @@ public final class Home extends Activity {
             : "En ce moment : " + l.nom + (l.details.isEmpty() ? "" : ", " + l.details) + ".");
         c.addView(Perso.ligneInterrupteur(this, "Montrer ce que je regarde", active, o -> reglerDiscord(reglages.edit().putBoolean("discord", o))), Ui.lp(this, Ui.M, Ui.W, 0, 8));
         if (active) c.addView(Perso.ligneInterrupteur(this, "Montrer aussi le titre", reglages.getBoolean("discordTitre", true), o -> reglerDiscord(reglages.edit().putBoolean("discordTitre", o))), Ui.lp(this, Ui.M, Ui.W, 0, 0));
-        c.addView(Ui.bouton(this, "Déconnecter", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { reglages.edit().putBoolean("discord", false).apply(); Presence.arreter(this); Discord.oublier(this); }), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        c.addView(Ui.bouton(this, "Déconnecter", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { reglages.edit().putBoolean("discord", false).remove("discordAmis").remove("discordAmi").apply(); Presence.arreter(this); Discord.oublier(this); }), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        c = carteDetente(p, "Amis");
+        texteDiscord(c, "Vois qui est connecté, sans ouvrir Discord.");
+        c.addView(Ui.bouton(this, "Voir mes amis", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> amis()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
         if (!active) return;
 
         if (!Suivi.actif(this)) {
@@ -1911,6 +1926,257 @@ public final class Home extends Activity {
         Suivi.maintenant();
         remplirRonds();
         if (refaireDiscord != null) refaireDiscord.run();
+    }
+
+    // ---- Amis Discord : les voir, rien de plus
+
+    private Runnable refaireAmis;
+    private Ami.Portrait portraitAmi;
+    private FrameLayout pileAmis;
+    private android.widget.PopupWindow bulle;
+    private android.graphics.Rect ancreBulle;
+    private boolean horsLigne;
+
+    private boolean amisVoulus() { return reglages.getBoolean("discordAmis", false) && Discord.connecte(this); }
+
+    /** Seulement pendant que l'accueil est affiché, et jamais en mode privé : la connexion te montre en ligne. */
+    private void suivreAmis() { Discord.suivreAmis(this, amisVoulus() && !prive.mode(), 0); }
+
+    /** Le bouton rapide : la photo de l'ami choisi et son statut. Le toucher ouvre la liste. */
+    private void poserAmi() {
+        boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
+        float t = bas ? tailleDock() : 48;
+        portraitAmi = new Ami.Portrait(this, t, Ui.FOND);
+        portraitAmi.setFocusable(true);
+        portraitAmi.setForeground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40FFFFFF), null, Ui.forme(this, -1, t / 2)));
+        portraitAmi.setOnClickListener(v -> amis());
+        LinearLayout ou = bas ? outils : ronds;
+        ou.addView(portraitAmi, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 ? 0 : 12, 0));
+        montrerAmi();
+    }
+
+    private void montrerAmi() {
+        if (portraitAmi == null) return;
+        Ami a = amisVoulus() && !prive.mode() ? Discord.ami(reglages.getString("discordAmi", "")) : null;
+        portraitAmi.montrer(a, a == null ? Ami.INCONNU : Discord.statut(a));
+        portraitAmi.setContentDescription(a == null ? "Un ami Discord" : a.nom + ", " + Ami.mot(Discord.statut(a)) + " sur Discord");
+    }
+
+    /** Le bouton double : autant de photos d'amis connectés que possible sur deux cases. Le toucher ouvre la bulle. */
+    private void poserPile() {
+        boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
+        float t = bas ? tailleDock() : 48, trou = bas ? 23 * echelleDock() : 12;
+        pileAmis = new FrameLayout(this);
+        pileAmis.setBackground(Ui.appui(this, Ui.SURFACE, t / 2));
+        pileAmis.setFocusable(true);
+        pileAmis.setOnClickListener(v -> bulleAmis());
+        LinearLayout ou = bas ? outils : ronds;
+        ou.addView(pileAmis, Ui.lp(this, 2 * t + trou, t, ou.getChildCount() == 0 && !bas ? 0 : trou, 0));
+        garnirPile();
+    }
+
+    /** Les amis connectés, ou rien tant que Discord n'a pas répondu. */
+    private List<Ami> connectes() {
+        List<Ami> l = new ArrayList<>();
+        if (amisVoulus() && !prive.mode() && Discord.enLigne()) for (Ami a : Discord.liste()) if (a.connecte()) l.add(a);
+        return l;
+    }
+
+    private static String nombre(int n) { return n == 0 ? "Personne n'est connecté" : n + (n == 1 ? " connecté" : " connectés"); }
+
+    private void garnirPile() {
+        if (pileAmis == null) return;
+        pileAmis.removeAllViews();
+        List<Ami> l = connectes();
+        boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
+        float t = bas ? tailleDock() : 48, large = 2 * t + (bas ? 23 * echelleDock() : 12);
+        float p = t * .84f, marge = (t - p) / 2, place = large - 2 * marge - p;
+        pileAmis.setContentDescription("Amis Discord" + (amisVoulus() && !prive.mode() && Discord.enLigne() ? ", " + nombre(l.size()) : ""));
+        if (l.isEmpty()) {
+            ImageView v = new ImageView(this);
+            v.setImageResource(R.drawable.ic_amis); v.setColorFilter(Ui.DOUX);
+            pileAmis.addView(v, Ui.fp(Ui.dp(this, t * .54f), Ui.dp(this, t * .54f), Gravity.CENTER));
+            return;
+        }
+        // Chaque photo garde environ sa moitié droite visible, celle qui porte le badge.
+        int n = Math.min(l.size(), 1 + (int) (place / (p * .48f)));
+        float pas = n == 1 ? 0 : Math.min(p + 2, place / (n - 1)), debut = marge + (place - pas * (n - 1)) / 2;
+        int bord = Ui.dp(this, 1.5f);
+        for (int i = n - 1; i >= 0; i--) { // la première se pose en dernier, au-dessus
+            Ami.Portrait v = new Ami.Portrait(this, p - 3, Ui.SURFACE);
+            v.setPadding(bord, bord, bord, bord); v.setBackground(Ui.forme(this, Ui.SURFACE, p / 2));
+            v.montrer(l.get(i), l.get(i).statut);
+            FrameLayout.LayoutParams q = Ui.fp(Ui.dp(this, p), Ui.dp(this, p), Gravity.CENTER_VERTICAL | Gravity.LEFT);
+            q.leftMargin = Ui.dp(this, debut + pas * i);
+            pileAmis.addView(v, q);
+        }
+    }
+
+    /** Une bulle ancrée au bouton, façon infobulle riche de Material : elle se ferme en touchant ailleurs. */
+    private void bulleAmis() {
+        if (!amisVoulus() || prive.mode()) { amis(); return; }
+        fermerBulle();
+        int[] o = new int[2];
+        pileAmis.getLocationInWindow(o);
+        ancreBulle = new android.graphics.Rect(o[0], o[1], o[0] + pileAmis.getWidth(), o[1] + pileAmis.getHeight());
+        android.widget.PopupWindow b = new android.widget.PopupWindow(this);
+        b.setBackgroundDrawable(Ui.forme(this, Ui.CARTE, 16));
+        b.setElevation(Ui.dp(this, 6));
+        b.setFocusable(true); b.setOutsideTouchable(true);
+        b.setAnimationStyle(android.R.style.Animation_Dialog);
+        b.setOnDismissListener(() -> { if (bulle == b) bulle = null; });
+        b.setContentView(new android.widget.ScrollView(this)); // Android ignore un nouveau contenu une fois la bulle montrée : seul le sien change
+        bulle = b;
+        garnirBulle();
+        WindowInsetsController c = b.getContentView().getWindowInsetsController(); // la fenêtre de la bulle ne doit pas ramener la barre d'état
+        if (c != null) { c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); c.hide(WindowInsets.Type.statusBars()); }
+    }
+
+    private void fermerBulle() { if (bulle != null) bulle.dismiss(); }
+
+    private void garnirBulle() {
+        if (bulle == null) return;
+        if (!amisVoulus() || prive.mode()) { fermerBulle(); return; }
+        List<Ami> la = connectes();
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 8));
+        TextView t = Ui.texte(this, Discord.enLigne() ? nombre(la.size()) : "Connexion à Discord…", 18, Ui.ENCRE, 3);
+        t.setAccessibilityHeading(true);
+        p.addView(t);
+        for (Ami a : la) p.addView(ligneBulle(a), Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        p.addView(Ui.bouton(this, "Tous mes amis", Ui.CARTE, Ui.SOLEIL, 48, 16, v -> { fermerBulle(); amis(); }), Ui.lp(this, Ui.W, Ui.W, -14, 6));
+        android.widget.ScrollView d = (android.widget.ScrollView) bulle.getContentView();
+        d.removeAllViews(); d.addView(p);
+
+        // Sous le bouton s'il y a la place, sinon au-dessus.
+        int large = Ui.dp(this, 320), ecart = Ui.dp(this, 8), bord = Ui.dp(this, 16);
+        android.graphics.Insets s = racine.getRootWindowInsets() == null ? android.graphics.Insets.NONE : racine.getRootWindowInsets().getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+        d.measure(View.MeasureSpec.makeMeasureSpec(large, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED);
+        View fenetre = racine.getRootView();
+        int dessous = fenetre.getHeight() - s.bottom - bord - ancreBulle.bottom - ecart, dessus = ancreBulle.top - ecart - s.top - bord;
+        boolean enBas = d.getMeasuredHeight() <= dessous || dessous >= dessus;
+        int haut = Math.min(d.getMeasuredHeight(), enBas ? dessous : dessus);
+        int x = Math.max(s.left + bord, Math.min(ancreBulle.centerX() - large / 2, fenetre.getWidth() - s.right - bord - large));
+        int y = enBas ? ancreBulle.bottom + ecart : ancreBulle.top - ecart - haut;
+        if (bulle.isShowing()) bulle.update(x, y, large, haut);
+        else { bulle.setWidth(large); bulle.setHeight(haut); bulle.showAtLocation(racine, Gravity.TOP | Gravity.LEFT, x, y); }
+    }
+
+    private View ligneBulle(Ami a) {
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        Ami.Portrait v = new Ami.Portrait(this, 44, Ui.CARTE);
+        v.montrer(a, a.statut);
+        l.addView(v, Ui.lp(this, 44, 44, 0, 0));
+        LinearLayout d = Ui.pile(this, true);
+        String sous = Ami.mot(a.statut) + (a.pseudo.isEmpty() || a.pseudo.equalsIgnoreCase(a.nom) ? "" : " · " + a.pseudo);
+        TextView n = Ui.texte(this, a.nom, 17, Ui.ENCRE, 2), m = Ui.texte(this, sous, 15, Ui.DOUX, 1);
+        n.setSingleLine(); n.setEllipsize(TextUtils.TruncateAt.END);
+        m.setSingleLine(); m.setEllipsize(TextUtils.TruncateAt.END);
+        d.addView(n); d.addView(m, Ui.lp(this, Ui.W, Ui.W, 0, 3));
+        if (!a.regarde.isEmpty()) {
+            TextView r = Ui.texte(this, "Regarde " + a.regarde, 15, Ui.ENCRE, 1);
+            r.setMaxLines(2); r.setEllipsize(TextUtils.TruncateAt.END);
+            d.addView(r, Ui.lp(this, Ui.W, Ui.W, 0, 3));
+        }
+        LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+        q.leftMargin = Ui.dp(this, 12);
+        l.addView(d, q);
+        l.setFocusable(true);
+        l.setContentDescription(a.nom + ", " + sous + (a.regarde.isEmpty() ? "" : ", regarde " + a.regarde));
+        return l;
+    }
+
+    private void amis() {
+        horsLigne = false;
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 56));
+        garnirAmis(p);
+        montrer(new Feuille(this, null, p, this::fermer));
+        refaireAmis = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirAmis(p); } };
+    }
+
+    private void garnirAmis(LinearLayout p) {
+        TextView t = Ui.texte(this, "Amis Discord", 32, Ui.ENCRE, 0);
+        t.setAccessibilityHeading(true);
+        p.addView(t);
+        if (!Discord.module() || !Discord.configure(this) || !Discord.connecte(this)) {
+            LinearLayout c = carteDetente(p, "Compte");
+            texteDiscord(c, "Connecte d'abord ton compte Discord.");
+            c.addView(Ui.bouton(this, "Ouvrir les réglages Discord", Ui.SOLEIL, Ui.FOND, 48, 17, v -> discord()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+            return;
+        }
+        boolean voulus = amisVoulus(), prets = voulus && !prive.mode() && Discord.enLigne();
+        List<Ami> la = new ArrayList<>(), partis = new ArrayList<>();
+        if (prets) for (Ami a : Discord.liste()) (a.connecte() ? la : partis).add(a);
+        p.addView(Ui.texte(this, !voulus ? "Vois qui est connecté, sans ouvrir Discord."
+            : prive.mode() ? "Masqués tant que les titres à reprendre sont désactivés."
+            : !prets ? "Connexion à Discord…"
+            : la.isEmpty() ? "Personne n'est connecté." : la.size() + (la.size() == 1 ? " connecté" : " connectés"), 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        if (!la.isEmpty()) {
+            LinearLayout c = carteDetente(p, "Connectés");
+            for (Ami a : la) c.addView(ligneAmi(a), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        }
+        if (!la.isEmpty() || !partis.isEmpty()) p.addView(Ui.texte(this, "Touche un ami pour garder sa photo et son statut dans les accès rapides.", 16, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 16, 12));
+        if (!partis.isEmpty()) {
+            LinearLayout c = carteDetente(p, "Hors ligne");
+            if (horsLigne) for (Ami a : partis) c.addView(ligneAmi(a), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+            else c.addView(Ui.bouton(this, "Afficher les " + partis.size() + " autres", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { horsLigne = true; if (refaireAmis != null) refaireAmis.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 10));
+        }
+        LinearLayout c = carteDetente(p, "Réglage");
+        c.addView(Perso.ligneInterrupteur(this, "Voir mes amis", voulus, o -> {
+            SharedPreferences.Editor e = reglages.edit().putBoolean("discordAmis", o);
+            if (o) ajouterAcces(e, "amis");
+            e.apply();
+            suivreAmis(); remplirRonds();
+            if (refaireAmis != null) refaireAmis.run();
+        }), Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        if (voulus) c.addView(Perso.ligneInterrupteur(this, "Photos empilées dans les accès rapides", accesChoisis().contains("pile"), o -> {
+            SharedPreferences.Editor e = reglages.edit();
+            if (o) ajouterAcces(e, "pile"); else { List<String> l = accesChoisis(); l.remove("pile"); e.putString("acces", String.join(",", l)); }
+            e.apply();
+            remplirRonds();
+        }), Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        texteDiscord(c, "Discord te montre en ligne tant que l'accueil est affiché, et une minute après. La liste reste en mémoire, rien n'est écrit sur la tablette à part l'identifiant de l'ami choisi.");
+    }
+
+    private View ligneAmi(Ami a) {
+        boolean pris = a.id.equals(reglages.getString("discordAmi", ""));
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setMinimumHeight(Ui.dp(this, 64));
+        l.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 14), Ui.dp(this, 8));
+        l.setBackground(Ui.appui(this, pris ? Ui.CHOIX : Ui.CARTE, 18));
+        // Des centaines d'amis hors ligne : leurs photos ne valent pas autant de téléchargements.
+        Ami.Portrait v = new Ami.Portrait(this, 48, pris ? Ui.CHOIX : Ui.CARTE);
+        v.montrer(a.connecte() || pris ? a : null, a.statut);
+        l.addView(v, Ui.lp(this, 48, 48, 0, 0));
+        LinearLayout d = Ui.pile(this, true);
+        TextView n = Ui.texte(this, a.nom, 18, pris ? Ui.ENCRE_CHOIX : Ui.ENCRE, 2);
+        n.setSingleLine(); n.setEllipsize(TextUtils.TruncateAt.END);
+        d.addView(n);
+        d.addView(Ui.texte(this, Ami.mot(a.statut) + (pris ? ", dans les accès rapides" : ""), 15, pris ? Ui.ENCRE_CHOIX : Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 3));
+        LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+        q.leftMargin = Ui.dp(this, 14);
+        l.addView(d, q);
+        l.setFocusable(true); l.setSelected(pris);
+        l.setContentDescription(a.nom + ", " + Ami.mot(a.statut) + (pris ? ". Retirer des accès rapides" : ". Mettre dans les accès rapides"));
+        l.setOnClickListener(x -> {
+            SharedPreferences.Editor e = reglages.edit();
+            if (pris) { List<String> c = accesChoisis(); c.remove("ami"); e.remove("discordAmi").putString("acces", String.join(",", c)); }
+            else ajouterAcces(e.putString("discordAmi", a.id), "ami");
+            e.apply();
+            remplirRonds();
+            if (refaireAmis != null) refaireAmis.run();
+        });
+        return l;
+    }
+
+    private void ajouterAcces(SharedPreferences.Editor e, String c) {
+        List<String> l = accesChoisis();
+        if (l.contains(c)) return;
+        l.add(Math.max(0, l.indexOf("regler")), c);
+        e.putString("acces", String.join(",", l));
     }
 
     // ---- Mode détente
@@ -2197,7 +2463,7 @@ public final class Home extends Activity {
         if (calque == null) return;
         View parti = calque;
         Detente.change = null;
-        refaireDiscord = null; refaireTitres = null;
+        refaireDiscord = null; refaireTitres = null; refaireAmis = null;
         getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(racine.getWindowToken(), 0);
         if (parti instanceof Feuille) ((Feuille) parti).sortir(() -> racine.removeView(parti)); else racine.removeView(parti);
         WindowInsetsController c = getWindow().getInsetsController();
