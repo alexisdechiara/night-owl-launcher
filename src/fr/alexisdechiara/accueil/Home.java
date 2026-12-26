@@ -186,6 +186,8 @@ public final class Home extends Activity {
 
     @Override public void onWindowFocusChanged(boolean a) {
         super.onWindowFocusChanged(a);
+        // Au retour des réglages d'Android, une autorisation a pu changer.
+        if (a && refaireTitres != null) refaireTitres.run();
         WindowInsetsController c = getWindow().getInsetsController();
         if (a && c != null) {
             c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
@@ -1260,13 +1262,7 @@ public final class Home extends Activity {
         switch (c) {
             case "detente": return new Acces("Détente", "Mode détente", R.drawable.ic_detente, Detente.joue(), this::detente);
             case "minuteur": return new Acces("Minuteur", "Minuteur de sommeil", R.drawable.ic_lune, Minuteur.fin(this) > 0, () -> soiree(false));
-            case "prive": return new Acces("Mode privé", prive.mode() ? "Quitter le mode privé" : "Passer en mode privé", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, prive.mode(), () -> {
-                prive.mode(!prive.mode());
-                if (prive.mode()) Presence.arreter(this); else Suivi.maintenant();
-                choisi = null;
-                remplir(true);
-                dire(prive.mode() ? "Mode privé : rien n'est noté." : "Mode privé terminé.");
-            });
+            case "prive": return new Acces("Titres à reprendre", "Titres à reprendre, " + (prive.mode() ? "désactivés" : "activés"), prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, !prive.mode(), this::titres);
             case "filtre": {
                 boolean oui = nocturne();
                 return new Acces("Éclairage nocturne", oui ? "Éclairage nocturne, activé" : "Éclairage nocturne, désactivé", R.drawable.ic_bougie, oui, this::basculerNocturne);
@@ -1301,6 +1297,71 @@ public final class Home extends Activity {
             case "android": return new Acces("Paramètres Android", "Paramètres d'Android", R.drawable.ic_engrenage, false, () -> reglageAndroid(Settings.ACTION_SETTINGS));
             default: return new Acces("Personnaliser", "Personnaliser l'accueil", R.drawable.ic_regler, false, this::personnaliser);
         }
+    }
+
+    /** Prévient avant de passer en mode privé, qui vide l'accueil de ses rangées personnelles. En sortir ne demande rien. */
+    private void basculerPrive() {
+        if (prive.mode()) { prive(false); return; }
+        new AlertDialog.Builder(this).setTitle("Désactiver les titres à reprendre ?")
+            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré, puis « Réactiver », pour tout retrouver.")
+            .setPositiveButton("Désactiver", (d, w) -> prive(true)).setNegativeButton("Annuler", null).show();
+    }
+
+    private void prive(boolean oui) {
+        prive.mode(oui);
+        if (oui) Presence.arreter(this); else Suivi.maintenant();
+        choisi = null;
+        remplir(true); remplirRonds();
+        if (refaireTitres != null) refaireTitres.run();
+        dire(oui ? "Rien n'est noté." : "Les titres sont de nouveau notés.");
+    }
+
+    private Runnable refaireTitres;
+
+    /** Ce que l'œil ouvre : l'état du suivi, les autorisations et le bouton pour couper. */
+    private void titres() {
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 56));
+        garnirTitres(p);
+        montrer(new Feuille(this, null, p, this::fermer));
+        refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
+    }
+
+    private void lectureNetflix(LinearLayout p) {
+        Plat n = Plat.de("netflix");
+        if (n.installe(this) == null || discrete(n)) return;
+        LinearLayout c = carteDetente(p, "Séries Netflix");
+        boolean oui = Ecran.actif(this);
+        texteDiscord(c, oui ? "Autorisé. Le nom de la série est lu à l'écran quand Netflix l'affiche. Une mise à jour de Netflix peut arrêter cette lecture : il restera l'image et le titre de l'épisode."
+            : "Netflix ne transmet que l'épisode, pas le nom de la série. L'accueil peut le lire à l'écran, dans Netflix seulement. Sans cela, touche une série sans nom pour l'écrire.");
+        if (!oui) c.addView(Ui.bouton(this, "Lire le nom à l'écran", Ui.SOLEIL, Ui.FOND, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Lire le nom des séries Netflix")
+            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : séries Netflix », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. Seul Netflix est lu, seul le nom de la série est retenu, et rien ne l'est quand les titres à reprendre sont désactivés.")
+            .setPositiveButton("Ouvrir le réglage", (d, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+    }
+
+    private void garnirTitres(LinearLayout p) {
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = Ui.texte(this, "Titres à reprendre", 32, Ui.ENCRE, 0);
+        t.setAccessibilityHeading(true);
+        l.addView(t);
+        TextView b = Ui.texte(this, "Bêta", 15, Ui.FOND, 3);
+        b.setBackground(Ui.forme(this, Ui.SOLEIL, 12)); b.setPadding(Ui.dp(this, 10), Ui.dp(this, 3), Ui.dp(this, 10), Ui.dp(this, 3));
+        l.addView(b, Ui.lp(this, Ui.W, Ui.W, 14, 0));
+        p.addView(l);
+        p.addView(Ui.texte(this, "L'accueil note ce que tu regardes pour le reprendre plus vite. Certains titres peuvent manquer ou être mal reconnus.", 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+
+        boolean coupe = prive.mode();
+        LinearLayout c = carteDetente(p, coupe ? "Désactivés" : "Activés");
+        texteDiscord(c, coupe ? "Rien n'est noté, et « Reprendre », « Ma liste » et « Pour toi » sont cachés. Tes titres sont toujours là." : "Tes titres sont notés sur la tablette, chiffrés. Leur nom sert aussi à chercher leur image en ligne.");
+        c.addView(Ui.bouton(this, coupe ? "Réactiver" : "Désactiver", coupe ? Ui.SOLEIL : Ui.SURFACE, coupe ? Ui.FOND : Ui.ENCRE, 56, 19, v -> basculerPrive()), Ui.lp(this, Ui.W, Ui.W, 0, 14));
+        if (coupe) return;
+
+        c = carteDetente(p, "Titre en cours");
+        boolean suivi = Suivi.actif(this);
+        texteDiscord(c, suivi ? "Autorisé. L'accueil voit le titre en cours dans tes applis de streaming." : "Sans cette autorisation, seuls les films lancés depuis l'accueil sont notés.");
+        if (!suivi) c.addView(Ui.bouton(this, "Autoriser", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        lectureNetflix(p);
     }
 
     void reglageAndroid(String action) {
@@ -1495,7 +1556,7 @@ public final class Home extends Activity {
         boolean active = Presence.active(reglages);
         Presence.Lecture l = Presence.courante();
         texteDiscord(c, !active ? "Compte connecté. Rien n'est montré."
-            : prive.mode() ? "Compte connecté. Rien n'est montré en mode privé."
+            : prive.mode() ? "Compte connecté. Rien n'est montré tant que les titres à reprendre sont désactivés."
             : l == null ? "Compte connecté. Lance une vidéo pour la montrer."
             : "En ce moment : " + l.nom + (l.details.isEmpty() ? "" : ", " + l.details) + ".");
         c.addView(Perso.ligneInterrupteur(this, "Montrer ce que je regarde", active, o -> reglerDiscord(reglages.edit().putBoolean("discord", o))), Ui.lp(this, Ui.M, Ui.W, 0, 8));
@@ -1983,7 +2044,7 @@ public final class Home extends Activity {
         if (calque == null) return;
         View parti = calque;
         Detente.change = null;
-        refaireDiscord = null;
+        refaireDiscord = null; refaireTitres = null;
         getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(racine.getWindowToken(), 0);
         if (parti instanceof Feuille) ((Feuille) parti).sortir(() -> racine.removeView(parti)); else racine.removeView(parti);
         WindowInsetsController c = getWindow().getInsetsController();

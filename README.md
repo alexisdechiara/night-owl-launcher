@@ -44,8 +44,8 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - « Tu regardes encore ? » : à l'heure choisie, la question s'affiche par-dessus la vidéo. Sans réponse en une minute, la vidéo se met en pause et l'écran s'éteint. Cette option est éteinte au départ.
 - Une horloge à toucher depuis l'accueil, aussi disponible comme écran de veille. Elle devient très sombre la nuit.
 - Un mode détente avec huit sons d'ambiance (pluie, vagues, vent, feu de bois, bruits brun, rose et blanc, ventilateur), un arrêt automatique et un filtre qui retire une fréquence choisie, pour les acouphènes. Ce n'est pas un traitement. Les sons sont calculés sur la tablette, sans fichier audio ni connexion.
-- Netflix ne dit pas quelle série passe. L'accueil te demande son nom une fois, puis la reconnaît à son image.
-- Un mode privé qui cache l'historique et ne note plus rien.
+- Netflix ne dit pas quelle série passe. L'accueil la reconnaît à son image, une fois son nom connu.
+- L'œil en haut à droite ouvre les réglages des titres à reprendre, en bêta. Il est coloré quand les titres sont notés, barré en mode privé : l'historique est alors caché et rien n'est noté.
 
 **Personnaliser**
 
