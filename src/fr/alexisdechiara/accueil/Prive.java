@@ -166,10 +166,11 @@ final class Prive {
         n.brut = brut; n.position = position; n.duree = duree;
         if (i >= 0) {
             Titre a = vus.remove(i);
-            // Avant, un film Crunchyroll était noté avec son propre nom comme épisode.
-            n.episode = Suivi.normal(a.episode).equals(Suivi.normal(t.titre())) ? "" : a.episode;
+            n.episode = a.episode;
             // Ouvert depuis l'accueil : on ne sait encore rien de plus que la dernière fois.
             if (episode == null || episode.isEmpty()) { n.brut = a.brut; if (duree == 0) { n.position = a.position; n.duree = a.duree; } }
+            // Avant, un film Crunchyroll était noté avec son propre nom comme épisode.
+            if (Suivi.normal(n.episode).equals(Suivi.normal(t.titre()))) n.episode = "";
         }
         if (episode != null && !episode.isEmpty()) n.episode = episode;
         n.vu = System.currentTimeMillis();
