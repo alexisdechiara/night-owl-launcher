@@ -8,6 +8,7 @@ import android.graphics.Canvas;
 import android.graphics.ImageDecoder;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.text.InputType;
 import android.util.Log;
@@ -22,6 +23,8 @@ import android.widget.TextView;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Le nom et l'icône choisis pour une appli. Ils valent partout dans l'accueil et ne touchent pas l'appli elle-même. */
 final class Apparence extends ScrollView {
@@ -44,13 +47,21 @@ final class Apparence extends ScrollView {
     private final EditText champ;
     private final ImageView apercu;
     private final TextView note;
+    private final LinearLayout corps;
+    /** Toutes les icônes proposées ; une seule porte le contour de sélection. */
+    private final List<ImageView> vignettes = new ArrayList<>();
+    private LinearLayout web;
+    private TextView etat;
+    private int recherche;
     private Bitmap choisie;
     private boolean remise;
 
-    /** origine : l'icône de l'appli, avant tout changement. */
+    /** origine : l'icône de l'appli elle-même. Quand un pack est actif, c'est la sienne que l'on retrouve en annulant un choix. */
     Apparence(Home h, String paquet, String defaut, Bitmap origine) {
         super(h);
-        home = h; this.paquet = paquet; this.defaut = defaut; this.origine = origine;
+        home = h; this.paquet = paquet; this.defaut = defaut;
+        Bitmap duPack = Pack.icone(h, paquet);
+        this.origine = duPack != null ? duPack : origine;
         SharedPreferences r = Prive.de(h).reglages();
         setBackgroundColor(Ui.FOND);
         LinearLayout p = Ui.pile(h, true);
@@ -64,14 +75,14 @@ final class Apparence extends ScrollView {
         e.addView(Ui.bouton(h, "Enregistrer", Ui.SOLEIL, Ui.FOND, 48, 18, v -> enregistrer()), Ui.lp(h, Ui.W, Ui.W, 12, 0));
         p.addView(e);
 
-        note = Ui.texte(h, "Écris le nom voulu, par exemple Reddit, puis choisis une image de la tablette si tu veux changer son icône.", 17, Ui.DOUX, 1);
+        note = Ui.texte(h, "Écris le nom voulu, par exemple Reddit, puis touche une des icônes proposées ou prends une image de la tablette.", 17, Ui.DOUX, 1);
         LinearLayout l = Ui.pile(h, false);
         l.setGravity(Gravity.CENTER_VERTICAL);
         apercu = new ImageView(h);
         apercu.setScaleType(ImageView.ScaleType.FIT_XY);
         apercu.setContentDescription("Icône choisie");
         Bitmap b = icone(h, paquet);
-        apercu.setImageBitmap(b != null ? b : origine);
+        apercu.setImageBitmap(b != null ? b : this.origine);
         Ui.arrondir(apercu, 24);
         l.addView(apercu, Ui.lp(h, 112, 112, 0, 0));
         champ = new EditText(h);
@@ -88,8 +99,8 @@ final class Apparence extends ScrollView {
         d.addView(champ, Ui.lp(h, Ui.M, 60, 0, 0));
         LinearLayout a = Ui.pile(h, false);
         a.addView(Ui.bouton(h, "Image de la tablette", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> h.choisirImage(this::lire)));
-        a.addView(Ui.bouton(h, "Remettre l'original", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> {
-            choisie = null; remise = true; champ.setText(defaut); apercu.setImageBitmap(origine); note.setText("");
+        a.addView(Ui.bouton(h, duPack != null ? "Remettre celle du pack" : "Remettre l'original", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> {
+            choisie = null; remise = true; champ.setText(defaut); apercu.setImageBitmap(this.origine); note.setText(""); entourer(null);
         }), Ui.lp(h, Ui.W, Ui.W, 12, 0));
         android.widget.HorizontalScrollView s = new android.widget.HorizontalScrollView(h);
         s.setHorizontalScrollBarEnabled(false);
@@ -101,7 +112,118 @@ final class Apparence extends ScrollView {
         p.addView(l, Ui.lp(h, Ui.M, Ui.W, 0, 28));
 
         p.addView(note, Ui.lp(h, Ui.W, Ui.W, 0, 26));
+        corps = Ui.pile(h, true);
+        p.addView(corps, Ui.lp(h, Ui.M, Ui.W, 0, 0));
+        if (duPack != null && origine != null) vignette(section(corps, "Icône de l'appli"), origine, "Icône de l'appli");
+        packs();
+        web();
         addView(p);
+    }
+
+    // ---- Icônes proposées
+
+    /** Un titre et une rangée qui défile. */
+    private LinearLayout section(LinearLayout corps, String titre) {
+        TextView t = Ui.texte(home, titre, 20, Ui.ENCRE, 2);
+        t.setAccessibilityHeading(true);
+        corps.addView(t, Ui.lp(home, Ui.W, Ui.W, 0, 28));
+        LinearLayout l = Ui.pile(home, false);
+        android.widget.HorizontalScrollView s = new android.widget.HorizontalScrollView(home);
+        s.setHorizontalScrollBarEnabled(false);
+        s.addView(l);
+        corps.addView(s, Ui.lp(home, Ui.M, Ui.W, 0, 14));
+        return l;
+    }
+
+    private void vignette(LinearLayout l, Bitmap b, String nom) {
+        ImageView v = new ImageView(home);
+        v.setScaleType(ImageView.ScaleType.FIT_XY);
+        v.setImageBitmap(b); v.setContentDescription(nom + " " + (l.getChildCount() + 1)); v.setFocusable(true);
+        Ui.arrondir(v, 18);
+        v.setOnClickListener(x -> { montrer(b); entourer(v); });
+        vignettes.add(v);
+        l.addView(v, Ui.lp(home, 84, 84, l.getChildCount() == 0 ? 0 : 14, 0));
+    }
+
+    private void entourer(ImageView pris) {
+        for (ImageView v : vignettes) {
+            v.setSelected(v == pris);
+            GradientDrawable g = null;
+            if (v == pris) { g = new GradientDrawable(); g.setCornerRadius(Ui.dp(home, 18)); g.setStroke(Ui.dp(home, 4), Ui.SOLEIL); }
+            v.setForeground(g);
+        }
+    }
+
+    /** Chaque pack installé montre ce qu'il a pour cette appli, qu'il soit choisi ou non. */
+    private void packs() {
+        LinearLayout place = Ui.pile(home, true);
+        corps.addView(place, Ui.lp(home, Ui.M, Ui.W, 0, 0));
+        java.util.Set<String> discretes = new java.util.HashSet<>(Prive.de(home).reglages().getStringSet("discretes", java.util.Collections.emptySet()));
+        new Thread(() -> Pack.installes(home).forEach((s, n) -> {
+            if (discretes.contains(s)) return;
+            List<Bitmap> l;
+            try { l = new Pack(home, s).propositions(home, paquet, defaut); } catch (android.content.pm.PackageManager.NameNotFoundException e) { return; }
+            if (!l.isEmpty()) home.runOnUiThread(() -> { LinearLayout r = section(place, n); for (Bitmap b : l) vignette(r, b, n); });
+        })).start();
+    }
+
+    /** Une plateforme connue ou une adresse déjà gardée est cherchée d'office ; le reste attend un toucher. */
+    private void web() {
+        web = section(corps, "Sur le web");
+        etat = Ui.texte(home, "", 17, Ui.DOUX, 1);
+        corps.addView(etat, Ui.lp(home, Ui.W, Ui.W, 0, 0));
+        corps.addView(Ui.bouton(home, "Chercher sur un site", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> demander()), Ui.lp(home, Ui.W, Ui.W, 0, 14));
+        String a = adresse();
+        if (a.isEmpty()) etat.setText("Écris l'adresse du site de cette appli pour voir ses icônes."); else chercher(a);
+    }
+
+    private String adresse() { return Prive.de(home).reglages().getString("adresse." + paquet, IconeSite.adresse(Plat.duPaquet(paquet))); }
+
+    /** Le nom de paquet reprend souvent l'adresse à l'envers : com.spotify.music donne spotify.com. Proposé, jamais visité d'office. */
+    private String supposee() {
+        String[] m = paquet.split("\\.");
+        return Site.est(paquet) || m.length < 3 || m[1].matches("google|android|github|gitlab") ? "" : m[1] + "." + m[0];
+    }
+
+    private void demander() {
+        EditText e = new EditText(home);
+        String a = adresse();
+        e.setSingleLine(); e.setHint("Adresse du site"); e.setText(a.isEmpty() ? supposee() : a.replaceFirst("(?i)^https?://", "")); e.setSelectAllOnFocus(true);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        android.widget.FrameLayout f = new android.widget.FrameLayout(home);
+        f.setPadding(Ui.dp(home, 20), Ui.dp(home, 8), Ui.dp(home, 20), 0);
+        f.addView(e);
+        Ui.valider(new android.app.AlertDialog.Builder(home).setTitle("Chercher sur un site").setView(f)
+            .setMessage("Écris l'adresse du service, par exemple reddit.com.")
+            .setPositiveButton("Chercher", (d, w) -> { String s = e.getText().toString().trim(); if (!s.isEmpty()) chercher(s); })
+            .setNegativeButton("Annuler", null).create(), e, EditorInfo.IME_ACTION_SEARCH);
+    }
+
+    /** Une recherche plus récente remplace celle-ci. L'adresse qui a donné des icônes est gardée pour la prochaine fois. */
+    private void chercher(String saisie) {
+        String adresse = "https://" + saisie.replaceFirst("(?i)^https?://", "");
+        int n = ++recherche;
+        for (int i = 0; i < web.getChildCount(); i++) vignettes.remove(web.getChildAt(i));
+        web.removeAllViews();
+        etat.setText("Recherche…");
+        new Thread(() -> {
+            List<Bitmap> l = habiller(IconeSite.toutes(adresse));
+            home.runOnUiThread(() -> {
+                if (n != recherche) return;
+                if (!l.isEmpty()) Prive.de(home).reglages().edit().putString("adresse." + paquet, adresse).apply();
+                for (Bitmap b : l) vignette(web, b, "Icône du site");
+                etat.setText(l.isEmpty() ? "Aucune icône trouvée sur " + adresse.substring(8) + ". Vérifie le Wi-Fi ou essaie une autre adresse." : "Trouvées sur " + adresse.substring(8));
+            });
+        }).start();
+    }
+
+    private List<Bitmap> habiller(List<Bitmap> l) {
+        List<Bitmap> r = new ArrayList<>();
+        for (Bitmap b : l) {
+            Bitmap x = Site.dessiner(new android.graphics.drawable.BitmapDrawable(home.getResources(), b));
+            if (r.stream().noneMatch(x::sameAs)) r.add(x);
+        }
+        return r;
     }
 
     private void clavier() {
@@ -123,7 +245,7 @@ final class Apparence extends ScrollView {
                 }));
             } catch (IOException | RuntimeException e) { Log.w("Accueil", "icône : " + e.getMessage()); }
             Bitmap r = b;
-            home.runOnUiThread(() -> { if (r != null) montrer(r); else note.setText("Cette image ne s'ouvre pas. Choisis-en une autre."); });
+            home.runOnUiThread(() -> { if (r != null) { montrer(r); entourer(null); } else note.setText("Cette image ne s'ouvre pas. Choisis-en une autre."); });
         }).start();
     }
 

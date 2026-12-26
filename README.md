@@ -35,7 +35,8 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 
 - Une barre en bas qui reprend l'aspect de la barre des tâches d'Android, avec tes applis épinglées.
 - Un tiroir avec toutes les applis, et le glisser-déposer pour déplacer, épingler ou masquer.
-- Un autre nom et une autre icône pour chaque appli, dans cet accueil seulement.
+- Un autre nom et une autre icône pour chaque appli, dans cet accueil seulement. Les icônes trouvées sur le site du service et dans tes packs sont proposées, et une image de la tablette convient aussi.
+- Les packs d'icônes compatibles Nova ou ADW, à choisir dans « Personnaliser », onglet « Applis et rangées ». Une appli absente du pack garde son icône.
 - Des applis « discrètes », cachées du tiroir. Elles s'ouvrent depuis « Personnaliser » avec le code de la tablette.
 
 **Au lit**
@@ -133,7 +134,8 @@ Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 | Twitch (`static-cdn.jtvnw.net`) | Le nom des chaînes que tu as ajoutées | Toutes les deux minutes, accueil affiché. Jamais en mode privé |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Les coordonnées de la ville choisie, ou le nom que tu cherches | Horloge de jour, toutes les 30 minutes. La météo peut être éteinte |
 | Discord (`discord.com` et ses serveurs) | Ton accord, puis l'appli que tu utilises, le type d'appareil (tablette ou smartphone), le titre et la progression si tu le permets, et l'adresse des images. Discord les télécharge lui-même chez PreMiD (`cdn.rcd.gg`), GitHub ou Metahub. Tu apparais aussi en ligne | Seulement si tu connectes ton compte, pendant une vidéo et dix minutes après une pause |
-| Le site d'une web app que tu ajoutes | L'adresse que tu as tapée | Une fois, pour trouver son icône |
+| Le site d'une web app que tu ajoutes | L'adresse que tu as tapée | À l'ajout, puis quand tu ouvres « Nom et icône » pour elle |
+| Le site d'une plateforme de streaming, ou celui que tu indiques | Une visite de sa page d'accueil | Quand tu ouvres « Nom et icône » pour elle, ou à ta demande. L'adresse est gardée sur la tablette |
 
 La ville de départ est Paris : change-la dans « Personnaliser », onglet « Au lit ». L'appli ne demande pas ta position.
 

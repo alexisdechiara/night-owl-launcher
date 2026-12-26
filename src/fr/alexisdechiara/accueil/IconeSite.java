@@ -9,6 +9,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -24,6 +25,61 @@ final class IconeSite {
 
     /** À appeler hors du fil principal. Renvoie null si rien de lisible n'est trouvé. */
     static Bitmap chercher(String adresse) {
+        Bitmap mieux = null;
+        int essais = 0;
+        for (String u : liens(adresse)) {
+            if (essais++ == 8) break;
+            Bitmap b = image(u);
+            if (b == null) continue;
+            if (mieux == null || b.getWidth() > mieux.getWidth()) mieux = b;
+            if (mieux.getWidth() >= 144) break;
+        }
+        return mieux;
+    }
+
+    /** Toutes les icônes assez grandes du site, la plus grande d'abord ; à défaut, la meilleure des petites. Hors du fil principal. */
+    static List<Bitmap> toutes(String adresse) {
+        List<Bitmap> l = new ArrayList<>();
+        int essais = 0;
+        for (String u : liens(adresse)) {
+            if (essais++ == 8) break;
+            Bitmap b = image(u);
+            if (b != null) l.add(b);
+        }
+        l.sort((a, b) -> b.getWidth() - a.getWidth());
+        if (l.size() > 1) l.subList(1, l.size()).removeIf(b -> b.getWidth() < 72);
+        return l;
+    }
+
+    /** L'adresse d'une plateforme connue, ou une chaîne vide. */
+    static String adresse(Plat p) {
+        switch (p == null ? "" : p.cle) {
+            case "netflix": return "https://www.netflix.com";
+            case "disney": return "https://www.disneyplus.com";
+            case "prime": return "https://www.primevideo.com";
+            case "crunchyroll": return "https://www.crunchyroll.com";
+            case "canal": return "https://www.canalplus.com";
+            case "hbomax": return "https://www.hbomax.com";
+            case "tf1": return "https://www.tf1.fr";
+            case "francetv": return "https://www.france.tv";
+            case "molotov": return "https://www.molotov.tv";
+            case "twitch": return "https://www.twitch.tv";
+            case "youtube": return "https://www.youtube.com";
+            case "arte": return "https://www.arte.tv";
+            case "m6": return "https://www.m6.fr";
+            case "apple": return "https://tv.apple.com";
+            case "paramount": return "https://www.paramountplus.com";
+            case "mubi": return "https://mubi.com";
+            case "pluto": return "https://pluto.tv";
+            case "rakuten": return "https://www.rakuten.tv";
+            case "plex": return "https://www.plex.tv";
+            case "kick": return "https://kick.com";
+            case "jellyfin": return "https://jellyfin.org";
+            default: return "";
+        }
+    }
+
+    private static List<String> liens(String adresse) {
         List<String> l = new ArrayList<>();
         try {
             URL[] arrivee = new URL[1];
@@ -42,24 +98,22 @@ final class IconeSite {
             l.addAll(petites);
             l.add(new URL(base, "/apple-touch-icon.png").toString());
             l.add(new URL(base, "/favicon.ico").toString());
+        } catch (IOException | RuntimeException e) { return new ArrayList<>(); }
+        l.removeIf(u -> u.matches("(?i).*\\.svg(\\?.*)?"));
+        return new ArrayList<>(new LinkedHashSet<>(l));
+    }
+
+    /** Null si l'image est illisible, trop petite ou loin d'être carrée. */
+    private static Bitmap image(String u) {
+        try {
+            byte[] o = lire(new URL(u), null);
+            BitmapFactory.Options t = new BitmapFactory.Options();
+            t.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(o, 0, o.length, t);
+            if (t.outWidth < 16 || t.outWidth > 2048 || t.outHeight > 2048) return null;
+            Bitmap b = BitmapFactory.decodeByteArray(o, 0, o.length);
+            return b == null || Math.max(b.getWidth(), b.getHeight()) > 1.5 * Math.min(b.getWidth(), b.getHeight()) ? null : b;
         } catch (IOException | RuntimeException e) { return null; }
-        Bitmap mieux = null;
-        int essais = 0;
-        for (String u : l) {
-            if (u.matches("(?i).*\\.svg(\\?.*)?") || essais++ == 8) continue;
-            try {
-                byte[] o = lire(new URL(u), null);
-                BitmapFactory.Options t = new BitmapFactory.Options();
-                t.inJustDecodeBounds = true;
-                BitmapFactory.decodeByteArray(o, 0, o.length, t);
-                if (t.outWidth < 16 || t.outWidth > 2048 || t.outHeight > 2048) continue;
-                Bitmap b = BitmapFactory.decodeByteArray(o, 0, o.length);
-                if (b == null || Math.max(b.getWidth(), b.getHeight()) > 1.5 * Math.min(b.getWidth(), b.getHeight())) continue;
-                if (mieux == null || b.getWidth() > mieux.getWidth()) mieux = b;
-                if (mieux.getWidth() >= 144) break;
-            } catch (IOException | RuntimeException e) { /* la suivante */ }
-        }
-        return mieux;
     }
 
     private static void manifeste(String u, List<String> l) {

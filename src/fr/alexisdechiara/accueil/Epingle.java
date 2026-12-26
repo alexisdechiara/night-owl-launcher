@@ -20,6 +20,7 @@ import android.widget.Toast;
 public final class Epingle extends Activity {
     private LinearLayout icones;
     private Bitmap choisie;
+    private String adresse = "";
     private boolean touchee;
 
     @Override protected void onCreate(Bundle b) {
@@ -42,6 +43,8 @@ public final class Epingle extends Activity {
             .setPositiveButton("Ajouter", (x, w) -> {
                 String cle = Site.ajouter(this, q, e.getText().toString().trim(), choisie);
                 if (cle == null) { Toast.makeText(this, "L'ajout n'a pas abouti. Recommence depuis le navigateur.", Toast.LENGTH_LONG).show(); return; }
+                // Pour reproposer les icônes du site au moment d'en changer.
+                if (!adresse.isEmpty()) Prive.de(this).reglages().edit().putString("adresse." + cle, adresse).apply();
                 startActivity(new Intent(this, Home.class).putExtra("site", cle));
             })
             .setNegativeButton("Annuler", null).setOnDismissListener(x -> finish()).create();
@@ -56,6 +59,7 @@ public final class Epingle extends Activity {
         boolean frais = Math.abs(System.currentTimeMillis() - r.getLong("siteQuand", 0)) < 15 * 60_000L;
         r.edit().remove("siteAdresse").remove("siteQuand").apply();
         if (u.isEmpty() || !frais) return;
+        adresse = u;
         new Thread(() -> {
             Bitmap i = IconeSite.chercher(u);
             if (i == null) return;
