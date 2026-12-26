@@ -163,6 +163,8 @@
         <item quantity="other">%1$d 天前打开</item>
     </plurals>
     <string name="lien_introuvable">未找到直达链接。请在 %2$s 中搜索“%1$s”。</string>
+    <string name="ouverture">正在打开“%1$s”…</string>
+    <string name="details_voir">查看详情</string>
     <string name="batterie_pourcent">%1$d%%</string>
     <string name="batterie_charge">%1$d%%，充电中</string>
     <string name="pause_a">%1$s 暂停</string>

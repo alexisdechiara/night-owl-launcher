@@ -98,17 +98,27 @@ final class Plat {
         return null;
     }
 
-    /** Lien direct vers le titre, sinon la recherche de la plateforme, sinon rien. */
-    private String adresse(Titre t) {
-        if (Series.inconnue(t)) return null;
+    /** Les adresses à essayer dans l'ordre : les liens directs vers le titre, puis la recherche de la plateforme si elle en a une. */
+    List<String> adresses(Titre t) {
+        if (Series.inconnue(t)) return new ArrayList<>();
+        List<String> l = Liens.ordre(t, t.lien.isEmpty() ? "" : wikidata(t));
         String q = Uri.encode(t.titre());
         switch (cle) {
-            case "netflix": return t.lien.isEmpty() ? "https://www.netflix.com/search?q=" + q : "https://www.netflix.com/title/" + t.lien;
-            case "disney": return t.lien.isEmpty() ? null : "https://www.disneyplus.com/" + (t.serie ? "series" : "movies") + "/wd/" + t.lien;
-            case "prime": return t.lien.isEmpty() ? "https://app.primevideo.com/search?phrase=" + q : "https://app.primevideo.com/detail/" + t.lien;
-            case "crunchyroll": return t.lien.isEmpty() ? null : "https://www.crunchyroll.com/series/" + t.lien;
-            case "francetv": return "https://www.france.tv/recherche/?q=" + q;
-            default: return null;
+            case "netflix": l.add("https://www.netflix.com/search?q=" + q); break;
+            case "prime": l.add("https://app.primevideo.com/search?phrase=" + q); break;
+            case "francetv": l.add("https://www.france.tv/recherche/?q=" + q); break;
+            default: break;
+        }
+        return l;
+    }
+
+    private String wikidata(Titre t) {
+        switch (cle) {
+            case "netflix": return "https://www.netflix.com/title/" + t.lien;
+            case "disney": return "https://www.disneyplus.com/" + (t.serie ? "series" : "movies") + "/wd/" + t.lien;
+            case "prime": return "https://app.primevideo.com/detail/" + t.lien;
+            case "crunchyroll": return "https://www.crunchyroll.com/series/" + t.lien;
+            default: return "";
         }
     }
 
@@ -118,11 +128,13 @@ final class Plat {
         if (p == null) return false;
         Ecran.lancer(t);
         if (Site.est(p)) return Site.ouvrir(c, p);
-        String a = t == null ? null : adresse(t);
-        if (a != null) try {
-            c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(a)).setPackage(p).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        if (t != null) for (String a : adresses(t)) try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(a)).setPackage(p).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            // Déjà ouverte, Disney+ ignore un lien de lecture et reste sur le titre d'avant : elle repart de zéro.
+            if (cle.equals("disney") && a.contains("/play/")) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            c.startActivity(i);
             return true;
-        } catch (ActivityNotFoundException | SecurityException e) { /* on ouvre l'appli */ }
+        } catch (ActivityNotFoundException | SecurityException e) { /* l'appli ne connaît pas cette adresse : la suivante, puis l'appli seule */ }
         c.startActivity(c.getPackageManager().getLaunchIntentForPackage(p));
         return t == null;
     }

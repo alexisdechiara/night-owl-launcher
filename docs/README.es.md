@@ -20,7 +20,7 @@ Se diseñó para una Pixel C con LineageOS 22.2 (Android 15). Es un proyecto per
 - Filas de tendencias de Netflix, Disney+, Prime Video, Crunchyroll, Canal+, HBO Max, TF1+ y France TV, y también de ARTE, M6+, Apple TV, Paramount+, MUBI, Pluto TV, Rakuten TV y Plex si las instalas.
 - Tus canales de Twitch, primero los que están en directo, con su imagen. Basta con escribir su nombre. Se abren en la app predeterminada de Android, Twitch o Xtra.
 - «Seguir viendo», «Mi lista» y «Para ti». Las sugerencias se calculan en la tablet.
-- Las películas y series se abren directamente cuando la plataforma lo permite. Si no, se abre una búsqueda del título o simplemente la app.
+- Tocar una película o una serie la abre en su app: la película empieza, la serie muestra su ficha para seguir viéndola, o un episodio en las plataformas que no ofrecen nada mejor. Los enlaces se recuerdan. Sin enlace, se abre una búsqueda del título o simplemente la app. Mantén pulsado un título para ver los detalles, o elige en «Personalizar» qué hace un toque.
 - Twitch, YouTube, Kick y Jellyfin tienen su icono, sin fila de tendencias. Molotov y Free TV también, pero solo si las añades.
 - Cualquier app de streaming se puede quitar del inicio y volver a poner, sin desinstalarla.
 - Cualquier otra app puede convertirse en plataforma. Si no está en los catálogos, se abre sin recomendaciones.
@@ -140,6 +140,7 @@ Contacta directamente con estos servidores, que por tanto ven tu dirección IP:
 | OmniCatalogs y Streaming Catalogs (`*.baby-beamup.club`) | La plataforma solicitada. El segundo sirve de reserva | Al abrir el inicio, como mucho cada 12 horas, o si lo pides |
 | Wikidata (`query.wikidata.org`) | Los identificadores IMDb de los títulos recibidos y el idioma de la app. El nombre de los títulos de «Seguir viendo» y «Mi lista» que no están en las tendencias, y el del título en curso para Discord | Cuando llegan títulos nuevos y luego cada semana para los que siguen incompletos. Una vez por título y por arranque para encontrar su imagen |
 | Cinemeta (`v3-cinemeta.strem.io`) | El identificador del título de la imagen grande. El nombre de esos mismos títulos si Wikidata no los conoce. El nombre de una serie de Netflix, leído en pantalla o escrito por ti, y luego su identificador para corregir el número de episodio | Cuando faltan el año y la duración. Una vez por título y por arranque para su imagen y sus temporadas |
+| JustWatch (`apis.justwatch.com`) | Las plataformas instaladas. El nombre de un título que abres si su enlace aún no se conoce | Cuando un título de las tendencias no tiene enlace, como máximo cada 12 horas. Cuando abres un título sin enlace reciente |
 | Metahub (`images.metahub.space`) | El identificador de los títulos cuya imagen se muestra | Al mostrarla; después la imagen se guarda, salvo la de un título buscado por nombre |
 | Twitch (`static-cdn.jtvnw.net`) | El nombre de los canales que has añadido | Cada dos minutos mientras el inicio está visible. Nunca en modo privado |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Las coordenadas de la ciudad elegida, o el nombre que buscas | Reloj de día, cada 30 minutos. El tiempo se puede desactivar |
@@ -169,6 +170,7 @@ El modo privado detiene el historial, no estos intercambios. Cuando abres una pe
 
 - Títulos y tendencias: OmniCatalogs, Streaming Catalogs, Cinemeta y Metahub.
 - Títulos traducidos, descripciones y enlaces directos: [Wikidata](https://www.wikidata.org/), bajo CC0.
+- Enlaces directos: JustWatch, mediante un servicio que no documenta ni ofrece a otras apps. Puede dejar de funcionar; entonces se usan los enlaces de Wikidata.
 - El tiempo: [Open-Meteo](https://open-meteo.com/), bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Fuentes: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) e [Instrument Sans](https://github.com/Instrument/instrument-sans), bajo [SIL Open Font License 1.1](../licences/OFL-1.1.txt).
 - Botón «Todas las apps»: Android Open Source Project, Launcher3, bajo [Apache 2.0](../licences/Apache-2.0.txt).

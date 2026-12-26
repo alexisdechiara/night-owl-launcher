@@ -168,6 +168,7 @@ final class Prive {
         if (i >= 0) {
             Titre a = vus.remove(i);
             n.episode = a.episode;
+            if (n.lie < a.lie) n.lier(a.lecture, a.page, a.lie);
             // Ouvert depuis l'accueil : on ne sait encore rien de plus que la dernière fois.
             if (episode == null || episode.isEmpty()) { n.brut = a.brut; if (duree == 0) { n.position = a.position; n.duree = a.duree; } }
             // Avant, un film Crunchyroll était noté avec son propre nom comme épisode.
@@ -181,6 +182,15 @@ final class Prive {
         while (vus.size() > HISTORIQUE) vus.remove(vus.size() - 1);
         dernierLancement = n.vu;
         ecrire();
+    }
+
+    /** Garde le lien direct trouvé avec le titre, dans l'historique et dans la liste. */
+    synchronized void lier(Titre t) {
+        if (mode()) return;
+        boolean change = false;
+        for (List<Titre> l : Arrays.asList(vus, liste)) for (Titre x : l)
+            if (x.id.equals(t.id) && x.plat.equals(t.plat)) { x.lier(t.lecture, t.page, t.lie); change = true; }
+        if (change) ecrire();
     }
 
     /** Où en est la lecture. Écrit au plus une fois par minute. */

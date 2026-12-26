@@ -163,6 +163,8 @@
         <item quantity="other">dibuka %1$d hari lalu</item>
     </plurals>
     <string name="lien_introuvable">Tautan langsung tidak ditemukan. Cari “%1$s” di %2$s.</string>
+    <string name="ouverture">Membuka “%1$s”…</string>
+    <string name="details_voir">Lihat detail</string>
     <string name="batterie_pourcent">%1$d%%</string>
     <string name="batterie_charge">%1$d%%, mengisi daya</string>
     <string name="pause_a">Jeda pukul %1$s</string>

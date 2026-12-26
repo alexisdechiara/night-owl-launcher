@@ -166,6 +166,8 @@
         <item quantity="other">открыто %1$d дня назад</item>
     </plurals>
     <string name="lien_introuvable">Прямая ссылка не найдена. Найдите «%1$s» в %2$s.</string>
+    <string name="ouverture">Открываем «%1$s»…</string>
+    <string name="details_voir">Подробнее</string>
     <string name="batterie_pourcent">%1$d %%</string>
     <string name="batterie_charge">%1$d %%, заряжается</string>
     <string name="pause_a">Пауза в %1$s</string>

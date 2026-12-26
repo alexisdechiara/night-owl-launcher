@@ -20,7 +20,7 @@ Night Owl Launcher 把平板的主屏幕换成一个专为挑选内容而设计�
 - 热门栏目：Netflix、Disney+、Prime Video、Crunchyroll、Canal+、HBO Max、TF1+ 和 France TV；安装后还支持 ARTE、M6+、Apple TV、Paramount+、MUBI、Pluto TV、Rakuten TV 和 Plex。
 - 你的 Twitch 频道，正在直播的排在前面，并带有图片。只需输入频道名。它们会在 Android 的默认应用（Twitch 或 Xtra）中打开。
 - “继续观看”“我的片单”和“为你推荐”。推荐在平板上计算。
-- 平台允许时，电影和剧集会直接打开；否则会打开标题搜索，或只打开应用。
+- 点按电影或剧集会在对应的应用中打开：电影直接播放，剧集显示详情页以便继续观看；如果平台没有更好的链接，则打开某一集。链接会被记住。没有链接时，会打开标题搜索，或只打开应用。长按标题可查看详情，也可以在设置中选择点按的作用。
 - Twitch、YouTube、Kick 和 Jellyfin 有图标，但没有热门栏目。Molotov 和 Free TV 也是如此，但需要你自己添加。
 - 任何流媒体应用都可以从主屏幕移除再放回，无需卸载。
 - 其他任何应用也可以成为平台。如果目录中没有它，它就只会打开，不提供推荐。
@@ -140,6 +140,7 @@ export ANDROID_HOME=/path/to/the/sdk
 | OmniCatalogs 和 Streaming Catalogs（`*.baby-beamup.club`） | 所请求的平台。第二个是备用 | 打开主屏幕时，最多每 12 小时一次，或按你的要求 |
 | Wikidata（`query.wikidata.org`） | 收到的标题的 IMDb ID 和应用语言。“继续观看”和“我的片单”中不在热门内容里的标题名称，以及用于 Discord 的当前标题 | 有新标题时，之后对仍不完整的标题每周一次。每次启动时每个标题一次，用于查找图片 |
 | Cinemeta（`v3-cinemeta.strem.io`） | 大图中标题的 ID。Wikidata 找不到时，上述标题的名称。从屏幕读取或由你输入的 Netflix 剧名，然后是其 ID，用于修正集数 | 缺少年份和时长时。每次启动时每个标题一次，用于获取图片和季数 |
+| JustWatch（`apis.justwatch.com`） | 已安装的平台。你打开的标题的名称（如果尚不知道其链接） | 热门标题没有链接时，最多每 12 小时一次。你打开没有近期链接的标题时 |
 | Metahub（`images.metahub.space`） | 显示图片的标题的 ID | 显示时，之后图片会保存下来，按名称搜索的标题除外 |
 | Twitch（`static-cdn.jtvnw.net`） | 你添加的频道名称 | 主屏幕可见时每两分钟一次。隐私模式下绝不发送 |
 | Open-Meteo（`api.open-meteo.com`、`geocoding-api.open-meteo.com`） | 所选城市的坐标，或你搜索的名称 | 白天时钟，每 30 分钟一次。天气可以关闭 |
@@ -169,6 +170,7 @@ export ANDROID_HOME=/path/to/the/sdk
 
 - 标题和热门内容：OmniCatalogs、Streaming Catalogs、Cinemeta 和 Metahub。
 - 标题译名、简介和直达链接：[Wikidata](https://www.wikidata.org/)，CC0。
+- 直达链接：JustWatch，通过一项它未公开文档、也不向其他应用提供的服务。该服务可能停止工作，届时改用 Wikidata 的链接。
 - 天气：[Open-Meteo](https://open-meteo.com/)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 - 字体：[Bricolage Grotesque](https://github.com/ateliertriay/bricolage) 和 [Instrument Sans](https://github.com/Instrument/instrument-sans)，[SIL Open Font License 1.1](../licences/OFL-1.1.txt)。
 - “所有应用”按钮：Android Open Source Project，Launcher3，[Apache 2.0](../licences/Apache-2.0.txt)。
