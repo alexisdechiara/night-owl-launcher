@@ -7,6 +7,8 @@ import android.util.LruCache;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -45,17 +47,28 @@ final class Affiches {
         String s = nom.replace("\\", "\\\\").replace("\"", "\\\"").replaceAll("[\\r\\n]+", " ");
         String q = "SELECT ?imdb ?n WHERE { VALUES ?t { \"" + s + "\"@fr \"" + s + "\"@en } ?i rdfs:label ?t ; wdt:P345 ?imdb ; wikibase:sitelinks ?n ."
             + " FILTER(STRSTARTS(?imdb, \"tt\")) } ORDER BY DESC(?n) LIMIT 1";
-        JSONArray b;
-        try { b = new JSONObject(Catalogue.lire("https://query.wikidata.org/sparql", "query=" + URLEncoder.encode(q, "UTF-8"))).getJSONObject("results").getJSONArray("bindings"); }
+        try { JSONArray b = demander(q); return b.length() == 0 ? "" : valeur(b.getJSONObject(0), "imdb"); }
         catch (java.io.IOException e) { return ""; } // Cinemeta peut encore répondre
-        return b.length() == 0 ? "" : b.getJSONObject(0).getJSONObject("imdb").getString("value");
     }
 
+    private static JSONArray demander(String q) throws Exception { return new JSONObject(Catalogue.lire("https://query.wikidata.org/sparql", "query=" + URLEncoder.encode(q, "UTF-8"))).getJSONObject("results").getJSONArray("bindings"); }
+    private static String valeur(JSONObject o, String cle) throws Exception { return o.getJSONObject(cle).getString("value"); }
+
+    /** Cinemeta trouve « La Casa de papel » mais répond « Money Heist » : Wikidata confirme alors que c'est bien un de ses noms, aux majuscules près. */
     private static String cinemeta(String nom) throws Exception {
+        List<String> ids = new ArrayList<>();
         for (String type : new String[] {"series", "movie"}) {
             JSONArray l = new JSONObject(Catalogue.lire("https://v3-cinemeta.strem.io/catalog/" + type + "/top/search=" + URLEncoder.encode(nom, "UTF-8").replace("+", "%20") + ".json", null)).optJSONArray("metas");
-            for (int i = 0; l != null && i < l.length(); i++) if (meme(nom, l.getJSONObject(i).optString("name"))) return l.getJSONObject(i).optString("id");
+            for (int i = 0; l != null && i < Math.min(5, l.length()); i++) {
+                String id = l.getJSONObject(i).optString("id");
+                if (!id.matches("tt\\d+")) continue;
+                if (meme(nom, l.getJSONObject(i).optString("name"))) return id;
+                ids.add(id);
+            }
         }
+        if (ids.isEmpty()) return "";
+        JSONArray b = demander("SELECT ?imdb ?l WHERE { VALUES ?imdb { \"" + String.join("\" \"", ids) + "\" } ?i wdt:P345 ?imdb ; rdfs:label|skos:altLabel ?l . FILTER(LANG(?l) IN (\"fr\", \"en\")) }");
+        for (String id : ids) for (int i = 0; i < b.length(); i++) if (id.equals(valeur(b.getJSONObject(i), "imdb")) && meme(nom, valeur(b.getJSONObject(i), "l"))) return id;
         return "";
     }
 
