@@ -1335,15 +1335,15 @@ public final class Home extends Activity {
         refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
     }
 
-    /** Une option en plus, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
+    /** Une amélioration, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
     private void reconnaissance(LinearLayout p) {
         List<String> noms = new ArrayList<>();
         for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
         if (noms.isEmpty()) return;
-        LinearLayout c = carteDetente(p, "En option");
+        LinearLayout c = carteDetente(p, "Amélioration");
         int d = noms.size() - 1;
         String l = d == 0 ? noms.get(0) : String.join(", ", noms.subList(0, d)) + " et " + noms.get(d);
-        c.addView(Perso.ligneInterrupteur(this, "Reconnaissance améliorée des séries", Ecran.actif(this), o -> {
+        c.addView(Perso.ligneInterrupteur(this, "Reconnaissance améliorée des séries (bêta)", Ecran.actif(this), o -> {
             if (!o) { if (!Ecran.couper()) reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS); getWindow().getDecorView().postDelayed(this::rafraichirTitres, 400); return; }
             new AlertDialog.Builder(this).setTitle("Reconnaissance améliorée des séries")
                 .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. " + (noms.contains("Netflix") ? "Netflix est lu hors du lecteur vidéo, car il n'y montre pas ce nom. Les autres ne sont lus que dans leur lecteur. " : "Seul leur lecteur vidéo est lu. ") + "Seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
