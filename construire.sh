@@ -26,7 +26,7 @@ if [ -n "$AAR" ]; then
     "$CXX" --target="${x#*:}" -std=c++17 -O2 -fPIC -shared -static-libstdc++ -Wl,-z,max-page-size=16384 -I"$ENTETES" jni/discord.cpp \
       -L"build/aar/jni/$ABI" -ldiscord_partner_sdk -llog -o "build/natif/lib/$ABI/libnightowl_discord.so"
   done
-  EXTRA=(build/aar/classes.jar)
+  EXTRA=($(find build/aar -name '*.jar'))
 fi
 "$BT/aapt2" compile --dir res -o build/res.zip
 # Sans sous-dossier : sous Windows, aapt2 écrit « scenes\\x », qu'Android ne retrouve pas.
