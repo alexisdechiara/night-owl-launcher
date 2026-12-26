@@ -4,3 +4,5 @@ build/
 # Clé de signature : à garder en local, jamais publiée
 *.jks
 *.mdp
+# SDK de Discord : propriétaire, à télécharger soi-même
+discord/

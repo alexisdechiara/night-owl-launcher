@@ -100,6 +100,7 @@ final class Plat {
 
     /** Lien direct vers le titre, sinon la recherche de la plateforme, sinon rien. */
     private String adresse(Titre t) {
+        if (Series.inconnue(t)) return null;
         String q = Uri.encode(t.titre());
         switch (cle) {
             case "netflix": return t.lien.isEmpty() ? "https://www.netflix.com/search?q=" + q : "https://www.netflix.com/title/" + t.lien;
@@ -115,6 +116,7 @@ final class Plat {
     boolean ouvrir(Context c, Titre t) {
         String p = installe(c);
         if (p == null) return false;
+        Ecran.lancer(t);
         if (Site.est(p)) return Site.ouvrir(c, p);
         String a = t == null ? null : adresse(t);
         if (a != null) try {

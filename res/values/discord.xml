@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- « discord- » suivi de l'Application ID du portail développeur de Discord. Cet identifiant est public. 0 : pas encore réglé. -->
+    <string name="discord_schema" translatable="false">discord-1586401953641136221</string>
+</resources>

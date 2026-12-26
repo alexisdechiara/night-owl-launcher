@@ -105,6 +105,7 @@ public final class Home extends Activity {
         setContentView(racine);
         glisser = new Glisser(racine, () -> remplir(false));
         construire();
+        Discord.preparer(this);
         ouvrirDepuis(getIntent());
     }
 
@@ -144,6 +145,16 @@ public final class Home extends Activity {
 
     private void ouvrirDepuis(Intent i) {
         if (i.getBooleanExtra("veille", false)) { i.removeExtra("veille"); passerVerrou(); }
+        if (Discord.estRetour(this, i.getData())) {
+            Uri u = i.getData();
+            i.setData(null);
+            Discord.revenir(this, u, erreur -> {
+                if (erreur == null) { reglages.edit().putBoolean("discord", true).apply(); Discord.preparer(this); Suivi.maintenant(); }
+                if (isDestroyed()) return;
+                dire(erreur == null ? "Compte Discord connecté." : erreur);
+                discord();
+            });
+        }
         String site = i.getStringExtra("site");
         if (site != null) {
             i.removeExtra("site");
@@ -160,6 +171,8 @@ public final class Home extends Activity {
     @Override protected void onResume() {
         super.onResume();
         horloge.run();
+        Discord.change = () -> { if (!isDestroyed()) { remplirRonds(); if (refaireDiscord != null) refaireDiscord.run(); } };
+        Suivi.maintenant();
         remplir(false);
         actualiserChaines();
         catalogue.rafraichir(() -> { if (!isDestroyed()) remplir(false); });
@@ -173,6 +186,8 @@ public final class Home extends Activity {
 
     @Override public void onWindowFocusChanged(boolean a) {
         super.onWindowFocusChanged(a);
+        // Au retour des réglages d'Android, une autorisation a pu changer.
+        if (a && refaireTitres != null) refaireTitres.run();
         WindowInsetsController c = getWindow().getInsetsController();
         if (a && c != null) {
             c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
@@ -466,7 +481,7 @@ public final class Home extends Activity {
             Plat p = Plat.de(c);
             if (p == null && cache) continue;
             if (c.equals("chaines")) { if (twitch()) { noms.add(e.getValue()); cles.add(c); l.add(chaines()); } continue; }
-            List<Titre> t = p != null ? catalogue.de(p) : c.equals("reprendre") ? visibles(prive.vus) : c.equals("liste") ? visibles(prive.liste) : pourToi();
+            List<Titre> t = p != null ? catalogue.de(p) : c.equals("reprendre") ? reprendre() : c.equals("liste") ? visibles(prive.liste) : pourToi();
             if (!t.isEmpty()) { noms.add(e.getValue()); cles.add(c); l.add(t); }
         }
         StringBuilder s = new StringBuilder();
@@ -474,8 +489,11 @@ public final class Home extends Activity {
         String v = voulue();
         if (v.equals("derniere")) poser(visibles(prive.vus).get(0), v);
         else if (!v.isEmpty()) decor(v);
-        else if (choisi == null || !scene.isEmpty() || force && !tousVisibles(l, choisi)) choisir(premier(l));
-        else choisir(choisi);
+        else {
+            // Le titre montré a pu changer de nom, d'épisode ou disparaître depuis : Suivi le reconnaît parfois après coup. Un titre touché ou cherché reste tant qu'il n'est pas retiré.
+            Titre x = choisi == null || !scene.isEmpty() ? null : retrouver(l, choisi);
+            choisir(x != null ? x : choisi == null || !scene.isEmpty() || force || !choisiMain ? premier(l) : choisi);
+        }
         if (!force && s.toString().equals(signature)) return;
         signature = s.toString();
         rangees.removeAllViews();
@@ -487,12 +505,16 @@ public final class Home extends Activity {
         rangees.post(this::charger);
     }
 
-    private static boolean tousVisibles(List<List<Titre>> l, Titre t) {
-        for (List<Titre> x : l) for (Titre y : x) if (y.id.equals(t.id) && y.plat.equals(t.plat)) return true;
-        return false;
+    private static Titre retrouver(List<List<Titre>> l, Titre t) {
+        for (List<Titre> x : l) if (x.contains(t)) return t;
+        for (List<Titre> x : l) for (Titre y : x) if (y.id.equals(t.id) && y.plat.equals(t.plat)) return y;
+        return null;
     }
 
     private static Titre premier(List<List<Titre>> l) { for (List<Titre> x : l) if (!x.isEmpty() && !x.get(0).id.startsWith("twitch:")) return x.get(0); return null; }
+
+    /** L'historique garde plus de titres que la rangée n'en montre. */
+    private List<Titre> reprendre() { List<Titre> l = visibles(prive.vus); return l.size() > 20 ? l.subList(0, 20) : l; }
 
     private List<Titre> visibles(List<Titre> l) {
         List<Titre> r = new ArrayList<>();
@@ -680,7 +702,7 @@ public final class Home extends Activity {
         if (reglages.getBoolean("tags", true)) c.addView(d, Ui.lp(this, Ui.W, Ui.W, 0, ecrits ? 6 : 9));
         c.setFocusable(true);
         c.setContentDescription(t.titre() + ", " + nom(p) + ", " + sous);
-        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
+        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t, false); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
         c.setOnLongClickListener(v -> { menuTitre(t, reprise); return true; });
         return c;
     }
@@ -699,10 +721,24 @@ public final class Home extends Activity {
                 int x = o[0] + c.getLeft();
                 if (x > large || x + c.getWidth() < -marge) continue;
                 ImageView v = (ImageView) ((FrameLayout) ((LinearLayout) c).getChildAt(0)).getChildAt(0);
-                if (v.getTag() instanceof Titre) Img.charger(v, ((Titre) v.getTag()).id, false, affiches());
+                if (!(v.getTag() instanceof Titre)) continue;
+                String id = image((Titre) v.getTag());
+                if (!id.isEmpty()) Img.charger(v, id, false, affiches());
             }
         }
     }
+
+    /** L'identifiant dont montrer l'image. Un titre hors des tendances n'en a pas : il est cherché par son nom, et revoir la pose dès qu'elle est trouvée. */
+    private String image(Titre t) { return !t.id.startsWith("local:") || Series.inconnue(t) ? t.id : prive.mode() ? "" : Affiches.identifiant(t.titre(), revoir); }
+
+    private final Runnable revoir = () -> {
+        if (isDestroyed()) return;
+        charger();
+        rafraichirTitres();
+        if (choisi != null && choisi.id.startsWith("local:") && (scene.isEmpty() || scene.equals("derniere")) && !sansAffiche()) grande(choisi);
+    };
+
+    private void grande(Titre t) { Img.grande(fond, image(t), b -> { if (choisi == t) teinter(b); }); }
 
     private void choisir(Titre t) { poser(t, ""); }
 
@@ -733,7 +769,7 @@ public final class Home extends Activity {
         garder.setText(prive.dansListe(t.id) ? "Dans ma liste" : "Ajouter à ma liste");
         if (change) {
             fond.setBackgroundColor(t.id.startsWith("local:") ? Plat.de(t.plat).fond : 0);
-            if (!sansAffiche()) Img.grande(fond, t.id, b -> { if (choisi == t) teinter(b); });
+            if (!sansAffiche()) grande(t);
             catalogue.details(t, () -> { if (choisi == t && scene.equals(s) && !isDestroyed()) poser(t, s); });
         }
     }
@@ -1216,23 +1252,25 @@ public final class Home extends Activity {
                 epingles.addView(v, Ui.lp(this, tailleDock(), tailleDock(), (epingles.getChildCount() == 1 ? 26.5f : 23) * echelleDock(), 0));
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
-        for (String c : accesChoisis()) { Acces a = acces(c); rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()); }
+        for (String c : accesChoisis()) { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, "Toutes les applis", false, v -> autres(false));
     }
 
     // ---- Accès rapides, en haut à droite. L'ordre et le choix se font dans Personnaliser.
 
-    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android"};
+    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android", "discord"};
 
     static final class Acces {
         final String court, nom; final int icone; final boolean allume; final Runnable action;
+        /** Une appli dont le logo remplace l'icône, ou null. */
+        String appli;
         /** court s'écrit sous le bouton dans les paramètres, nom est lu par TalkBack. */
         Acces(String court, String nom, int icone, boolean allume, Runnable action) { this.court = court; this.nom = nom; this.icone = icone; this.allume = allume; this.action = action; }
     }
 
     List<String> accesChoisis() {
         List<String> l = new ArrayList<>();
-        for (String c : reglages.getString("acces", "detente,minuteur,prive,regler").split(",")) if (Arrays.asList(ACCES).contains(c) && !l.contains(c)) l.add(c);
+        for (String c : reglages.getString("acces", "detente,minuteur,prive,discord,regler").split(",")) if (Arrays.asList(ACCES).contains(c) && !l.contains(c)) l.add(c);
         // Sans lui, plus moyen de revenir ici.
         if (!l.contains("regler")) l.add("regler");
         return l;
@@ -1243,12 +1281,7 @@ public final class Home extends Activity {
         switch (c) {
             case "detente": return new Acces("Détente", "Mode détente", R.drawable.ic_detente, Detente.joue(), this::detente);
             case "minuteur": return new Acces("Minuteur", "Minuteur de sommeil", R.drawable.ic_lune, Minuteur.fin(this) > 0, () -> soiree(false));
-            case "prive": return new Acces("Mode privé", prive.mode() ? "Quitter le mode privé" : "Passer en mode privé", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, prive.mode(), () -> {
-                prive.mode(!prive.mode());
-                choisi = null;
-                remplir(true);
-                dire(prive.mode() ? "Mode privé : rien n'est noté." : "Mode privé terminé.");
-            });
+            case "prive": return new Acces("Titres à reprendre", "Titres à reprendre, " + (prive.mode() ? "désactivés" : "activés"), prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, !prive.mode(), this::titres);
             case "filtre": {
                 boolean oui = nocturne();
                 return new Acces("Éclairage nocturne", oui ? "Éclairage nocturne, activé" : "Éclairage nocturne, désactivé", R.drawable.ic_bougie, oui, this::basculerNocturne);
@@ -1273,17 +1306,213 @@ public final class Home extends Activity {
                 if (sansAffiche()) { choisir(t); fiche(t); return; }
                 choisiMain = true; choisir(t); defile.smoothScrollTo(0, 0);
             });
+            case "discord": {
+                Presence.Lecture l = Presence.courante();
+                Acces a = new Acces("Rich Presence", l == null ? "Discord Rich Presence" : "Discord Rich Presence, montre " + l.nom, R.drawable.ic_discord, false, this::discord);
+                if (l != null) a.appli = l.paquet;
+                return a;
+            }
             case "applis": return new Acces("Toutes les applis", "Tiroir d'applis", R.drawable.ic_applis, false, () -> autres(false));
             case "android": return new Acces("Paramètres Android", "Paramètres d'Android", R.drawable.ic_engrenage, false, () -> reglageAndroid(Settings.ACTION_SETTINGS));
             default: return new Acces("Personnaliser", "Personnaliser l'accueil", R.drawable.ic_regler, false, this::personnaliser);
         }
     }
 
+    /** Prévient avant de passer en mode privé, qui vide l'accueil de ses rangées personnelles. En sortir ne demande rien. */
+    private void basculerPrive() {
+        if (prive.mode()) { prive(false); return; }
+        new AlertDialog.Builder(this).setTitle("Désactiver les titres à reprendre ?")
+            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré, puis rallume « Noter ce que je regarde », pour tout retrouver.")
+            .setPositiveButton("Désactiver", (d, w) -> prive(true)).setNegativeButton("Annuler", null).show();
+    }
+
+    private void prive(boolean oui) {
+        prive.mode(oui);
+        if (oui) Presence.arreter(this); else Suivi.maintenant();
+        choisi = null;
+        remplir(true); remplirRonds();
+        if (refaireTitres != null) refaireTitres.run();
+        dire(oui ? "Rien n'est noté." : "Les titres sont de nouveau notés.");
+    }
+
+    private Runnable refaireTitres;
+
+    /** Ce que l'œil ouvre : l'état du suivi, les autorisations et le bouton pour couper. */
+    private void titres() {
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 56));
+        garnirTitres(p);
+        montrer(new Feuille(this, null, p, this::fermer));
+        refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
+    }
+
+    /** Une amélioration, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
+    private void reconnaissance(LinearLayout p) {
+        List<String> noms = new ArrayList<>();
+        for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
+        if (noms.isEmpty()) return;
+        LinearLayout c = carteDetente(p, "Amélioration");
+        int d = noms.size() - 1;
+        String l = d == 0 ? noms.get(0) : String.join(", ", noms.subList(0, d)) + " et " + noms.get(d);
+        c.addView(Perso.ligneInterrupteur(this, "Reconnaissance améliorée des séries (bêta)", Ecran.actif(this), o -> {
+            if (!o) { if (!Ecran.couper()) reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS); getWindow().getDecorView().postDelayed(this::rafraichirTitres, 400); return; }
+            new AlertDialog.Builder(this).setTitle("Reconnaissance améliorée des séries")
+                .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. " + (noms.contains("Netflix") ? "Netflix est lu hors du lecteur vidéo, car il n'y montre pas ce nom. Les autres ne sont lus que dans leur lecteur. " : "Seul leur lecteur vidéo est lu. ") + "Seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
+                .setPositiveButton("Ouvrir le réglage", (x, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show();
+        }), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        texteDiscord(c, l + (d > 0 ? " ne donnent" : " ne donne") + " pas toujours le nom de la série. Cette amélioration le lit à l'écran, pour trouver plus de noms et d'images. Sans elle, l'historique fonctionne, et tu peux corriger chaque titre toi-même.");
+    }
+
+    private boolean toutHistorique;
+
+    private void garnirTitres(LinearLayout p) {
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = Ui.texte(this, "Titres à reprendre", 32, Ui.ENCRE, 0);
+        t.setAccessibilityHeading(true);
+        l.addView(t);
+        TextView b = Ui.texte(this, "Bêta", 15, Ui.FOND, 3);
+        b.setBackground(Ui.forme(this, Ui.SOLEIL, 12)); b.setPadding(Ui.dp(this, 10), Ui.dp(this, 3), Ui.dp(this, 10), Ui.dp(this, 3));
+        l.addView(b, Ui.lp(this, Ui.W, Ui.W, 14, 0));
+        p.addView(l);
+        p.addView(Ui.texte(this, "L'accueil note ce que tu regardes pour le reprendre plus vite. Certains titres peuvent manquer ou être mal reconnus.", 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+
+        boolean coupe = prive.mode();
+        LinearLayout c = Ui.pile(this, true);
+        c.setBackground(Ui.forme(this, Ui.CARTE, 24)); c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
+        p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 24));
+        c.addView(Perso.ligneInterrupteur(this, "Noter ce que je regarde", !coupe, o -> basculerPrive()));
+        texteDiscord(c, coupe ? "Rien n'est noté, et « Reprendre », « Ma liste » et « Pour toi » sont cachés. Tes titres sont toujours là." : "Tes titres sont notés sur la tablette, chiffrés. Leur nom sert aussi à chercher leur image en ligne.");
+        if (coupe) return;
+        if (!Suivi.actif(this)) {
+            texteDiscord(c, "Il manque une autorisation : sans elle, seuls les films lancés depuis l'accueil sont notés.");
+            c.addView(Ui.bouton(this, "Autoriser", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        }
+        historique(p);
+        reconnaissance(p);
+    }
+
+    // ---- L'historique et ses corrections
+
+    private void historique(LinearLayout p) {
+        List<Titre> l = visibles(prive.vus);
+        LinearLayout c = carteDetente(p, "Historique");
+        if (l.isEmpty()) { texteDiscord(c, "Rien pour l'instant. Ce que tu regardes apparaîtra ici."); return; }
+        int n = toutHistorique ? l.size() : Math.min(5, l.size());
+        for (int i = 0; i < n; i++) c.addView(ligneHistorique(l.get(i)), Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 8 : 4));
+        LinearLayout b = Ui.pile(this, false);
+        if (l.size() > 5) b.addView(Ui.bouton(this, toutHistorique ? "Réduire" : "Voir les " + l.size() + " titres", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutHistorique = !toutHistorique; refaireTitres.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 0));
+        b.addView(Ui.bouton(this, "Effacer l'historique", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Effacer l'historique ?")
+            .setMessage("Les titres de « Reprendre » seront supprimés de la tablette. « Ma liste » et tes corrections restent. C'est définitif.")
+            .setPositiveButton("Effacer", (d, w) -> { prive.viderHistorique(); choisi = null; titresChanges(); }).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, l.size() > 5 ? 10 : 0, 0));
+        c.addView(b, Ui.lp(this, Ui.W, Ui.W, 0, 14));
+    }
+
+    private void titresChanges() { remplir(true); rafraichirTitres(); }
+
+    private void rafraichirTitres() { if (refaireTitres != null && !isDestroyed()) refaireTitres.run(); }
+
+    private String episode(Titre t) { return t.brut.isEmpty() ? t.episode : prive.numero(t, t.brut, Series.corriger(t, t.brut, this::rafraichirTitres)); }
+
+    private View ligneHistorique(Titre t) {
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
+        ImageView v = new ImageView(this);
+        v.setScaleType(ImageView.ScaleType.CENTER_CROP); v.setBackgroundColor(Ui.SURFACE); Ui.arrondir(v, 10);
+        Img.charger(v, image(t), false, true);
+        l.addView(v, Ui.lp(this, 60, 88, 0, 0));
+        LinearLayout x = Ui.pile(this, true);
+        x.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
+        x.addView(Ui.texte(this, t.annee.isEmpty() ? t.titre() : t.titre() + " (" + t.annee + ")", 19, Ui.ENCRE, 2));
+        String e = episode(t);
+        if (!e.isEmpty()) x.addView(Ui.texte(this, e, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+        x.addView(Ui.texte(this, nom(Plat.de(t.plat)) + ", " + moment(t.vu) + (prive.corrigee(t) ? ", corrigé par toi" : ""), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+        if (t.position > 0) {
+            boolean total = t.duree > 0 && t.position <= t.duree;
+            x.addView(Ui.texte(this, "Arrêté à " + minutes(t.position) + (total ? " sur " + minutes(t.duree) : ""), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+            if (total) {
+                LinearLayout barre = Ui.pile(this, false);
+                barre.setBackground(Ui.forme(this, Ui.SURFACE, 2)); barre.setWeightSum(1);
+                View fait = new View(this);
+                fait.setBackground(Ui.forme(this, Ui.SOLEIL, 2));
+                barre.addView(fait, new LinearLayout.LayoutParams(0, Ui.M, (float) t.position / t.duree));
+                x.addView(barre, Ui.lp(this, Ui.M, 4, 0, 6));
+            }
+        }
+        l.addView(x, new LinearLayout.LayoutParams(0, Ui.W, 1));
+        TextView m = Ui.bouton(this, "Modifier", Ui.SURFACE, Ui.ENCRE, 48, 16, w -> modifier(t));
+        m.setContentDescription("Modifier " + t.titre());
+        l.addView(m);
+        return l;
+    }
+
+    private static String minutes(long ms) {
+        long m = Math.max(1, Math.round(ms / 60_000.0));
+        return m < 60 ? m + " min" : m / 60 + " h" + (m % 60 == 0 ? "" : String.format(Locale.FRANCE, " %02d", m % 60));
+    }
+
+    private static String moment(long t) {
+        java.time.ZonedDateTime d = java.time.Instant.ofEpochMilli(t).atZone(java.time.ZoneId.systemDefault());
+        long j = java.time.temporal.ChronoUnit.DAYS.between(d.toLocalDate(), java.time.LocalDate.now());
+        String h = " à " + d.format(java.time.format.DateTimeFormatter.ofPattern("H:mm"));
+        return j <= 0 ? "aujourd'hui" + h : j == 1 ? "hier" + h : "le " + d.format(java.time.format.DateTimeFormatter.ofPattern("d MMMM", Locale.FRANCE)) + h;
+    }
+
+    private void modifier(Titre t) {
+        List<String> n = new ArrayList<>();
+        List<Runnable> r = new ArrayList<>();
+        n.add(Series.inconnue(t) ? "Donner le nom" : "Changer le nom"); r.add(() -> nommer(t, false));
+        if (!Series.inconnue(t)) { n.add("Changer l'image"); r.add(() -> nommer(t, true)); }
+        n.add("Changer la saison ou l'épisode"); r.add(() -> modifierEpisode(t));
+        if (prive.corrigee(t)) { n.add("Oublier mes corrections"); r.add(() -> { prive.oublierCorrections(t); titresChanges(); dire("Ce titre sera de nouveau reconnu automatiquement."); }); }
+        n.add("Retirer de l'historique"); r.add(() -> { prive.retirer(t, false); titresChanges(); });
+        n.add("Ne plus jamais noter ce titre"); r.add(() -> { prive.retirer(t, true); titresChanges(); });
+        choix(t.titre(), n.toArray(new String[0]), i -> r.get(i).run());
+    }
+
+    private void modifierEpisode(Titre t) {
+        Series.Episode a = Series.Episode.de(episode(t));
+        LinearLayout f = Ui.pile(this, true);
+        f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0);
+        android.widget.EditText s = champ(f, "Saison", a.saison == 0 ? "" : "" + a.saison, true), e = champ(f, "Épisode", a.numero == 0 ? "" : "" + a.numero, true), n = champ(f, "Titre de l'épisode", a.titre, false);
+        android.widget.ScrollView d = new android.widget.ScrollView(this);
+        d.addView(f);
+        AlertDialog x = new AlertDialog.Builder(this).setTitle(t.titre()).setMessage("Si tu changes le numéro, les autres épisodes de cette saison seront décalés de la même façon.")
+            .setView(d).setNegativeButton("Annuler", null).setPositiveButton("Enregistrer", (w, i) -> {
+                int ns = nombre(s), ne = nombre(e);
+                // Une saison seule ne veut rien dire : l'épisode est alors gardé.
+                prive.corrigerEpisode(t, new Series.Episode(ns, ne == 0 && ns > 0 ? a.numero : ne, n.getText().toString()));
+                Suivi.maintenant();
+                titresChanges();
+            }).create();
+        Ui.valider(x, n, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+    }
+
+    private android.widget.EditText champ(LinearLayout p, String nom, String valeur, boolean nombre) {
+        TextView t = Ui.texte(this, nom, 15, Ui.DOUX, 1);
+        p.addView(t, Ui.lp(this, Ui.W, Ui.W, 0, 10));
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setInputType(nombre ? android.text.InputType.TYPE_CLASS_NUMBER : android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        if (nombre) e.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(4)});
+        e.setText(valeur); e.setContentDescription(nom);
+        p.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        return e;
+    }
+
+    private static int nombre(TextView v) { String s = v.getText().toString().trim(); return s.isEmpty() ? 0 : Integer.parseInt(s); }
+
     void reglageAndroid(String action) {
         try { startActivity(new Intent(action)); } catch (android.content.ActivityNotFoundException e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
     }
 
-    private void rondIcone(int icone, String nom, boolean allume, View.OnClickListener l) {
+    /** Le logo d'une appli à la place de l'icône d'un accès rapide. */
+    private void habillerRond(ImageView v, String appli) {
+        if (appli == null) return;
+        try { v.setImageBitmap(icone(appli)); } catch (PackageManager.NameNotFoundException e) { return; }
+        v.clearColorFilter(); v.setPadding(0, 0, 0, 0); v.setScaleType(ImageView.ScaleType.FIT_XY);
+    }
+
+    private ImageView rondIcone(int icone, String nom, boolean allume, View.OnClickListener l) {
         boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
         float t = bas ? tailleDock() : 48;
         ImageView v = Ui.rond(this, t, nom, l);
@@ -1294,6 +1523,7 @@ public final class Home extends Activity {
         v.setPadding(m, m, m, m);
         LinearLayout ou = bas ? outils : ronds;
         ou.addView(v, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 ? 0 : 12, 0));
+        return v;
     }
 
     private void ouvrirAppli(String s) {
@@ -1431,6 +1661,258 @@ public final class Home extends Activity {
     boolean parDefaut() { return getSystemService(RoleManager.class).isRoleHeld(RoleManager.ROLE_HOME); }
     void choisirAccueil() { if (parDefaut()) startActivity(new Intent(Settings.ACTION_HOME_SETTINGS)); else demanderAccueil(true); }
 
+    // ---- Discord Rich Presence
+
+    private Runnable refaireDiscord;
+
+    private void discord() {
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 56));
+        garnirDiscord(p);
+        montrer(new Feuille(this, null, p, this::fermer));
+        refaireDiscord = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirDiscord(p); } };
+    }
+
+    private void garnirDiscord(LinearLayout p) {
+        TextView t = Ui.texte(this, "Discord Rich Presence", 32, Ui.ENCRE, 0);
+        t.setAccessibilityHeading(true);
+        p.addView(t);
+        p.addView(Ui.texte(this, "Montre à tes amis Discord ce que tu regardes.", 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        if (!Discord.module() || !Discord.configure(this)) {
+            texteDiscord(carteDetente(p, "Indisponible"), "Cette version de l'appli a été construite sans le module de Discord. Le fichier README du projet explique comment l'ajouter.");
+            return;
+        }
+        LinearLayout c = carteDetente(p, "Compte");
+        if (!Discord.connecte(this)) {
+            texteDiscord(c, "Discord s'ouvre dans ton navigateur et te demande ton accord. L'accueil ne voit pas ton mot de passe. Il garde un accès limité à ta présence et à ta liste d'amis, qu'il ne lit pas, chiffré sur la tablette.");
+            c.addView(Ui.bouton(this, "Connecter mon compte", Ui.SOLEIL, Ui.FOND, 56, 19, v -> {
+                try { Discord.autoriser(this); } catch (android.content.ActivityNotFoundException x) { dire("Aucun navigateur trouvé."); }
+            }), Ui.lp(this, Ui.W, Ui.W, 0, 14));
+            return;
+        }
+        boolean active = Presence.active(reglages);
+        Presence.Lecture l = Presence.courante();
+        texteDiscord(c, !active ? "Compte connecté. Rien n'est montré."
+            : prive.mode() ? "Compte connecté. Rien n'est montré tant que les titres à reprendre sont désactivés."
+            : l == null ? "Compte connecté. Lance une vidéo pour la montrer."
+            : "En ce moment : " + l.nom + (l.details.isEmpty() ? "" : ", " + l.details) + ".");
+        c.addView(Perso.ligneInterrupteur(this, "Montrer ce que je regarde", active, o -> reglerDiscord(reglages.edit().putBoolean("discord", o))), Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        if (active) c.addView(Perso.ligneInterrupteur(this, "Montrer aussi le titre", reglages.getBoolean("discordTitre", true), o -> reglerDiscord(reglages.edit().putBoolean("discordTitre", o))), Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        c.addView(Ui.bouton(this, "Déconnecter", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { reglages.edit().putBoolean("discord", false).apply(); Presence.arreter(this); Discord.oublier(this); }), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        if (!active) return;
+
+        if (!Suivi.actif(this)) {
+            c = carteDetente(p, "Autorisation");
+            texteDiscord(c, "Pour savoir quelle appli joue une vidéo, il faut activer le suivi des lectures.");
+            c.addView(Ui.bouton(this, "Activer le suivi", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        }
+
+        afficherDiscord(p);
+
+        c = carteDetente(p, "Applis montrées");
+        Set<String> sans = new HashSet<>(reglages.getStringSet("discordSans", Collections.emptySet()));
+        boolean vide = true;
+        for (Plat x : ordre()) {
+            String s = x.installe(this);
+            // Un site s'ouvre dans le navigateur : Android ne dit pas lequel est en lecture.
+            if (s == null || Site.est(s) || discrete(x)) continue;
+            vide = false;
+            LinearLayout e = Ui.pile(this, false);
+            e.setGravity(Gravity.CENTER_VERTICAL);
+            e.addView(carre(x, 40, 10));
+            boolean oui = !sans.contains(s);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = Ui.dp(this, 14);
+            e.addView(Perso.ligneInterrupteur(this, nom(x), oui, o -> { if (o) sans.remove(s); else sans.add(s); reglerDiscord(reglages.edit().putStringSet("discordSans", sans)); }), q);
+            c.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        }
+        texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
+    }
+
+    /** L'aperçu et ses réglages : chaque choix se voit tout de suite. */
+    private void afficherDiscord(LinearLayout p) {
+        LinearLayout c = carteDetente(p, "Affichage");
+        Affichage.Brute b = Presence.brute();
+        boolean exemple = b == null;
+        if (exemple) {
+            Plat x = Plat.de("netflix");
+            for (Plat y : ordre()) { String s = y.installe(this); if (s != null && !Site.est(s) && !y.ajoutee() && y.suivi && !discrete(y)) { x = y; break; } }
+            String s = x.installe(this);
+            b = new Affichage.Brute(s == null ? x.paquets[0] : s, x.cle, x.nom, "Dark", "S1 E3 · Passé et présent", Presence.affiche("tt5753856"));
+        }
+        c.addView(apercuDiscord(b), Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        texteDiscord(c, exemple ? "Aperçu avec un exemple. Lance une vidéo pour voir la vraie." : "Aperçu de ce que tu regardes en ce moment.");
+
+        String[] m = new String[3];
+        for (int i = 0; i < 3; i++) m[i] = Affichage.modele(reglages, i);
+        int style = Arrays.equals(m, Affichage.STYLES[0]) ? 0 : Arrays.equals(m, Affichage.STYLES[1]) ? 1 : -1;
+        rangeeDiscord(c, "En titre", new String[] {"La plateforme", "La vidéo"}, style, i -> {
+            SharedPreferences.Editor e = reglages.edit();
+            for (int k = 0; k < 3; k++) e.putString(Affichage.CLES[k], Affichage.STYLES[i][k]);
+            return e;
+        });
+        String[] noms = {"Titre", "Ligne 1", "Ligne 2"};
+        for (int i = 0; i < 3; i++) {
+            int k = i;
+            LinearLayout l = Ui.pile(this, false);
+            l.setGravity(Gravity.CENTER_VERTICAL);
+            l.setMinimumHeight(Ui.dp(this, 56)); l.setBackground(Ui.appui(this, Ui.CARTE, 12));
+            l.addView(Ui.texte(this, noms[i], 18, Ui.ENCRE, 1), Ui.lp(this, 96, Ui.W, 0, 0));
+            TextView t = Ui.texte(this, m[i].isEmpty() ? "Vide" : m[i], 17, Ui.DOUX, 1);
+            t.setGravity(Gravity.END);
+            l.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
+            l.setClickable(true); l.setFocusable(true); l.setContentDescription("Modifier " + noms[i] + " : " + m[i]);
+            l.setOnClickListener(v -> ecrireDiscord(k, noms[k], m[k]));
+            c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 10 : 0));
+        }
+        int image = Affichage.image(reglages);
+        rangeeDiscord(c, "Grande image", new String[] {"Affiche", "Logo"}, image, i -> reglages.edit().putInt("discordImage", i));
+        if (image == Affichage.AFFICHE) texteDiscord(c, "Sans affiche connue, comme sur Twitch ou YouTube, le logo prend sa place. Pour la trouver, le titre est cherché chez Wikidata et Cinemeta.");
+        if (image == Affichage.AFFICHE) rangeeDiscord(c, "Badge", new String[] {"Appareil", "Logo", "Aucun"}, Affichage.badge(reglages), i -> reglages.edit().putInt("discordBadge", i));
+        else rangeeDiscord(c, "Badge", new String[] {"Appareil", "Aucun"}, Affichage.badge(reglages) == Affichage.AUCUN ? 1 : 0, i -> reglages.edit().putInt("discordBadge", i == 0 ? Affichage.APPAREIL : Affichage.AUCUN));
+        rangeeDiscord(c, "Temps", new String[] {"Progression", "Écoulé", "Aucun"}, Affichage.temps(reglages), i -> reglages.edit().putInt("discordTemps", i));
+        rangeeDiscord(c, "Sous ton nom, dans les listes", noms, reglages.getInt("discordStatut", 0), i -> reglages.edit().putInt("discordStatut", i));
+        c.addView(Ui.bouton(this, "Affichage d'origine", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> {
+            SharedPreferences.Editor e = reglages.edit();
+            for (String k : Affichage.CLES) e.remove(k);
+            reglerDiscord(e.remove("discordImage").remove("discordBadge").remove("discordTemps").remove("discordStatut"));
+        }), Ui.lp(this, Ui.W, Ui.W, 0, 18));
+    }
+
+    /** La carte telle que Discord la dessine, avec les images de la tablette. */
+    private View apercuDiscord(Affichage.Brute b) {
+        long t = System.currentTimeMillis();
+        int temps = Affichage.temps(reglages);
+        Presence.Lecture l = Affichage.composer(this, reglages, b, t, 0);
+        boolean affiche = l.image.equals(b.affiche);
+        // Le temps de la vraie lecture quand il y en a une, sinon un exemple. En pause, Discord n'en reçoit pas : l'aperçu n'en montre pas non plus.
+        Presence.Lecture vraie = Presence.courante();
+        boolean minutee = vraie != null && b == Presence.brute();
+        if (minutee && temps != Affichage.SANS) temps = vraie.debut == 0 ? Affichage.SANS : temps == Affichage.BARRE && vraie.fin <= vraie.debut ? Affichage.ECOULE : temps;
+        long total = minutee && vraie.fin > vraie.debut ? vraie.fin - vraie.debut : 3_000_000, ecoule = minutee && vraie.debut > 0 ? Math.max(0, t - vraie.debut) : 754_000;
+        if (temps == Affichage.BARRE) ecoule = Math.min(ecoule, total);
+        LinearLayout c = Ui.pile(this, true);
+        c.setBackground(Ui.forme(this, 0xFF242429, 16));
+        int m = Ui.dp(this, 16);
+        c.setPadding(m, m, m, m);
+        c.addView(Ui.texte(this, "Regarde " + l.nom, 14, 0xFFC7C8CE, 1));
+        LinearLayout r = Ui.pile(this, false);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        FrameLayout f = new FrameLayout(this);
+        ImageView g = logoDiscord(b);
+        if (affiche) { g.setScaleType(ImageView.ScaleType.CENTER_CROP); Img.charger(g, b.affiche.replaceAll("^.*/(tt\\d+)/img$", "$1"), false, true); }
+        Ui.arrondir(g, 10);
+        f.addView(g, Ui.fp(Ui.dp(this, 84), Ui.dp(this, 84), Gravity.TOP | Gravity.START));
+        if (!l.badge.isEmpty()) {
+            boolean appareil = l.motBadge.equalsIgnoreCase(Affichage.appareil(this));
+            ImageView x = appareil ? new ImageView(this) : logoDiscord(b);
+            if (appareil) {
+                int q = Ui.dp(this, 5);
+                x.setImageResource(Affichage.tablette(this) ? R.drawable.ic_tablette : R.drawable.ic_smartphone);
+                x.setPadding(q, q, q, q); x.setBackgroundColor(0xFF5865F2);
+            }
+            Ui.arrondir(x, 15);
+            FrameLayout bord = new FrameLayout(this);
+            bord.setBackground(Ui.forme(this, 0xFF242429, 18));
+            bord.addView(x, Ui.fp(Ui.dp(this, 30), Ui.dp(this, 30), Gravity.CENTER));
+            f.addView(bord, Ui.fp(Ui.dp(this, 36), Ui.dp(this, 36), Gravity.BOTTOM | Gravity.END));
+        }
+        r.addView(f, Ui.lp(this, 92, 92, 0, 0));
+        LinearLayout d = Ui.pile(this, true);
+        d.addView(ligneApercu(l.nom, 17, 0xFFFFFFFF, 3));
+        if (!l.details.isEmpty()) d.addView(ligneApercu(l.details, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        if (!l.etat.isEmpty()) d.addView(ligneApercu(l.etat, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        if (temps == Affichage.ECOULE) d.addView(ligneApercu(temps(ecoule), 14, 0xFF7BC98F, 1), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        if (temps == Affichage.BARRE) {
+            LinearLayout z = Ui.pile(this, false);
+            z.setGravity(Gravity.CENTER_VERTICAL);
+            z.addView(Ui.texte(this, temps(ecoule), 13, 0xFFC7C8CE, 1));
+            View fait = new View(this), reste = new View(this);
+            fait.setBackground(Ui.forme(this, 0xFFFFFFFF, 2)); reste.setBackground(Ui.forme(this, 0xFF50515A, 2));
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), ecoule); q.leftMargin = Ui.dp(this, 8);
+            z.addView(fait, q);
+            q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), total - ecoule); q.rightMargin = Ui.dp(this, 8);
+            z.addView(reste, q);
+            z.addView(Ui.texte(this, temps(total), 13, 0xFFC7C8CE, 1));
+            d.addView(z, Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        }
+        LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+        q.leftMargin = Ui.dp(this, 12);
+        r.addView(d, q);
+        c.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        return c;
+    }
+
+    private static String temps(long ms) {
+        long s = ms / 1000;
+        return s < 3600 ? String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60) : String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60);
+    }
+
+    private TextView ligneApercu(String s, float taille, int couleur, int genre) {
+        TextView t = Ui.texte(this, s, taille, couleur, genre);
+        t.setSingleLine(); t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        return t;
+    }
+
+    private ImageView logoDiscord(Affichage.Brute b) {
+        Plat p = Plat.de(b.cle);
+        if (p != null) return carre(p, 84, 10);
+        ImageView v = new ImageView(this);
+        v.setImageResource(R.mipmap.icone);
+        return v;
+    }
+
+    private void rangeeDiscord(LinearLayout c, String nom, String[] noms, int pris, java.util.function.IntFunction<SharedPreferences.Editor> suite) {
+        c.addView(Ui.texte(this, nom, 18, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 18));
+        LinearLayout l = Ui.pile(this, false);
+        for (int i = 0; i < noms.length; i++) {
+            int x = i;
+            boolean oui = i == pris;
+            TextView t = Ui.bouton(this, noms[i], oui ? Ui.CHOIX : Ui.SURFACE, oui ? Ui.ENCRE_CHOIX : Ui.ENCRE, 48, 16, v -> reglerDiscord(suite.apply(x)));
+            t.setPadding(0, 0, 0, 0);
+            t.setSelected(oui); t.setContentDescription(nom + " : " + noms[i]);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(this, 8);
+            l.addView(t, q);
+        }
+        c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 10));
+    }
+
+    private void ecrireDiscord(int ligne, String nom, String modele) {
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setText(modele); e.setSelection(modele.length());
+        e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        LinearLayout f = Ui.pile(this, true);
+        int m = Ui.dp(this, 24);
+        f.setPadding(m, Ui.dp(this, 8), m, 0);
+        f.addView(e);
+        String[] mots = {"{appli}", "{appareil}", "{titre}", "{info}"}, clairs = {"Appli", "Appareil", "Titre", "Épisode"};
+        LinearLayout l = Ui.pile(this, false);
+        for (int i = 0; i < mots.length; i++) {
+            String s = mots[i];
+            TextView t = Ui.bouton(this, clairs[i], Ui.SURFACE, Ui.ENCRE, 48, 15, v -> { int a = Math.max(0, e.getSelectionStart()), b = Math.max(a, e.getSelectionEnd()); e.getText().replace(a, b, s); });
+            t.setPadding(0, 0, 0, 0); t.setContentDescription("Insérer " + clairs[i]);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(this, 6);
+            l.addView(t, q);
+        }
+        f.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        Ui.valider(new AlertDialog.Builder(this).setTitle(nom).setMessage("Écris ton texte et insère ce qui change tout seul. {info} est l'épisode, ou la chaîne sur Twitch et YouTube.").setView(f)
+            .setPositiveButton("Enregistrer", (d, w) -> reglerDiscord(reglages.edit().putString(Affichage.CLES[ligne], e.getText().toString().trim())))
+            .setNeutralButton("D'origine", (d, w) -> reglerDiscord(reglages.edit().remove(Affichage.CLES[ligne])))
+            .setNegativeButton("Annuler", null).create(), e, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+    }
+
+    private void texteDiscord(LinearLayout c, String s) { c.addView(Ui.texte(this, s, 16, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 12)); }
+
+    private void reglerDiscord(SharedPreferences.Editor e) {
+        e.apply();
+        if (!Presence.active(reglages)) Presence.arreter(this);
+        Suivi.maintenant();
+        remplirRonds();
+        if (refaireDiscord != null) refaireDiscord.run();
+    }
+
     // ---- Mode détente
 
     private void detente() {
@@ -1559,7 +2041,7 @@ public final class Home extends Activity {
         List<String> lues = new ArrayList<>();
         for (Plat p : ordre()) if (p.suivi && p.installe(this) != null && !discrete(p)) lues.add(nom(p));
         new AlertDialog.Builder(this).setTitle("Suivre le titre en cours")
-            .setMessage("Android demande un accès aux notifications, plus large que nécessaire. L'accueil lit seulement le titre en cours dans ces applis : " + String.join(", ", lues) + ". Tor, le navigateur, Twitch et les autres applis sont ignorés, et rien n'est noté en mode privé.")
+            .setMessage("Android demande un accès aux notifications, plus large que nécessaire. L'accueil lit seulement le titre en cours dans ces applis : " + String.join(", ", lues) + ". Tor, le navigateur et les autres applis sont ignorés, et rien n'est noté en mode privé. Si tu allumes Discord Rich Presence, il lit aussi le titre en cours dans tes autres plateformes, comme Twitch, pour le montrer sur Discord.")
             .setPositiveButton("Ouvrir le réglage", (x, w) -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)))
             .setNegativeButton("Annuler", null).show();
     }
@@ -1587,9 +2069,50 @@ public final class Home extends Activity {
         n.add(prive.dansListe(t.id) ? "Retirer de ma liste" : "Ajouter à ma liste");
         if (reprise) { n.add("Retirer de Reprendre"); n.add("Ne plus jamais noter ce titre"); }
         if (prive.mode()) return;
+        if (reprise) n.add(Series.inconnue(t) ? "Nommer la série" : "Modifier les infos");
         choix(t.titre(), n.toArray(new String[0]), i -> {
+            if (reprise && i == 3) { if (Series.inconnue(t)) nommer(t, false); else modifier(t); return; }
             if (i == 0) prive.basculerListe(t); else prive.retirer(t, i == 2);
             remplir(true);
+        });
+    }
+
+    /** Cherche le bon titre par son nom. Avec image, seule l'image change. Le choix est retenu quand le titre revient (voir Prive.corriger). */
+    private void nommer(Titre t, boolean image) {
+        boolean inconnue = Series.inconnue(t);
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setHint("Nom"); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        if (!inconnue) { e.setText(t.titre()); e.selectAll(); }
+        FrameLayout f = new FrameLayout(this);
+        f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0); f.addView(e);
+        AlertDialog a = new AlertDialog.Builder(this).setTitle(inconnue ? "Quelle est cette série ?" : image ? "Changer l'image" : "Changer le nom")
+            .setMessage(inconnue ? nom(Plat.de(t.plat)) + " ne transmet que l'épisode" + (t.episode.isEmpty() ? "" : " (" + t.episode + ")") + ". Écris le nom une fois : la série sera ensuite reconnue à son image."
+                : image ? "Cherche le titre dont tu veux l'image. Le nom ne change pas." : "Ta correction sera reprise chaque fois que ce titre reviendra.")
+            .setView(f).setNegativeButton("Annuler", null).setPositiveButton("Chercher", (d, w) -> {
+                String s = e.getText().toString().trim();
+                if (s.isEmpty()) return;
+                Affiches.chercher(s, true, l -> { if (!isDestroyed()) choisirSerie(t, s, l, image); });
+            }).create();
+        Ui.valider(a, e, android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+    }
+
+    private void choisirSerie(Titre t, String s, List<Titre> l, boolean image) {
+        if (l == null) dire(image ? "Recherche impossible sans connexion." : "Recherche impossible sans connexion. Tu peux garder le nom écrit.");
+        else if (image && l.isEmpty()) dire("Aucun titre trouvé.");
+        List<Titre> r = l == null ? new ArrayList<>() : l;
+        if (image && r.isEmpty()) return;
+        List<String> n = new ArrayList<>();
+        for (Titre x : r) n.add(x.nom + (x.annee.isEmpty() ? "" : " (" + x.annee + ")") + (x.serie ? "" : ", film"));
+        if (!image) n.add("Garder « " + s + " » sans choisir de titre");
+        choix(image ? "Choisis l'image" : "Choisis le bon titre", n.toArray(new String[0]), i -> {
+            Titre x = i < r.size() ? r.get(i) : new Titre();
+            if (i == r.size()) { x.nom = s; x.id = "local:" + t.plat + ":" + Affiches.normal(s); x.serie = t.serie; }
+            if (image) { x.nom = t.titre(); x.annee = t.annee; }
+            x.plat = t.plat;
+            prive.corriger(t, x);
+            Suivi.maintenant();
+            if (choisi != null && choisi.id.equals(t.id)) { choisiMain = false; choisi = null; }
+            titresChanges();
         });
     }
 
@@ -1674,6 +2197,7 @@ public final class Home extends Activity {
         if (calque == null) return;
         View parti = calque;
         Detente.change = null;
+        refaireDiscord = null; refaireTitres = null;
         getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(racine.getWindowToken(), 0);
         if (parti instanceof Feuille) ((Feuille) parti).sortir(() -> racine.removeView(parti)); else racine.removeView(parti);
         WindowInsetsController c = getWindow().getInsetsController();
