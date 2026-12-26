@@ -33,7 +33,6 @@ public final class Ecran extends AccessibilityService {
     private static final int DELAI = 700;
     private static final Pattern EPISODE = Pattern.compile("S\\.?\\s*(\\d+)\\s*:?\\s*[EÉ]p?\\.?\\s*(\\d+)\\b\\s*(.*)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL);
 
-    private static final Pattern FICHE = Pattern.compile("(?:Saison|Season)\\s+\\d+,\\s*[eé]pisode\\s+\\d+,\\s*(.+)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL);
     private static final Pattern REGARDER = Pattern.compile("(?:Regarder|Watch|Play)\\s+(.+?)(?:,\\s*(?:il reste\\s.*|\\d+\\s.*(?:remaining|left)))?", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
     /** Le temps laissé à Netflix pour transmettre la nouvelle lecture à la place de la précédente. */
     private static final long CHARGEMENT = 3000;
@@ -47,8 +46,10 @@ public final class Ecran extends AccessibilityService {
 
     /** Sur le fil principal seulement. */
     private static Lu lu;
-    /** Netflix : la dernière série vue avant le lecteur et l'épisode que sa fiche propose, puis l'image à laquelle ce nom a été donné. */
-    private static String annonce = "", propose = "", donnee = "";
+    /** Netflix : la dernière série vue avant le lecteur, le titre annoncé par sa dernière fenêtre, puis l'image à laquelle ce nom a été donné. */
+    private static String annonce = "", fenetre = "", donnee = "";
+    /** Vrai si le nom vient d'une fiche, faux s'il vient d'un bouton de l'accueil de Netflix. */
+    private static boolean deFiche;
     /** Quand le lecteur de Netflix s'est ouvert, 0 s'il est fermé. */
     private static long ouvert;
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -82,7 +83,7 @@ public final class Ecran extends AccessibilityService {
         return annonce;
     }
 
-    private static void annoncer(String serie, String episode) { annonce = serie; propose = episode; donnee = ""; }
+    private static void annoncer(String serie, boolean fiche) { annonce = serie; deFiche = fiche; donnee = ""; }
 
     /** Netflix brouille le nom de ses activités (« o.mRK ») : Android dit alors si c'en est une. */
     private boolean activite(String paquet, String classe) {
@@ -100,12 +101,13 @@ public final class Ecran extends AccessibilityService {
             if (!oui || !paquet.equals(lecteur)) { discret = false; oublier(); }
             lecteur = oui ? paquet : "";
             if (paquet.equals(NETFLIX)) {
+                fenetre = e.getText().isEmpty() ? "" : String.valueOf(e.getText().get(0)).trim();
                 if (oui && ouvert == 0) { ouvert = SystemClock.elapsedRealtime(); h.postDelayed(Suivi::maintenant, CHARGEMENT + 1000); }
-                if (!oui && ouvert != 0) { ouvert = 0; annoncer("", ""); }
+                if (!oui && ouvert != 0) { ouvert = 0; annoncer("", false); }
             }
         }
         if (paquet.equals(NETFLIX)) {
-            if (cachee(paquet)) { annoncer("", ""); return; }
+            if (cachee(paquet)) { annoncer("", false); return; }
             if (lecteur.equals(NETFLIX)) return;
             if (e.getEventType() == AccessibilityEvent.TYPE_VIEW_CLICKED) toucher(e);
             if (!h.hasCallbacks(fiche)) h.postDelayed(fiche, DELAI);
@@ -133,34 +135,29 @@ public final class Ecran extends AccessibilityService {
 
     /** « Regarder Ranma1/2, il reste 24 minutes » sur l'accueil de Netflix lance la lecture sans passer par la fiche. Sur la fiche, le même bouton nomme l'épisode. */
     private void toucher(AccessibilityEvent e) {
+        if (deFiche) return;
         CharSequence d = e.getContentDescription();
         AccessibilityNodeInfo n = d == null ? e.getSource() : null;
         if (n != null) d = n.getContentDescription();
         Matcher m = REGARDER.matcher(d == null ? "" : d.toString().trim());
-        if (m.matches() && !Affiches.meme(m.group(1), propose)) annoncer(m.group(1), "");
+        if (m.matches()) annoncer(m.group(1), false);
     }
 
-    /** La fiche se reconnaît à « Saison 3, épisode 28, … ». Le nom est au-dessus : le plus grand des textes que Netflix décrit mot pour mot. */
+    /** Une fiche annonce son titre à l'ouverture et le répète dans l'en-tête de la page. Les deux doivent être d'accord. */
     private static void fiche(AccessibilityNodeInfo r) {
         if (r == null || !NETFLIX.contentEquals(String.valueOf(r.getPackageName()))) return;
         List<AccessibilityNodeInfo> l = new ArrayList<>();
         textes(r, l);
-        String episode = "", serie = "";
-        Rect a = new Rect(), b = new Rect();
         boolean accueil = false;
         for (AccessibilityNodeInfo n : l) {
-            Matcher m = FICHE.matcher(description(n));
-            if (m.matches() && episode.isEmpty()) { episode = m.group(1); n.getBoundsInScreen(a); }
+            if (n.isHeading() && Affiches.meme(texte(n), fenetre)) {
+                if (!deFiche || !texte(n).equals(annonce)) annoncer(texte(n), true);
+                return;
+            }
             accueil |= REGARDER.matcher(description(n)).matches();
         }
-        if (episode.isEmpty()) { if (accueil && !propose.isEmpty()) annoncer("", ""); return; }
-        int taille = 0;
-        for (AccessibilityNodeInfo n : l) {
-            n.getBoundsInScreen(b);
-            if (b.bottom > a.top || texte(n).isEmpty() || !texte(n).equals(description(n)) || b.height() <= taille) continue;
-            taille = b.height(); serie = texte(n);
-        }
-        if (!serie.equals(annonce) || !episode.equals(propose)) annoncer(serie, serie.isEmpty() ? "" : episode);
+        // Revenu à l'accueil de Netflix : la dernière fiche ne dit plus rien de ce qui sera lancé.
+        if (accueil && deFiche) annoncer("", false);
     }
 
     /** En plein écran « title » est la série, mais à côté de la page de l'épisode c'est l'épisode suivant : « show_title » passe donc d'abord. */
@@ -207,6 +204,6 @@ public final class Ecran extends AccessibilityService {
 
     private static String description(AccessibilityNodeInfo n) { return n.getContentDescription() == null ? "" : n.getContentDescription().toString().trim(); }
 
-    @Override public boolean onUnbind(Intent i) { h.removeCallbacksAndMessages(null); oublier(); annoncer("", ""); ouvert = 0; return super.onUnbind(i); }
+    @Override public boolean onUnbind(Intent i) { h.removeCallbacksAndMessages(null); oublier(); annoncer("", false); ouvert = 0; return super.onUnbind(i); }
     @Override public void onInterrupt() { }
 }
