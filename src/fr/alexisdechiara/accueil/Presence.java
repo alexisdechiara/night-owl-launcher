@@ -112,11 +112,15 @@ final class Presence {
         Discord.montrer(s, courante);
     }
 
+    static long position(PlaybackState e) {
+        long p = e.getPosition();
+        return e.getState() == PlaybackState.STATE_PLAYING && e.getLastPositionUpdateTime() > 0 ? p + (long) ((SystemClock.elapsedRealtime() - e.getLastPositionUpdateTime()) * e.getPlaybackSpeed()) : p;
+    }
+
     /** Avec la durée, Discord dessine une barre de progression. Sans elle, un direct par exemple, il compte le temps passé. */
     private static Lecture chronometrer(Context c, SharedPreferences r, PlaybackState e, MediaMetadata d, long t) {
         int genre = Affichage.temps(r);
-        long duree = d == null ? 0 : d.getLong(MediaMetadata.METADATA_KEY_DURATION), place = e.getPosition();
-        if (e.getState() == PlaybackState.STATE_PLAYING && e.getLastPositionUpdateTime() > 0) place += (long) ((SystemClock.elapsedRealtime() - e.getLastPositionUpdateTime()) * e.getPlaybackSpeed());
+        long duree = d == null ? 0 : d.getLong(MediaMetadata.METADATA_KEY_DURATION), place = position(e);
         if (genre == Affichage.SANS) return Affichage.composer(c, r, brute, 0, 0);
         if (genre == Affichage.BARRE && duree > 0 && place >= 0 && place <= duree) return Affichage.composer(c, r, brute, t - place, t - place + duree);
         return Affichage.composer(c, r, brute, depuis, 0);
@@ -136,16 +140,16 @@ final class Presence {
         String nom = nom(s, p, paquet);
         if (a.isEmpty()) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         if (!p.suivi) return new Affichage.Brute(paquet, p.cle, nom, a, b, "");
-        Titre x = s.trouver(p, a, b, Suivi.image(d));
+        Titre trouve = s.trouver(p, a, b, Suivi.image(d)), x = prive.corrige(trouve);
         if (prive.exclu(x.id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         // Série pas encore nommée : l'épisode est tout ce qu'on sait, et le chercher donnerait l'affiche d'autre chose.
         if (Series.sansNom(a, b) && (Suivi.image(d) == null || !x.serie) || Series.inconnue(x)) return new Affichage.Brute(paquet, p.cle, nom, a, Series.numero(b), "");
-        String id = x.id;
+        String id = x.id, brut = Series.episode(b) || lu == null && !Suivi.parEpisode(trouve, b) ? b : a;
         SharedPreferences r = prive.reglages();
         // Le nom n'est cherché en ligne que si son affiche doit partir sur Discord.
         if (affiche(id).isEmpty() && r.getBoolean("discordTitre", true) && Affichage.image(r) == Affichage.AFFICHE) id = Affiches.identifiant(x.titre(), Suivi::maintenant);
         if (prive.exclu(id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
-        return new Affichage.Brute(paquet, p.cle, nom, x.titre(), Series.episode(b) ? Series.corriger(x, b, Suivi::maintenant) : lu != null || Suivi.parEpisode(x, b) ? a : b, affiche(id));
+        return new Affichage.Brute(paquet, p.cle, nom, x.titre(), prive.numero(x, brut, Series.corriger(x, brut, Suivi::maintenant)), affiche(id));
     }
 
     static String affiche(String id) { return id.matches("tt\\d+") ? "https://images.metahub.space/poster/medium/" + id + "/img" : ""; }
