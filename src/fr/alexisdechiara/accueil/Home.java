@@ -1232,11 +1232,11 @@ public final class Home extends Activity {
         switch (c) {
             case "detente": return new Acces("Détente", "Mode détente", R.drawable.ic_detente, Detente.joue(), this::detente);
             case "minuteur": return new Acces("Minuteur", "Minuteur de sommeil", R.drawable.ic_lune, Minuteur.fin(this) > 0, () -> soiree(false));
-            case "prive": return new Acces("Mode privé", prive.mode() ? "Quitter le mode privé" : "Passer en mode privé", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, !prive.mode(), () -> avantPrive(() -> {
+            case "prive": return new Acces("Titres à reprendre", prive.mode() ? "Titres à reprendre, désactivés" : "Titres à reprendre, activés", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, !prive.mode(), () -> reprendre(() -> {
                 prive.mode(!prive.mode());
                 choisi = null;
                 remplir(true);
-                dire(prive.mode() ? "Mode privé : rien n'est noté." : "Mode privé terminé.");
+                dire(prive.mode() ? "Titres à reprendre désactivés, rien n'est noté." : "Titres à reprendre activés.");
             }));
             case "filtre": {
                 boolean oui = nocturne();
@@ -1266,14 +1266,6 @@ public final class Home extends Activity {
             case "android": return new Acces("Paramètres Android", "Paramètres d'Android", R.drawable.ic_engrenage, false, () -> reglageAndroid(Settings.ACTION_SETTINGS));
             default: return new Acces("Personnaliser", "Personnaliser l'accueil", R.drawable.ic_regler, false, this::personnaliser);
         }
-    }
-
-    /** Prévient avant de passer en mode privé, qui vide l'accueil de ses rangées personnelles. En sortir ne demande rien. */
-    private void avantPrive(Runnable basculer) {
-        if (prive.mode()) { basculer.run(); return; }
-        new AlertDialog.Builder(this).setTitle("Désactiver les titres à reprendre ?")
-            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré pour tout retrouver.")
-            .setPositiveButton("Désactiver", (d, w) -> basculer.run()).setNegativeButton("Annuler", null).show();
     }
 
     void reglageAndroid(String action) {
@@ -1427,6 +1419,48 @@ public final class Home extends Activity {
 
     boolean parDefaut() { return getSystemService(RoleManager.class).isRoleHeld(RoleManager.ROLE_HOME); }
     void choisirAccueil() { if (parDefaut()) startActivity(new Intent(Settings.ACTION_HOME_SETTINGS)); else demanderAccueil(true); }
+
+    // ---- Titres à reprendre : le panneau de l'œil. Désactivés, l'accueil est en mode privé.
+
+    private void reprendre(Runnable basculer) {
+        Runnable[] refaire = new Runnable[1];
+        LinearLayout p = new LinearLayout(this) {
+            // Au retour des réglages d'Android, une autorisation a pu changer.
+            @Override public void onWindowFocusChanged(boolean oui) { super.onWindowFocusChanged(oui); if (oui) post(refaire[0]); }
+        };
+        p.setOrientation(LinearLayout.VERTICAL);
+        p.setPadding(Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 56));
+        Runnable change = () -> { basculer.run(); refaire[0].run(); };
+        refaire[0] = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirReprendre(p, change); } };
+        garnirReprendre(p, change);
+        montrer(new Feuille(this, null, p, this::fermer));
+    }
+
+    private void garnirReprendre(LinearLayout p, Runnable basculer) {
+        boolean actif = !prive.mode();
+        LinearLayout e = Ui.pile(this, false);
+        e.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = Ui.texte(this, "Titres à reprendre", 32, Ui.ENCRE, 0);
+        t.setAccessibilityHeading(true);
+        e.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
+        e.addView(Ui.bouton(this, actif ? "Désactiver" : "Activer", actif ? Ui.SURFACE : Ui.SOLEIL, actif ? Ui.ENCRE : Ui.FOND, 56, 19, v -> { if (actif) avantPrive(basculer); else basculer.run(); }));
+        p.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        p.addView(Ui.texte(this, actif ? "L'accueil note les titres que tu regardes pour te les proposer dans « Reprendre »."
+            : "Mode privé : rien n'est noté, et tes rangées personnelles sont cachées. Rien n'a été effacé.", 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        if (!actif) return;
+
+        boolean suivi = Suivi.actif(this);
+        LinearLayout c = carteDetente(p, "Suivi des lectures");
+        c.addView(Ui.texte(this, suivi ? "Activé. L'accueil voit le titre en cours dans tes applis." : "Désactivé. L'accueil ne note que les films lancés d'ici, pas ceux lancés dans les applis.", 16, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        c.addView(Ui.bouton(this, suivi ? "Changer l'autorisation" : "Activer le suivi", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+    }
+
+    /** Prévient avant de passer en mode privé, qui vide l'accueil de ses rangées personnelles. */
+    private void avantPrive(Runnable basculer) {
+        new AlertDialog.Builder(this).setTitle("Désactiver les titres à reprendre ?")
+            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré, puis « Activer », pour tout retrouver.")
+            .setPositiveButton("Désactiver", (d, w) -> basculer.run()).setNegativeButton("Annuler", null).show();
+    }
 
     // ---- Mode détente
 
