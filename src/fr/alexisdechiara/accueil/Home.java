@@ -712,10 +712,23 @@ public final class Home extends Activity {
                 int x = o[0] + c.getLeft();
                 if (x > large || x + c.getWidth() < -marge) continue;
                 ImageView v = (ImageView) ((FrameLayout) ((LinearLayout) c).getChildAt(0)).getChildAt(0);
-                if (v.getTag() instanceof Titre) Img.charger(v, ((Titre) v.getTag()).id, false, affiches());
+                if (!(v.getTag() instanceof Titre)) continue;
+                String id = image((Titre) v.getTag());
+                if (!id.isEmpty()) Img.charger(v, id, false, affiches());
             }
         }
     }
+
+    /** L'identifiant dont montrer l'image. Un titre hors des tendances n'en a pas : il est cherché par son nom, et revoir la pose dès qu'elle est trouvée. */
+    private String image(Titre t) { return !t.id.startsWith("local:") ? t.id : prive.mode() ? "" : Affiches.identifiant(t.titre(), revoir); }
+
+    private final Runnable revoir = () -> {
+        if (isDestroyed()) return;
+        charger();
+        if (choisi != null && choisi.id.startsWith("local:") && (scene.isEmpty() || scene.equals("derniere")) && !sansAffiche()) grande(choisi);
+    };
+
+    private void grande(Titre t) { Img.grande(fond, image(t), b -> { if (choisi == t) teinter(b); }); }
 
     private void choisir(Titre t) { poser(t, ""); }
 
@@ -746,7 +759,7 @@ public final class Home extends Activity {
         garder.setText(prive.dansListe(t.id) ? "Dans ma liste" : "Ajouter à ma liste");
         if (change) {
             fond.setBackgroundColor(t.id.startsWith("local:") ? Plat.de(t.plat).fond : 0);
-            if (!sansAffiche()) Img.grande(fond, t.id, b -> { if (choisi == t) teinter(b); });
+            if (!sansAffiche()) grande(t);
             catalogue.details(t, () -> { if (choisi == t && scene.equals(s) && !isDestroyed()) poser(t, s); });
         }
     }

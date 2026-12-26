@@ -68,6 +68,7 @@ final class Img {
 
     private static Bitmap obtenir(Context c, String cle) {
         File d = new File(c.getCacheDir(), "img"), f = new File(d, cle.replace('/', '-'));
+        boolean discret = Affiches.trouve(cle.substring(cle.lastIndexOf('/') + 1));
         try {
             if (!f.exists()) {
                 d.mkdirs();
@@ -75,18 +76,24 @@ final class Img {
                 try {
                     h.setConnectTimeout(12000); h.setReadTimeout(30000);
                     if (h.getResponseCode() != 200) { if (h.getResponseCode() == 404) ABSENTS.add(cle); return null; }
+                    // Titre regardé hors des tendances : en mémoire seulement, le nom du fichier dirait lequel.
+                    if (discret) { byte[] o = Catalogue.octets(h.getInputStream()); return BitmapFactory.decodeByteArray(o, 0, o.length, options()); }
                     File p = File.createTempFile("tmp", null, d);
                     try (InputStream i = h.getInputStream(); FileOutputStream o = new FileOutputStream(p)) { o.write(Catalogue.octets(i)); }
                     if (!p.renameTo(f)) p.delete();
                 } finally { h.disconnect(); }
                 menage(d);
             } else f.setLastModified(System.currentTimeMillis());
-            BitmapFactory.Options o = new BitmapFactory.Options();
-            o.inPreferredConfig = Bitmap.Config.RGB_565;
-            Bitmap b = BitmapFactory.decodeFile(f.getPath(), o);
+            Bitmap b = BitmapFactory.decodeFile(f.getPath(), options());
             if (b == null) f.delete(); // image abîmée : on la redemandera
             return b;
-        } catch (IOException e) { Log.w("Accueil", "image " + cle + " : " + e.getMessage()); return null; }
+        } catch (IOException e) { Log.w("Accueil", "image" + (discret ? "" : " " + cle) + " : " + (discret ? e.getClass().getSimpleName() : e.getMessage())); return null; }
+    }
+
+    private static BitmapFactory.Options options() {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inPreferredConfig = Bitmap.Config.RGB_565;
+        return o;
     }
 
     private static synchronized void menage(File d) {

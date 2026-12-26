@@ -8,36 +8,58 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** L'affiche d'un titre absent des tendances, cherchée par son nom pour Discord. Rien n'est écrit sur le disque : ce serait un historique en clair. */
+/** L'affiche d'un titre absent des tendances, cherchée par son nom pour l'accueil et pour Discord. Rien n'est écrit sur le disque : ce serait un historique en clair. */
 final class Affiches {
     private static final long RESSAI = 10 * 60_000L;
     private static final ExecutorService FIL = Executors.newSingleThreadExecutor();
     /** L'identifiant IMDb de chaque nom, vide si la recherche n'a rien donné. Sur le fil principal seulement. */
     private static final LruCache<String, String> CONNUS = new LruCache<>(60);
     private static final LruCache<String, Long> ESSAIS = new LruCache<>(60);
+    /** Ceux qui attendent la recherche en cours : l'accueil et Discord peuvent demander le même titre. */
+    private static final Map<String, Set<Runnable>> ATTENTES = new HashMap<>();
+    /** Les identifiants trouvés ici : leur image ne doit pas non plus rester sur le disque. */
+    private static final Set<String> TROUVES = ConcurrentHashMap.newKeySet();
+
+    static boolean trouve(String id) { return TROUVES.contains(id); }
 
     /** L'identifiant IMDb s'il est connu, sinon vide : la recherche part et suite est appelée si elle aboutit. */
     static String identifiant(String nom, Runnable suite) {
         String connu = CONNUS.get(nom);
         if (connu != null) return connu;
+        Set<Runnable> attente = ATTENTES.get(nom);
+        if (attente != null) { attente.add(suite); return ""; }
         Long essai = ESSAIS.get(nom);
         long t = System.currentTimeMillis();
         if (nom.length() < 2 || essai != null && t - essai < RESSAI) return "";
         ESSAIS.put(nom, t);
+        ATTENTES.put(nom, new LinkedHashSet<>(Collections.singleton(suite)));
         FIL.execute(() -> {
+            String x = null;
             try {
                 String id = wikidata(nom);
                 if (!existe(id)) id = cinemeta(nom);
-                String x = existe(id) ? id : "";
-                new Handler(Looper.getMainLooper()).post(() -> { CONNUS.put(nom, x); if (!x.isEmpty()) suite.run(); });
+                x = existe(id) ? id : "";
             } catch (Exception e) { Log.w("Accueil", "affiche : " + e.getClass().getSimpleName()); /* sans le titre, pour ne pas l'écrire dans le journal */ }
+            String r = x;
+            if (r != null && !r.isEmpty()) TROUVES.add(r);
+            new Handler(Looper.getMainLooper()).post(() -> {
+                Set<Runnable> l = ATTENTES.remove(nom);
+                if (r != null) CONNUS.put(nom, r);
+                if (r != null && !r.isEmpty()) for (Runnable s : l) s.run();
+            });
         });
         return "";
     }

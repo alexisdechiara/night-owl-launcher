@@ -123,9 +123,9 @@ Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 | Serveur | Ce qui est envoyé | Quand |
 |---|---|---|
 | OmniCatalogs et Streaming Catalogs (`*.baby-beamup.club`) | La plateforme demandée. Le second sert de secours | À l'ouverture de l'accueil, au plus toutes les 12 heures, ou à la demande |
-| Wikidata (`query.wikidata.org`) | Les identifiants IMDb des titres reçus. Pour Discord, le nom du titre en cours s'il n'est pas dans les tendances | Quand de nouveaux titres arrivent, puis chaque semaine pour ceux qui restent incomplets. Pour Discord, une fois par titre, si l'affiche est montrée |
-| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Pour Discord, le nom du titre en cours si Wikidata ne le connaît pas | Quand il manque l'année et la durée. Pour Discord, une fois par titre |
-| Metahub (`images.metahub.space`) | L'identifiant des titres dont l'image s'affiche | À l'affichage, puis l'image est gardée |
+| Wikidata (`query.wikidata.org`) | Les identifiants IMDb des titres reçus. Le nom des titres de « Reprendre » et de « Ma liste » absents des tendances, et du titre en cours pour Discord | Quand de nouveaux titres arrivent, puis chaque semaine pour ceux qui restent incomplets. Une fois par titre et par démarrage pour trouver son image |
+| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Le nom de ces mêmes titres si Wikidata ne les connaît pas | Quand il manque l'année et la durée. Une fois par titre et par démarrage pour son image |
+| Metahub (`images.metahub.space`) | L'identifiant des titres dont l'image s'affiche | À l'affichage, puis l'image est gardée, sauf celle d'un titre cherché par son nom |
 | Twitch (`static-cdn.jtvnw.net`) | Le nom des chaînes que tu as ajoutées | Toutes les deux minutes, accueil affiché. Jamais en mode privé |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Les coordonnées de la ville choisie, ou le nom que tu cherches | Horloge de jour, toutes les 30 minutes. La météo peut être éteinte |
 | Discord (`discord.com` et ses serveurs) | Ton accord, puis l'appli que tu utilises, le type d'appareil (tablette ou smartphone), le titre et la progression si tu le permets, et l'adresse des images. Discord les télécharge lui-même chez PreMiD (`cdn.rcd.gg`), GitHub ou Metahub. Tu apparais aussi en ligne | Seulement si tu connectes ton compte, pendant une vidéo et dix minutes après une pause |
