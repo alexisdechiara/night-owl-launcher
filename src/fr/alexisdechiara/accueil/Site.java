@@ -88,7 +88,7 @@ final class Site {
     static void retirer(Context c, String cle) {
         SharedPreferences r = Prive.de(c).reglages();
         String[] f = fiche(r, cle);
-        r.edit().remove(cle).remove("nom." + cle).apply();
+        r.edit().remove(cle).remove("nom." + cle).remove("adresse." + cle).apply();
         fichier(c, cle).delete();
         Apparence.oublier(c, cle);
         List<String> l = new ArrayList<>();

@@ -162,6 +162,7 @@ public final class Home extends Activity {
         horloge.run();
         remplir(false);
         actualiserChaines();
+        suivrePack();
         catalogue.rafraichir(() -> { if (!isDestroyed()) remplir(false); });
         long d = prive.dernierLancement;
         if (!prive.mode() && reglages.getBoolean("soiree", true) && prive.tard() && d != finVue && d > 0 && System.currentTimeMillis() - d > 15 * 60_000L
@@ -961,6 +962,7 @@ public final class Home extends Activity {
         if (s == null) return null;
         return logos.computeIfAbsent(s, k -> {
             android.graphics.Bitmap b = Apparence.icone(this, k);
+            if (b == null) b = Pack.icone(this, k);
             if (b != null) return b;
             if (Site.est(k)) return Site.icone(this, k);
             try { return Ui.pleine(this, getPackageManager().getApplicationIcon(k), Ui.dp(this, 140)); }
@@ -976,6 +978,7 @@ public final class Home extends Activity {
         String k = s + pm.getPackageInfo(s, 0).lastUpdateTime + Ui.SURFACE;
         android.graphics.Bitmap b = icones.get(k);
         if (b == null) b = Apparence.icone(this, s);
+        if (b == null) b = Pack.icone(this, s);
         if (b == null) b = Ui.pleine(this, pm.getApplicationIcon(s), Ui.dp(this, 60));
         icones.put(k, b);
         return b;
@@ -990,6 +993,15 @@ public final class Home extends Activity {
         try { montrer(new Apparence(this, s, defaut, Ui.pleine(this, getPackageManager().getApplicationIcon(s), Ui.dp(this, 140)))); }
         catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
     }
+
+    /** Met les icônes du pack choisi à jour, les plateformes d'abord ; l'accueil est redessiné quand elles sont prêtes. */
+    void suivrePack() {
+        List<String> l = new ArrayList<>();
+        for (Plat p : plateformes()) l.add(p.installe(this));
+        Pack.preparer(this, l, () -> runOnUiThread(() -> { if (!isDestroyed()) iconesChangees(); }));
+    }
+
+    void iconesChangees() { logos.clear(); icones.clear(); signature = ""; remplir(true); }
 
     void apparenceChangee() { logos.clear(); icones.clear(); fermer(); signature = ""; remplir(true); }
 

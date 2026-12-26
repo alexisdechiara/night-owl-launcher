@@ -22,7 +22,7 @@ import java.util.Set;
 /** Le panneau « Personnaliser » : chaque choix s'applique tout de suite à l'accueil, visible à gauche. */
 final class Perso extends FrameLayout {
     static final String[] CLES = {"dispo", "theme", "format", "carte", "tuile", "nomsApplis", "nomsTitres", "heure", "ronds.visibles", "ordre", "masquees", "ordreRangees", "rangeesMasquees",
-        "texte", "forme", "dock", "dockAuto", "outilsBas", "batterie", "tourne", "direct", "paysage", "nuit", "soiree", "meteo", "ville", "ville.lat", "ville.lon", "ronds", "hero", "lundiz", "lundizHeure", "lundizImage", "nomsRangees", "logosTitres", "tags", "tuileLargeur", "veilleNuit", "nuitHeure", "nuitEncore", "fondImage", "fondMoment", "fondAnime", "de", "deLundi", "acces", "filtreAvant", "heroStyle", "accent", "date", "jour.0", "jour.1", "jour.2", "jour.3", "jour.4", "jour.5", "jour.6"};
+        "texte", "forme", "dock", "dockAuto", "outilsBas", "batterie", "tourne", "direct", "paysage", "nuit", "soiree", "meteo", "ville", "ville.lat", "ville.lon", "ronds", "hero", "lundiz", "lundizHeure", "lundizImage", "nomsRangees", "logosTitres", "tags", "tuileLargeur", "packIcones", "veilleNuit", "nuitHeure", "nuitEncore", "fondImage", "fondMoment", "fondAnime", "de", "deLundi", "acces", "filtreAvant", "heroStyle", "accent", "date", "jour.0", "jour.1", "jour.2", "jour.3", "jour.4", "jour.5", "jour.6"};
     private final Home home;
     private final SharedPreferences r;
     private final ScrollView defile;
@@ -371,11 +371,42 @@ final class Perso extends FrameLayout {
         if (colonne || !r.getBoolean("tuileLargeur", true))
             choix(p, colonne ? "Taille des applis" : "Taille choisie", new String[] {"Petite", "Moyenne", "Grande", "Très grande"}, new String[] {"tuile0", "tuile1", "tuile2", "tuile3"}, r.getInt("tuile", 1), i -> r.edit().putInt("tuile", i));
         choix(p, "Forme des logos", new String[] {"Arrondis", "Ronds", "Carrés"}, new String[] {"forme0", "forme1", "forme2"}, r.getInt("forme", 0), i -> r.edit().putInt("forme", i));
+        packs(p);
         List<String> cles = new ArrayList<>(), noms = new ArrayList<>();
         for (Plat x : home.ordre()) if (x.installe(c) != null && !home.discrete(x)) { cles.add(x.cle); noms.add(home.nom(x)); }
         aide(p, "Touche un nom pour changer le nom ou l'icône.");
         liste(p, cles, noms, "ordre", "masquees", k -> home.habiller(Plat.de(k).installe(c), Plat.de(k).nom));
         plateformes(p);
+    }
+
+    /** Le pack d'icônes : il habille toutes les applis de l'accueil, sauf celles dont l'icône a été choisie à la main. */
+    private void packs(LinearLayout p) {
+        java.util.Map<String, String> m = Pack.installes(home);
+        m.keySet().removeAll(r.getStringSet("discretes", Collections.emptySet()));
+        p.addView(Ui.texte(home, "Pack d'icônes", 18, Ui.ENCRE, 1), Ui.lp(home, Ui.W, Ui.W, 0, 18));
+        if (m.isEmpty()) { aide(p, "Aucun pack installé. Installe un pack compatible Nova ou ADW depuis ton magasin d'applis, il apparaîtra ici."); return; }
+        String pris = Pack.choisi(r);
+        LinearLayout l = Ui.pile(home, true);
+        ligne(l, "Icônes d'origine", pris.isEmpty(), "");
+        m.forEach((s, n) -> ligne(l, n, s.equals(pris), s));
+        p.addView(l, Ui.lp(home, Ui.M, Ui.W, 0, 10));
+        aide(p, "Une appli que le pack ne connaît pas garde son icône. Une icône choisie à la main passe toujours avant.");
+    }
+
+    private void ligne(LinearLayout l, String nom, boolean pris, String pack) {
+        LinearLayout b = Ui.pile(home, false);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setMinimumHeight(Ui.dp(home, 56));
+        b.setPadding(Ui.dp(home, 14), Ui.dp(home, 6), Ui.dp(home, 14), Ui.dp(home, 6));
+        b.setBackground(Ui.appui(home, pris ? Ui.CHOIX : Ui.SURFACE, 18));
+        if (!pack.isEmpty()) {
+            ImageView v = image(pack);
+            Ui.arrondir(v, 10);
+            b.addView(v, Ui.lp(home, 40, 40, 0, 0));
+        }
+        b.addView(Ui.texte(home, nom, 17, pris ? Ui.ENCRE_CHOIX : Ui.ENCRE, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, pack.isEmpty() ? 0 : 14, 0));
+        choisissable(b, "Pack d'icônes : " + nom, pris, v -> { changer(r.edit().putString("packIcones", pack)); home.iconesChangees(); home.suivrePack(); });
+        l.addView(b, Ui.lp(home, Ui.M, Ui.W, 0, l.getChildCount() == 0 ? 0 : 8));
     }
 
     private void sectionRangees(LinearLayout p) {
@@ -426,7 +457,7 @@ final class Perso extends FrameLayout {
         p.addView(Ui.bouton(c, "Revenir à l'accueil d'origine", Ui.SURFACE, Ui.ENCRE, 52, 18, v ->
             new android.app.AlertDialog.Builder(c).setTitle("Revenir à l'accueil d'origine ?")
                 .setMessage("Tous les choix de ce panneau et les applis de la barre du bas reprennent leur valeur de départ. Ton historique et ta liste restent.")
-                .setPositiveButton("Revenir", (dialogue, bouton) -> { SharedPreferences.Editor x = r.edit(); for (String k : CLES) x.remove(k); changer(x); })
+                .setPositiveButton("Revenir", (dialogue, bouton) -> { SharedPreferences.Editor x = r.edit(); for (String k : CLES) x.remove(k); changer(x); home.iconesChangees(); home.suivrePack(); })
                 .setNegativeButton("Annuler", null).show()), Ui.lp(c, Ui.W, Ui.W, 0, 28));
         p.getChildAt(p.getChildCount() - 1).setTag("titre");
     }
