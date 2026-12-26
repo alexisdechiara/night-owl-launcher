@@ -44,6 +44,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - « Tu regardes encore ? » : à l'heure choisie, la question s'affiche par-dessus la vidéo. Sans réponse en une minute, la vidéo se met en pause et l'écran s'éteint. Cette option est éteinte au départ.
 - Une horloge à toucher depuis l'accueil, aussi disponible comme écran de veille. Elle devient très sombre la nuit.
 - Un mode détente avec huit sons d'ambiance (pluie, vagues, vent, feu de bois, bruits brun, rose et blanc, ventilateur), un arrêt automatique et un filtre qui retire une fréquence choisie, pour les acouphènes. Ce n'est pas un traitement. Les sons sont calculés sur la tablette, sans fichier audio ni connexion.
+- Netflix ne dit pas quelle série passe. L'accueil te demande son nom une fois, puis la reconnaît à son image.
 - Un mode privé qui cache l'historique et ne note plus rien.
 
 **Personnaliser**
@@ -116,7 +117,7 @@ Les deux dernières se donnent à la main dans les réglages d'Android. Si Andro
 
 ## Vie privée
 
-L'appli n'a ni compte à elle, ni publicité, ni outil de mesure d'audience, ni serveur à elle. L'historique et la liste sont chiffrés sur la tablette, avec une clé qui n'en sort pas. L'accès à ton compte Discord, si tu le connectes, l'est aussi. Les réglages et les catalogues reçus ne sont pas chiffrés. Rien n'est inclus dans les sauvegardes d'Android.
+L'appli n'a ni compte à elle, ni publicité, ni outil de mesure d'audience, ni serveur à elle. L'historique, la liste, le nom des séries que tu donnes et l'image des séries sans nom sont chiffrés sur la tablette, avec une clé qui n'en sort pas. L'accès à ton compte Discord, si tu le connectes, l'est aussi. Les réglages et les catalogues reçus ne sont pas chiffrés. Rien n'est inclus dans les sauvegardes d'Android.
 
 Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 
@@ -124,7 +125,7 @@ Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 |---|---|---|
 | OmniCatalogs et Streaming Catalogs (`*.baby-beamup.club`) | La plateforme demandée. Le second sert de secours | À l'ouverture de l'accueil, au plus toutes les 12 heures, ou à la demande |
 | Wikidata (`query.wikidata.org`) | Les identifiants IMDb des titres reçus. Le nom des titres de « Reprendre » et de « Ma liste » absents des tendances, et du titre en cours pour Discord | Quand de nouveaux titres arrivent, puis chaque semaine pour ceux qui restent incomplets. Une fois par titre et par démarrage pour trouver son image |
-| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Le nom de ces mêmes titres si Wikidata ne les connaît pas | Quand il manque l'année et la durée. Une fois par titre et par démarrage pour son image |
+| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Le nom de ces mêmes titres si Wikidata ne les connaît pas. Le nom que tu écris pour nommer une série Netflix, puis son identifiant pour corriger le numéro de l'épisode | Quand il manque l'année et la durée. Une fois par titre et par démarrage pour son image et ses saisons |
 | Metahub (`images.metahub.space`) | L'identifiant des titres dont l'image s'affiche | À l'affichage, puis l'image est gardée, sauf celle d'un titre cherché par son nom |
 | Twitch (`static-cdn.jtvnw.net`) | Le nom des chaînes que tu as ajoutées | Toutes les deux minutes, accueil affiché. Jamais en mode privé |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Les coordonnées de la ville choisie, ou le nom que tu cherches | Horloge de jour, toutes les 30 minutes. La météo peut être éteinte |

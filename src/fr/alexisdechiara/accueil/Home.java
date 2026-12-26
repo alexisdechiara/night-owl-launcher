@@ -693,7 +693,7 @@ public final class Home extends Activity {
         if (reglages.getBoolean("tags", true)) c.addView(d, Ui.lp(this, Ui.W, Ui.W, 0, ecrits ? 6 : 9));
         c.setFocusable(true);
         c.setContentDescription(t.titre() + ", " + nom(p) + ", " + sous);
-        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
+        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
         c.setOnLongClickListener(v -> { menuTitre(t, reprise); return true; });
         return c;
     }
@@ -720,7 +720,7 @@ public final class Home extends Activity {
     }
 
     /** L'identifiant dont montrer l'image. Un titre hors des tendances n'en a pas : il est cherché par son nom, et revoir la pose dès qu'elle est trouvée. */
-    private String image(Titre t) { return !t.id.startsWith("local:") ? t.id : prive.mode() ? "" : Affiches.identifiant(t.titre(), revoir); }
+    private String image(Titre t) { return !t.id.startsWith("local:") || Series.inconnue(t) ? t.id : prive.mode() ? "" : Affiches.identifiant(t.titre(), revoir); }
 
     private final Runnable revoir = () -> {
         if (isDestroyed()) return;
@@ -1860,8 +1860,44 @@ public final class Home extends Activity {
         n.add(prive.dansListe(t.id) ? "Retirer de ma liste" : "Ajouter à ma liste");
         if (reprise) { n.add("Retirer de Reprendre"); n.add("Ne plus jamais noter ce titre"); }
         if (prive.mode()) return;
+        boolean nom = Series.inconnue(t) || prive.nommee(t);
+        if (nom) n.add(Series.inconnue(t) ? "Nommer la série" : "Corriger le nom de la série");
         choix(t.titre(), n.toArray(new String[0]), i -> {
+            if (nom && i == n.size() - 1) { nommer(t); return; }
             if (i == 0) prive.basculerListe(t); else prive.retirer(t, i == 2);
+            remplir(true);
+        });
+    }
+
+    /** Netflix ne dit pas quelle série passe : on le demande une fois, puis son image suffit (voir Series). */
+    private void nommer(Titre t) {
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setHint("Nom de la série"); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        FrameLayout f = new FrameLayout(this);
+        f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0); f.addView(e);
+        AlertDialog a = new AlertDialog.Builder(this).setTitle("Quelle est cette série ?")
+            .setMessage(nom(Plat.de(t.plat)) + " ne transmet que l'épisode" + (t.episode.isEmpty() ? "" : " (" + t.episode + ")") + ". Écris le nom une fois : la série sera ensuite reconnue à son image.")
+            .setView(f).setNegativeButton("Plus tard", null).setPositiveButton("Chercher", (d, w) -> {
+                String s = e.getText().toString().trim();
+                if (s.isEmpty()) return;
+                Affiches.chercher(s, l -> { if (!isDestroyed()) choisirSerie(t, s, l); });
+            }).create();
+        Ui.valider(a, e, android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+    }
+
+    private void choisirSerie(Titre t, String s, List<Titre> l) {
+        if (l == null) dire("Recherche impossible sans connexion. Tu peux garder le nom écrit.");
+        List<Titre> r = l == null ? new ArrayList<>() : l;
+        List<String> n = new ArrayList<>();
+        for (Titre x : r) n.add(x.annee.isEmpty() ? x.nom : x.nom + " (" + x.annee + ")");
+        n.add("Garder « " + s + " » sans image trouvée");
+        choix("Choisis la bonne série", n.toArray(new String[0]), i -> {
+            Titre x = i < r.size() ? r.get(i) : new Titre();
+            if (i == r.size()) { x.nom = s; x.id = "local:" + t.plat + ":" + s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
+            x.plat = t.plat; x.serie = true;
+            prive.nommer(t, x);
+            Suivi.maintenant();
+            if (choisi != null && choisi.id.equals(t.id)) { choisiMain = false; choisi = null; }
             remplir(true);
         });
     }

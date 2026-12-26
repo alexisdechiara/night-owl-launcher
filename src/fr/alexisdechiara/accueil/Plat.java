@@ -84,6 +84,7 @@ final class Plat {
 
     /** Lien direct vers le titre, sinon la recherche de la plateforme, sinon rien. */
     private String adresse(Titre t) {
+        if (Series.inconnue(t)) return null;
         String q = Uri.encode(t.titre());
         switch (cle) {
             case "netflix": return t.lien.isEmpty() ? "https://www.netflix.com/search?q=" + q : "https://www.netflix.com/title/" + t.lien;

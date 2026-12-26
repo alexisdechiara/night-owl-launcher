@@ -80,7 +80,7 @@ final class Affiches {
     private static String cinemeta(String nom) throws Exception {
         List<String> ids = new ArrayList<>();
         for (String type : new String[] {"series", "movie"}) {
-            JSONArray l = new JSONObject(Catalogue.lire("https://v3-cinemeta.strem.io/catalog/" + type + "/top/search=" + URLEncoder.encode(nom, "UTF-8").replace("+", "%20") + ".json", null)).optJSONArray("metas");
+            JSONArray l = catalogue(type, nom);
             for (int i = 0; l != null && i < Math.min(5, l.length()); i++) {
                 String id = l.getJSONObject(i).optString("id");
                 if (!id.matches("tt\\d+")) continue;
@@ -92,6 +92,29 @@ final class Affiches {
         JSONArray b = demander("SELECT ?imdb ?l WHERE { VALUES ?imdb { \"" + String.join("\" \"", ids) + "\" } ?i wdt:P345 ?imdb ; rdfs:label|skos:altLabel ?l . FILTER(LANG(?l) IN (\"fr\", \"en\")) }");
         for (String id : ids) for (int i = 0; i < b.length(); i++) if (id.equals(valeur(b.getJSONObject(i), "imdb")) && meme(nom, valeur(b.getJSONObject(i), "l"))) return id;
         return "";
+    }
+
+    /** Les séries qui portent à peu près ce nom, pour que tu choisisses la bonne. suite reçoit null sans connexion. */
+    static void chercher(String nom, java.util.function.Consumer<List<Titre>> suite) {
+        FIL.execute(() -> {
+            List<Titre> r = new ArrayList<>();
+            try {
+                JSONArray l = catalogue("series", nom);
+                for (int i = 0; l != null && i < l.length() && r.size() < 8; i++) {
+                    JSONObject o = l.getJSONObject(i);
+                    if (!o.optString("id").matches("tt\\d+") || o.optString("name").isEmpty()) continue;
+                    Titre t = new Titre();
+                    t.id = o.getString("id"); t.nom = o.getString("name"); t.annee = o.optString("releaseInfo").replaceFirst("\\D.*$", ""); t.serie = true;
+                    r.add(t);
+                }
+            } catch (Exception e) { Log.w("Accueil", "recherche : " + e.getClass().getSimpleName()); r = null; }
+            List<Titre> f = r;
+            new Handler(Looper.getMainLooper()).post(() -> suite.accept(f));
+        });
+    }
+
+    private static JSONArray catalogue(String type, String nom) throws Exception {
+        return new JSONObject(Catalogue.lire("https://v3-cinemeta.strem.io/catalog/" + type + "/top/search=" + URLEncoder.encode(nom, "UTF-8").replace("+", "%20") + ".json", null)).optJSONArray("metas");
     }
 
     static boolean meme(String a, String b) { return normal(a).equals(normal(b)) && !normal(a).isEmpty(); }

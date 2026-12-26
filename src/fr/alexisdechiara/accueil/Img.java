@@ -32,12 +32,14 @@ final class Img {
     static void charger(ImageView v, String id, boolean grande) { charger(v, id, grande, false); }
 
     static void charger(ImageView v, String id, boolean grande, boolean affiche) {
+        if (Series.inconnue(id)) { charger(v, id, null, null); return; }
         if (!id.matches("tt\\d+")) { v.setTag(null); v.setImageDrawable(null); return; }
         charger(v, (affiche ? "poster/medium/" : grande ? "medium/" : "small/") + id, grande ? MEM.get("small/" + id) : null, null);
     }
 
     /** La grande image, puis suite reçoit ce qui est affiché. */
     static void grande(ImageView v, String id, java.util.function.Consumer<Bitmap> suite) {
+        if (Series.inconnue(id)) { charger(v, id, null, suite); return; }
         if (!id.matches("tt\\d+")) { v.setTag(null); v.setImageDrawable(null); return; }
         charger(v, "medium/" + id, MEM.get("small/" + id), suite);
     }
@@ -67,6 +69,10 @@ final class Img {
     }
 
     private static Bitmap obtenir(Context c, String cle) {
+        if (Series.inconnue(cle)) try {
+            byte[] o = Series.image(c.getFilesDir(), cle);
+            return o == null ? null : BitmapFactory.decodeByteArray(o, 0, o.length, options());
+        } catch (IOException e) { return null; }
         File d = new File(c.getCacheDir(), "img"), f = new File(d, cle.replace('/', '-'));
         boolean discret = Affiches.trouve(cle.substring(cle.lastIndexOf('/') + 1));
         try {

@@ -15,6 +15,9 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.Iterator;
 import java.util.Set;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -34,6 +37,8 @@ final class Prive {
     private final SharedPreferences reglages;
     final List<Titre> vus = new ArrayList<>(), liste = new ArrayList<>();
     private final Set<String> jamais = new HashSet<>();
+    /** « plateforme:empreinte de l'image » vers la série que tu as nommée (voir Series). */
+    private final Map<String, Titre> series = new LinkedHashMap<>();
     long dernierLancement;
 
     static synchronized Prive de(Context c) {
@@ -72,6 +77,8 @@ final class Prive {
         for (int i = 0; i < a.length(); i++) { Titre t = Titre.de(a.getJSONObject(i)); if (place(vus, t.id) < 0) vus.add(t); }
         for (int i = 0; i < b.length(); i++) { Titre t = Titre.de(b.getJSONObject(i)); if (place(liste, t.id) < 0) liste.add(t); }
         for (int i = 0; i < j.length(); i++) jamais.add(j.getString(i));
+        JSONObject s = o.optJSONObject("series");
+        if (s != null) for (Iterator<String> i = s.keys(); i.hasNext();) { String k = i.next(); series.putIfAbsent(k, Titre.de(s.getJSONObject(k))); }
         dernierLancement = Math.max(dernierLancement, o.optLong("dernier"));
     }
 
@@ -84,11 +91,17 @@ final class Prive {
             for (Titre t : vus) a.put(t.json());
             for (Titre t : liste) b.put(t.json());
             for (String x : jamais) j.put(x);
-            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("dernier", dernierLancement)
+            JSONObject n = new JSONObject();
+            for (Map.Entry<String, Titre> e : series.entrySet()) n.put(e.getKey(), e.getValue().json());
+            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("series", n).put("dernier", dernierLancement)
                 .toString().getBytes(StandardCharsets.UTF_8));
             s = fichier.startWrite();
             s.write(d);
             fichier.finishWrite(s);
+            List<String> ids = new ArrayList<>();
+            for (Titre t : vus) ids.add(t.id);
+            for (Titre t : liste) ids.add(t.id);
+            Series.menage(dossier(), ids);
         } catch (Exception e) {
             if (s != null) fichier.failWrite(s);
             Log.w("Accueil", "historique non enregistré", e);
@@ -138,9 +151,42 @@ final class Prive {
         if (i >= 0) n.episode = vus.remove(i).episode;
         if (episode != null && !episode.isEmpty()) n.episode = episode;
         n.vu = System.currentTimeMillis();
+        // Avant, l'épisode Netflix était pris pour le nom de la série.
+        vus.removeIf(x -> x.plat.equals(n.plat) && x.id.startsWith("local:") && Series.episode(x.nom) && x.nom.equals(episode));
         vus.add(0, n);
         while (vus.size() > 20) vus.remove(vus.size() - 1);
         dernierLancement = n.vu;
+        ecrire();
+    }
+
+    File dossier() { return fichier.getBaseFile().getParentFile(); }
+
+    /** La série reconnue à son image, ou une série sans nom si tu ne l'as pas encore dite. */
+    synchronized Titre serie(Plat p, String empreinte) {
+        for (Map.Entry<String, Titre> e : series.entrySet())
+            if (e.getKey().startsWith(p.cle + ":") && Series.proches(e.getKey().substring(p.cle.length() + 1), empreinte)) return Titre.de(e.getValue().json());
+        for (List<Titre> l : Arrays.asList(vus, liste)) for (Titre t : l)
+            if (t.plat.equals(p.cle) && Series.inconnue(t) && Series.proches(Series.empreinteDe(t.id), empreinte)) return Titre.de(t.json());
+        return Series.nouvelle(p, empreinte);
+    }
+
+    synchronized boolean nommee(Titre t) {
+        for (Titre s : series.values()) if (s.id.equals(t.id) && s.plat.equals(t.plat)) return true;
+        return false;
+    }
+
+    /** Donne son nom à une série, ou le corrige. Ce qui était noté sous l'ancien nom suit. */
+    synchronized void nommer(Titre ancien, Titre nom) {
+        if (Series.inconnue(ancien)) series.put(ancien.plat + ":" + Series.empreinteDe(ancien.id), nom);
+        for (Map.Entry<String, Titre> e : series.entrySet()) if (e.getValue().id.equals(ancien.id) && e.getValue().plat.equals(ancien.plat)) e.setValue(nom);
+        for (List<Titre> l : Arrays.asList(vus, liste)) {
+            int i = place(l, ancien.id);
+            if (i < 0) continue;
+            Titre n = Titre.de(nom.json());
+            n.episode = l.get(i).episode; n.vu = l.get(i).vu;
+            l.set(i, n);
+            for (int k = l.size() - 1; k >= 0; k--) if (k != i && l.get(k).id.equals(n.id)) { l.remove(k); if (k < i) i--; }
+        }
         ecrire();
     }
 
@@ -162,7 +208,7 @@ final class Prive {
     }
 
     synchronized void toutEffacer() {
-        vus.clear(); liste.clear(); jamais.clear(); dernierLancement = 0; illisible = false;
+        vus.clear(); liste.clear(); jamais.clear(); series.clear(); Series.menage(dossier(), new ArrayList<>()); dernierLancement = 0; illisible = false;
         fichier.delete();
         new File(fichier.getBaseFile().getPath() + ".perdu").delete();
     }

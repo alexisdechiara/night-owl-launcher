@@ -2,6 +2,7 @@ package fr.alexisdechiara.accueil;
 
 import android.content.ComponentName;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSessionManager;
@@ -20,7 +21,9 @@ import java.util.Locale;
  */
 public final class Suivi extends NotificationListenerService {
     private final Handler h = new Handler(Looper.getMainLooper());
-    private String dernier = "";
+    private String dernier = "", dernierNote = "";
+    /** Vrai si la lecture en cours a été vue en mode privé : elle ne sera pas notée après. */
+    private boolean discrete;
     private static volatile Suivi ici;
     private final Runnable tour = new Runnable() {
         @Override public void run() { regarder(); h.postDelayed(this, Presence.active(Prive.de(Suivi.this).reglages()) ? 15_000 : 60_000); }
@@ -65,19 +68,36 @@ public final class Suivi extends NotificationListenerService {
             if (e == null || d == null || e.getState() != PlaybackState.STATE_PLAYING) continue;
             String a = texte(d, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
             String b = texte(d, MediaMetadata.METADATA_KEY_ALBUM, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
-            if (a.isEmpty() || (p.cle + a + b).equals(dernier)) continue;
-            dernier = p.cle + a + b;
-            // Retenu même en mode privé : sinon le titre serait noté juste après en être sorti.
-            if (prive.mode()) continue;
-            Titre t = trouver(p, a, b);
-            prive.noter(t, parEpisode(t, b) ? a : b);
+            Bitmap image = image(d);
+            // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
+            if (a.isEmpty() || Series.episode(b) && image == null) continue;
+            Titre t = trouver(p, a, b, image);
+            boolean nouveau = !(p.cle + a + b).equals(dernier);
+            if (nouveau) { dernier = p.cle + a + b; dernierNote = ""; discrete = prive.mode(); }
+            if (discrete || prive.mode()) continue;
+            String numero = Series.corriger(t, b, Suivi::maintenant);
+            // Noté une deuxième fois si la série vient d'être nommée, ou son numéro corrigé.
+            if ((t.id + numero).equals(dernierNote)) continue;
+            dernierNote = t.id + numero;
+            prive.noter(t, Series.episode(b) ? numero : parEpisode(t, b) ? a : b);
+            if (Series.inconnue(t) && !prive.exclu(t.id)) Series.garder(prive.dossier(), t.id, image);
         }
     }
 
     /** Vrai si la plateforme donne l'épisode comme titre et la série à côté. */
     static boolean parEpisode(Titre t, String b) { return !b.isEmpty() && normal(t.titre()).equals(normal(b)); }
 
-    Titre trouver(Plat p, String a, String b) {
+    static Bitmap image(MediaMetadata d) {
+        for (String k : new String[] {MediaMetadata.METADATA_KEY_ALBUM_ART, MediaMetadata.METADATA_KEY_ART, MediaMetadata.METADATA_KEY_DISPLAY_ICON}) { Bitmap b = d.getBitmap(k); if (b != null) return b; }
+        return null;
+    }
+
+    Titre trouver(Plat p, String a, String b, Bitmap image) {
+        if (Series.episode(b)) {
+            String e = Series.empreinte(image);
+            if (!e.isEmpty()) return Prive.de(this).serie(p, e);
+            b = "";
+        }
         for (Titre t : Prive.de(this).vus) if (t.plat.equals(p.cle) && correspond(t, a, b)) return t;
         for (Titre t : Catalogue.de(this).de(p)) if (correspond(t, a, b)) return t;
         Titre t = new Titre();
