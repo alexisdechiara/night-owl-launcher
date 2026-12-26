@@ -1,0 +1,184 @@
+package fr.alexisdechiara.accueil;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
+import android.util.AtomicFile;
+import android.util.Log;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * Ce que l'accueil retient de toi : « Reprendre », « Ma liste » et les titres à ne jamais noter.
+ * Chiffré avec une clé qui ne sort pas de la tablette. Si le chiffrement échoue, rien n'est écrit.
+ */
+final class Prive {
+    private static Prive seul;
+    private static final String CLE = "accueil-prive";
+    private final AtomicFile fichier;
+    private final SharedPreferences reglages;
+    final List<Titre> vus = new ArrayList<>(), liste = new ArrayList<>();
+    private final Set<String> jamais = new HashSet<>();
+    long dernierLancement;
+
+    static synchronized Prive de(Context c) {
+        if (seul == null) seul = new Prive(c.getApplicationContext());
+        return seul;
+    }
+
+    private Prive(Context c) {
+        fichier = new AtomicFile(new File(c.getFilesDir(), "prive.bin"));
+        reglages = c.getSharedPreferences("reglages", Context.MODE_PRIVATE);
+        Ui.regler(c, reglages);
+        Plat.charger(c, reglages);
+        illisible = !relire();
+    }
+
+    /** Vrai tant que le fichier existe sans avoir pu être lu : il ne faut alors surtout pas l'écraser. */
+    private boolean illisible;
+
+    /** Ajoute ce que contient le fichier. Faux si la lecture a échoué et mérite un autre essai. */
+    private boolean relire() {
+        if (!fichier.getBaseFile().exists()) return true;
+        try { lire(new JSONObject(new String(dechiffrer(fichier.readFully()), StandardCharsets.UTF_8))); return true; }
+        catch (javax.crypto.AEADBadTagException | java.security.UnrecoverableKeyException | android.security.keystore.KeyPermanentlyInvalidatedException e) {
+            // La clé a disparu : le contenu est perdu, on le met de côté et on repart de zéro.
+            Log.w("Accueil", "historique perdu", e);
+            return fichier.getBaseFile().renameTo(new File(fichier.getBaseFile().getPath() + ".perdu"));
+        } catch (Exception e) { Log.w("Accueil", "historique illisible", e); return false; }
+    }
+
+    SharedPreferences reglages() { return reglages; }
+    boolean mode() { return reglages.getBoolean("prive", false); }
+    void mode(boolean oui) { reglages.edit().putBoolean("prive", oui).apply(); }
+
+    private void lire(JSONObject o) throws Exception {
+        JSONArray a = o.getJSONArray("vus"), b = o.getJSONArray("liste"), j = o.getJSONArray("jamais");
+        for (int i = 0; i < a.length(); i++) { Titre t = Titre.de(a.getJSONObject(i)); if (place(vus, t.id) < 0) vus.add(t); }
+        for (int i = 0; i < b.length(); i++) { Titre t = Titre.de(b.getJSONObject(i)); if (place(liste, t.id) < 0) liste.add(t); }
+        for (int i = 0; i < j.length(); i++) jamais.add(j.getString(i));
+        dernierLancement = Math.max(dernierLancement, o.optLong("dernier"));
+    }
+
+    private void ecrire() {
+        if (illisible && !relire()) return;
+        illisible = false;
+        FileOutputStream s = null;
+        try {
+            JSONArray a = new JSONArray(), b = new JSONArray(), j = new JSONArray();
+            for (Titre t : vus) a.put(t.json());
+            for (Titre t : liste) b.put(t.json());
+            for (String x : jamais) j.put(x);
+            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("dernier", dernierLancement)
+                .toString().getBytes(StandardCharsets.UTF_8));
+            s = fichier.startWrite();
+            s.write(d);
+            fichier.finishWrite(s);
+        } catch (Exception e) {
+            if (s != null) fichier.failWrite(s);
+            Log.w("Accueil", "historique non enregistré", e);
+        }
+    }
+
+    private static SecretKey cle(boolean creer) throws Exception {
+        KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null);
+        SecretKey k = (SecretKey) ks.getKey(CLE, null);
+        if (k != null) return k;
+        if (!creer) throw new java.security.UnrecoverableKeyException("clé absente");
+        KeyGenerator g = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+        g.init(new KeyGenParameterSpec.Builder(CLE, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
+        return g.generateKey();
+    }
+
+    private static byte[] chiffrer(byte[] clair) throws Exception {
+        Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(Cipher.ENCRYPT_MODE, cle(true));
+        byte[] iv = c.getIV(), d = c.doFinal(clair), r = new byte[1 + iv.length + d.length];
+        r[0] = (byte) iv.length;
+        System.arraycopy(iv, 0, r, 1, iv.length);
+        System.arraycopy(d, 0, r, 1 + iv.length, d.length);
+        return r;
+    }
+
+    private static byte[] dechiffrer(byte[] r) throws Exception {
+        int n = r[0];
+        Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(Cipher.DECRYPT_MODE, cle(false), new GCMParameterSpec(128, Arrays.copyOfRange(r, 1, 1 + n)));
+        return c.doFinal(r, 1 + n, r.length - 1 - n);
+    }
+
+    private static int place(List<Titre> l, String id) {
+        for (int i = 0; i < l.size(); i++) if (l.get(i).id.equals(id)) return i;
+        return -1;
+    }
+
+    /** Note un titre ouvert. Sans effet en mode privé, hors des plateformes suivies, ou si le titre est exclu. */
+    synchronized void noter(Titre t, String episode) {
+        Plat p = Plat.de(t.plat);
+        if (mode() || p == null || !p.suivi || jamais.contains(t.id)) return;
+        Titre n = Titre.de(t.json());
+        int i = place(vus, t.id);
+        if (i >= 0) n.episode = vus.remove(i).episode;
+        if (episode != null && !episode.isEmpty()) n.episode = episode;
+        n.vu = System.currentTimeMillis();
+        vus.add(0, n);
+        while (vus.size() > 20) vus.remove(vus.size() - 1);
+        dernierLancement = n.vu;
+        ecrire();
+    }
+
+    synchronized boolean dansListe(String id) { return place(liste, id) >= 0; }
+
+    synchronized void basculerListe(Titre t) {
+        int i = place(liste, t.id);
+        if (i >= 0) liste.remove(i); else liste.add(0, Titre.de(t.json()));
+        ecrire();
+    }
+
+    synchronized void retirer(Titre t, boolean pourToujours) {
+        int i = place(vus, t.id);
+        if (i >= 0) vus.remove(i);
+        if (pourToujours) jamais.add(t.id);
+        ecrire();
+    }
+
+    synchronized void toutEffacer() {
+        vus.clear(); liste.clear(); jamais.clear(); dernierLancement = 0; illisible = false;
+        fichier.delete();
+        new File(fichier.getBaseFile().getPath() + ".perdu").delete();
+    }
+
+    /** L'heure de début de nuit choisie, commune au filtre, à l'horloge et à la proposition d'arrêter. */
+    int heureNuit() { return reglages.getInt("nuit", 23); }
+
+    /** Vrai de l'heure choisie (minuit compris) jusqu'à 7 h. */
+    boolean nuit() {
+        int x = Calendar.getInstance().get(Calendar.HOUR_OF_DAY), d = heureNuit();
+        return x < 7 || d > 0 && x >= d;
+    }
+
+    /** Sans heure choisie, la proposition d'arrêter garde son horaire d'origine, 22 h 30. */
+    boolean tard() {
+        Calendar c = Calendar.getInstance();
+        int m = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE);
+        int debut = !reglages.contains("nuit") ? 22 * 60 + 30 : heureNuit() == 0 ? 24 * 60 : heureNuit() * 60;
+        return m >= debut || m < 5 * 60;
+    }
+}

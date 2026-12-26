@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Night Owl Launcher</string>
+    <string name="veille">Horloge du soir</string>
+    <string name="suivi">Night Owl : titre en cours</string>
+    <string name="nuit">Night Owl : veille de nuit</string>
+    <string name="nuit_texte">La nuit, demande si tu regardes encore. Sans réponse en une minute, met la vidéo en pause et la tablette en veille. Ne lit pas ce qui est affiché à l\'écran.</string>
+    <item name="cle" type="id" />
+    <item name="monter" type="id" />
+    <item name="descendre" type="id" />
+    <color name="fond">#0C1A26</color>
+    <style name="Accueil" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:colorControlHighlight">#40F8F3E8</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+build/
+*.apk
+*.idsig
+# Clé de signature : à garder en local, jamais publiée
+*.jks
+*.mdp
