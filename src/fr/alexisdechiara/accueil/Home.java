@@ -173,7 +173,7 @@ public final class Home extends Activity {
         super.onResume();
         horloge.run();
         Discord.change = () -> { if (!isDestroyed()) { remplirRonds(); if (refaireDiscord != null) refaireDiscord.run(); if (refaireAmis != null) refaireAmis.run(); } };
-        Discord.amisChange = () -> { if (!isDestroyed()) { montrerAmi(); if (refaireAmis != null) refaireAmis.run(); } };
+        Discord.amisChange = () -> { if (!isDestroyed()) { montrerAmi(); garnirPile(); if (refaireAmis != null) refaireAmis.run(); } };
         suivreAmis();
         Suivi.maintenant();
         remplir(false);
@@ -272,6 +272,10 @@ public final class Home extends Activity {
         barre.addView(gaucheHaut);
         etat = Ui.texte(this, "", 17, Ui.ENCRE, 2);
         ligne.addView(etat, Ui.lp(this, Ui.W, Ui.W, heure.getVisibility() == View.VISIBLE ? 20 : 0, 0));
+        pileAmis = Ui.pile(this, false);
+        pileAmis.setGravity(Gravity.CENTER_VERTICAL); pileAmis.setMinimumHeight(Ui.dp(this, 48)); pileAmis.setFocusable(true);
+        pileAmis.setOnClickListener(v -> amis());
+        ligne.addView(pileAmis, Ui.lp(this, Ui.W, Ui.W, 20, 0));
         date = Ui.texte(this, "", 18, Ui.SOLEIL, 2);
         date.setVisibility(reglages.getBoolean("date", true) ? View.VISIBLE : View.GONE);
         gaucheHaut.addView(date, Ui.lp(this, Ui.W, Ui.W, 0, -4));
@@ -1240,6 +1244,7 @@ public final class Home extends Activity {
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
         portraitAmi = null;
+        garnirPile();
         for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, "Toutes les applis", false, v -> autres(false));
     }
@@ -1788,6 +1793,7 @@ public final class Home extends Activity {
 
     private Runnable refaireAmis;
     private Ami.Portrait portraitAmi;
+    private LinearLayout pileAmis;
     private boolean horsLigne;
 
     private boolean amisVoulus() { return reglages.getBoolean("discordAmis", false) && Discord.connecte(this); }
@@ -1813,6 +1819,23 @@ public final class Home extends Activity {
         Ami a = amisVoulus() && !prive.mode() ? Discord.ami(reglages.getString("discordAmi", "")) : null;
         portraitAmi.montrer(a, a == null ? Ami.INCONNU : Discord.statut(a));
         portraitAmi.setContentDescription(a == null ? "Un ami Discord" : a.nom + ", " + Ami.mot(Discord.statut(a)) + " sur Discord");
+    }
+
+    /** À côté de l'heure : trois photos qui se chevauchent et le nombre d'amis connectés. Rien s'il n'y a personne. */
+    private void garnirPile() {
+        pileAmis.removeAllViews();
+        List<Ami> l = new ArrayList<>();
+        if (reglages.getBoolean("discordPile", true) && amisVoulus() && !prive.mode() && Discord.enLigne()) for (Ami a : Discord.liste()) if (a.connecte()) l.add(a);
+        pileAmis.setVisibility(l.isEmpty() ? View.GONE : View.VISIBLE);
+        if (l.isEmpty()) return;
+        for (int i = 0; i < Math.min(3, l.size()); i++) {
+            Ami.Portrait v = new Ami.Portrait(this, 32, Ui.FOND);
+            v.montrer(l.get(i), l.get(i).statut);
+            pileAmis.addView(v, Ui.lp(this, 32, 32, i == 0 ? 0 : -8, 0));
+        }
+        String s = l.size() + (l.size() == 1 ? " connecté" : " connectés");
+        pileAmis.addView(Ui.texte(this, s, 17, Ui.ENCRE, 2), Ui.lp(this, Ui.W, Ui.W, 10, 0));
+        pileAmis.setContentDescription("Amis Discord, " + s);
     }
 
     private void amis() {
@@ -1859,6 +1882,7 @@ public final class Home extends Activity {
             suivreAmis(); remplirRonds();
             if (refaireAmis != null) refaireAmis.run();
         }), Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        if (voulus) c.addView(Perso.ligneInterrupteur(this, "Photos à côté de l'heure", reglages.getBoolean("discordPile", true), o -> { reglages.edit().putBoolean("discordPile", o).apply(); garnirPile(); }), Ui.lp(this, Ui.M, Ui.W, 0, 0));
         texteDiscord(c, "Discord te montre en ligne tant que l'accueil est affiché, et une minute après. La liste reste en mémoire, rien n'est écrit sur la tablette à part l'identifiant de l'ami choisi.");
     }
 
