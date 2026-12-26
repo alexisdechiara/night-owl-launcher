@@ -529,6 +529,7 @@ final class Perso extends FrameLayout {
 
     private LinearLayout service(LinearLayout p, Plat x, String nom, String etat, String bouton, View.OnClickListener l) {
         LinearLayout e = Ui.pile(home, false);
+        e.setTag(Groupe.LIGNE);
         e.setGravity(Gravity.CENTER_VERTICAL);
         if (x != null) {
             e.addView(home.carre(x, 48, 11));
@@ -566,8 +567,7 @@ final class Perso extends FrameLayout {
         for (View x : v) {
             if (debut || "titre".equals(x.getTag())) { debut = false; carte = null; p.addView(x); continue; }
             if (carte == null) {
-                carte = Ui.pile(home, true);
-                carte.setBackground(Ui.forme(home, Ui.CARTE, 24));
+                carte = new Groupe(home);
                 carte.setPadding(Ui.dp(home, 16), Ui.dp(home, 4), Ui.dp(home, 16), Ui.dp(home, 16));
                 p.addView(carte, Ui.lp(home, Ui.M, Ui.W, 0, 8));
             }
@@ -858,6 +858,7 @@ final class Perso extends FrameLayout {
         LinearLayout l = Ui.pile(home, false);
         l.setGravity(Gravity.CENTER_VERTICAL);
         l.setMinimumHeight(Ui.dp(home, etat == null ? 56 : 72));
+        l.setTag(Groupe.LIGNE);
         LinearLayout t = Ui.pile(home, true);
         t.setPadding(0, 0, Ui.dp(home, 16), 0);
         t.addView(Ui.texte(home, nom, 18, Ui.ENCRE, 1));

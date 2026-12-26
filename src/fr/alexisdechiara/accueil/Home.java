@@ -1651,6 +1651,7 @@ public final class Home extends Activity {
             vide = false;
             LinearLayout e = Ui.pile(this, false);
             e.setGravity(Gravity.CENTER_VERTICAL);
+            e.setTag(Groupe.LIGNE);
             e.addView(carre(x, 40, 10));
             boolean oui = !sans.contains(s);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
@@ -2081,8 +2082,7 @@ public final class Home extends Activity {
         TextView t = Ui.texte(this, nom, 17, Ui.SOLEIL, 2);
         t.setPadding(Ui.dp(this, 16), 0, 0, 0); t.setAccessibilityHeading(true);
         p.addView(t, Ui.lp(this, Ui.W, Ui.W, 0, 24));
-        LinearLayout c = Ui.pile(this, true);
-        c.setBackground(Ui.forme(this, Ui.CARTE, 24));
+        LinearLayout c = new Groupe(this);
         c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
         p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 10));
         return c;
