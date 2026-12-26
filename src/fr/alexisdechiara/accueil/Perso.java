@@ -549,6 +549,7 @@ final class Perso extends FrameLayout {
         LinearLayout e = Ui.pile(home, false);
         e.setTag(Groupe.LIGNE);
         e.setGravity(Gravity.CENTER_VERTICAL);
+        e.setMinimumHeight(Ui.dp(home, 72));
         if (x != null) {
             e.addView(home.carre(x, 48, 11));
             if (x.installe(home) != null) { e.setClickable(true); e.setFocusable(true); e.setContentDescription(Mots.de(R.string.ouvrir_nom, nom, etat)); e.setOnClickListener(v -> x.ouvrir(home, null)); }
