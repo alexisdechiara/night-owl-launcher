@@ -1429,8 +1429,8 @@ public final class Home extends Activity {
         p.addView(Ui.texte(this, Mots.de(R.string.titres_aide), 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
 
         boolean coupe = prive.mode();
-        LinearLayout c = Ui.pile(this, true);
-        c.setBackground(Ui.forme(this, Ui.CARTE, 24)); c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
+        LinearLayout c = new Groupe(this);
+        c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
         p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 24));
         c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.titres_noter), !coupe, o -> basculerPrive()));
         texteDiscord(c, coupe ? Mots.de(R.string.titres_coupes) : Mots.de(R.string.titres_notes));
