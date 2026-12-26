@@ -317,7 +317,10 @@
     <string name="amis_tous">Tous mes amis</string>
     <string name="amis_connectes">Connectés</string>
     <string name="ami_garder">Touche un ami pour garder sa photo et son statut dans les accès rapides.</string>
-    <string name="afficher_autres">Afficher les %1$d autres</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Afficher %1$d autre</item>
+        <item quantity="other">Afficher les %1$d autres</item>
+    </plurals>
     <string name="reglage">Réglage</string>
     <string name="amis_photos">Photos empilées dans les accès rapides</string>
     <string name="amis_confidentialite">Discord te montre en ligne tant que l\'accueil est affiché, et une minute après. La liste reste en mémoire, rien n\'est écrit sur la tablette à part l\'identifiant de l\'ami choisi.</string>

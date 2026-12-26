@@ -315,7 +315,9 @@
     <string name="amis_tous">Semua temanku</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Ketuk seorang teman untuk menyimpan foto dan statusnya di akses cepat.</string>
-    <string name="afficher_autres">Tampilkan %1$d lainnya</string>
+    <plurals name="afficher_autres">
+        <item quantity="other">Tampilkan %1$d lainnya</item>
+    </plurals>
     <string name="reglage">Setelan</string>
     <string name="amis_photos">Foto bertumpuk di akses cepat</string>
     <string name="amis_confidentialite">Discord menampilkanmu online selama layar utama terbuka, dan satu menit sesudahnya. Daftar tetap di memori. Tidak ada yang ditulis ke tablet selain ID teman yang dipilih.</string>

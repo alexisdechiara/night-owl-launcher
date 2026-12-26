@@ -321,7 +321,12 @@
     <string name="amis_tous">Все друзья</string>
     <string name="amis_connectes">В сети</string>
     <string name="ami_garder">Нажмите на друга, чтобы его фото и статус были в быстром доступе.</string>
-    <string name="afficher_autres">Показать остальных (%1$d)</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Показать ещё %1$d</item>
+        <item quantity="few">Показать ещё %1$d</item>
+        <item quantity="many">Показать ещё %1$d</item>
+        <item quantity="other">Показать ещё %1$d</item>
+    </plurals>
     <string name="reglage">Настройка</string>
     <string name="amis_photos">Стопка фото в быстром доступе</string>
     <string name="amis_confidentialite">Discord показывает вас в сети, пока открыт главный экран, и ещё минуту после. Список остаётся в памяти. На планшет записывается только идентификатор выбранного друга.</string>

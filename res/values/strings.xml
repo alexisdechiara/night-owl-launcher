@@ -317,7 +317,10 @@
     <string name="amis_tous">All my friends</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Tap a friend to keep their picture and status in your shortcuts.</string>
-    <string name="afficher_autres">Show the other %1$d</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Show %1$d other</item>
+        <item quantity="other">Show the other %1$d</item>
+    </plurals>
     <string name="reglage">Settings</string>
     <string name="amis_photos">Stacked pictures in the shortcuts</string>
     <string name="amis_confidentialite">Discord shows you as online while the home screen is displayed, and for one minute after. The list stays in memory. Nothing is written to the tablet except the ID of the chosen friend.</string>

@@ -2170,7 +2170,7 @@ public final class Home extends Activity {
         if (!partis.isEmpty()) {
             LinearLayout c = carteDetente(p, Mots.de(R.string.hors_ligne));
             if (horsLigne) for (Ami a : partis) c.addView(ligneAmi(a), Ui.lp(this, Ui.M, Ui.W, 0, 6));
-            else c.addView(Ui.bouton(this, Mots.de(R.string.afficher_autres, partis.size()), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { horsLigne = true; if (refaireAmis != null) refaireAmis.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 10));
+            else c.addView(Ui.bouton(this, Mots.nombre(R.plurals.afficher_autres, partis.size(), partis.size()), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { horsLigne = true; if (refaireAmis != null) refaireAmis.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 10));
         }
         LinearLayout c = carteDetente(p, Mots.de(R.string.reglage));
         c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.amis_voir), voulus, o -> {

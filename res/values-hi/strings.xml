@@ -317,7 +317,10 @@
     <string name="amis_tous">मेरे सभी दोस्त</string>
     <string name="amis_connectes">ऑनलाइन</string>
     <string name="ami_garder">किसी दोस्त पर टैप करें, ताकि उसकी फ़ोटो और स्टेटस शॉर्टकट में रहें।</string>
-    <string name="afficher_autres">बाकी %1$d दिखाएँ</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">बाकी %1$d दिखाएँ</item>
+        <item quantity="other">बाकी %1$d दिखाएँ</item>
+    </plurals>
     <string name="reglage">सेटिंग</string>
     <string name="amis_photos">शॉर्टकट में एक के ऊपर एक फ़ोटो</string>
     <string name="amis_confidentialite">होम स्क्रीन दिखने के दौरान और उसके एक मिनट बाद तक Discord आपको ऑनलाइन दिखाता है। सूची मेमोरी में रहती है। चुने गए दोस्त की आईडी के अलावा टैबलेट पर कुछ नहीं लिखा जाता।</string>

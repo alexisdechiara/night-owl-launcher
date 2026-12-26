@@ -317,7 +317,10 @@
     <string name="amis_tous">Todos mis amigos</string>
     <string name="amis_connectes">En línea</string>
     <string name="ami_garder">Toca a un amigo para tener su foto y su estado en los accesos rápidos.</string>
-    <string name="afficher_autres">Mostrar los otros %1$d</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Mostrar %1$d más</item>
+        <item quantity="other">Mostrar los otros %1$d</item>
+    </plurals>
     <string name="reglage">Ajustes</string>
     <string name="amis_photos">Fotos apiladas en los accesos rápidos</string>
     <string name="amis_confidentialite">Discord te muestra en línea mientras se ve la pantalla de inicio, y un minuto después. La lista queda en memoria. No se escribe nada en la tablet salvo el identificador del amigo elegido.</string>

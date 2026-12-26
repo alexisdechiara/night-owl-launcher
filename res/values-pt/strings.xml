@@ -317,7 +317,10 @@
     <string name="amis_tous">Todos os meus amigos</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Toque em um amigo para manter a foto e o status dele nos atalhos.</string>
-    <string name="afficher_autres">Mostrar os outros %1$d</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Mostrar mais %1$d</item>
+        <item quantity="other">Mostrar os outros %1$d</item>
+    </plurals>
     <string name="reglage">Configurações</string>
     <string name="amis_photos">Fotos empilhadas nos atalhos</string>
     <string name="amis_confidentialite">O Discord mostra você online enquanto a tela inicial está aberta, e por um minuto depois. A lista fica na memória. Nada é gravado no tablet além do identificador do amigo escolhido.</string>

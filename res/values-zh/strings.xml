@@ -315,7 +315,9 @@
     <string name="amis_tous">所有好友</string>
     <string name="amis_connectes">在线</string>
     <string name="ami_garder">点按好友，即可将其头像和状态保留在快捷方式中。</string>
-    <string name="afficher_autres">显示其他 %1$d 人</string>
+    <plurals name="afficher_autres">
+        <item quantity="other">显示其他 %1$d 人</item>
+    </plurals>
     <string name="reglage">设置</string>
     <string name="amis_photos">在快捷方式中叠放头像</string>
     <string name="amis_confidentialite">显示主屏幕期间及之后一分钟内，Discord 会显示你在线。列表只保留在内存中。除了所选好友的 ID，不会向平板写入任何内容。</string>
