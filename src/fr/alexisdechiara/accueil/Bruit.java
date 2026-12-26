@@ -3,7 +3,6 @@ package fr.alexisdechiara.accueil;
 /** Une voie de son d'ambiance, calculée à la volée : aucun fichier audio ni connexion. Sans dépendance à Android. */
 final class Bruit {
     static final int HZ = 44100;
-    static final String[] NOMS = {"Pluie", "Vagues", "Vent", "Feu de bois", "Bruit brun", "Bruit rose", "Bruit blanc", "Ventilateur"};
     private int graine;
     private final double decalage;
     private long n;

@@ -119,22 +119,22 @@ public final class Nuit extends AccessibilityService {
         carte.setGravity(Gravity.CENTER_HORIZONTAL);
         carte.setPadding(Ui.dp(this, 48), Ui.dp(this, 40), Ui.dp(this, 48), Ui.dp(this, 40));
         carte.setBackground(Ui.forme(this, Ui.CARTE, 28));
-        TextView t = Ui.texte(this, "Tu regardes encore ?", 34, Ui.ENCRE, 0);
+        TextView t = Ui.texte(this, Mots.de(R.string.encore_question), 34, Ui.ENCRE, 0);
         t.setGravity(Gravity.CENTER);
         carte.addView(t);
         compte = Ui.texte(this, "", 18, Ui.DOUX, 1);
         compte.setGravity(Gravity.CENTER);
         carte.addView(compte, Ui.lp(this, Ui.W, Ui.W, 0, 12));
-        TextView oui = Ui.bouton(this, "Oui, je continue", Ui.SOLEIL, Ui.FOND, 88, 24, v -> continuer());
+        TextView oui = Ui.bouton(this, Mots.de(R.string.encore_oui), Ui.SOLEIL, Ui.FOND, 88, 24, v -> continuer());
         carte.addView(oui, Ui.lp(this, Ui.M, Ui.W, 0, 28));
-        carte.addView(Ui.bouton(this, "Mettre en veille", Ui.SURFACE, Ui.ENCRE, 72, 20, v -> dormir()), Ui.lp(this, Ui.M, Ui.W, 0, 14));
+        carte.addView(Ui.bouton(this, Mots.de(R.string.encore_non), Ui.SURFACE, Ui.ENCRE, 72, 20, v -> dormir()), Ui.lp(this, Ui.M, Ui.W, 0, 14));
         fond.addView(carte, Ui.fp(Ui.dp(this, 520), Ui.W, Gravity.CENTER));
         // Dans le noir, toucher n'importe où suffit pour répondre oui.
         fond.setOnClickListener(v -> continuer());
         WindowManager.LayoutParams l = new WindowManager.LayoutParams(Ui.M, Ui.M, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             // Sans prendre la main sur le clavier : la vidéo ne se met pas en pause derrière.
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON, PixelFormat.TRANSLUCENT);
-        l.setTitle("Tu regardes encore ?");
+        l.setTitle(Mots.de(R.string.encore_question));
         try { getSystemService(WindowManager.class).addView(fond, l); }
         catch (RuntimeException e) { Log.w("Accueil", "question de nuit", e); return; }
         question = fond;
@@ -146,7 +146,7 @@ public final class Nuit extends AccessibilityService {
         @Override public void run() {
             if (question == null) return;
             if (reste <= 0) { dormir(); return; }
-            compte.setText("Sans réponse, pause et veille dans " + reste + " s.\nTouche l'écran n'importe où pour continuer.");
+            compte.setText(Mots.de(R.string.encore_compte, reste));
             reste--;
             h.postDelayed(this, 1000);
         }

@@ -34,20 +34,20 @@ public final class Epingle extends Activity {
         f.setPadding(Ui.dp(this, 20), Ui.dp(this, 12), Ui.dp(this, 20), 0);
         icones = Ui.pile(this, false);
         f.addView(icones);
-        proposer(Site.dessiner(d == null ? getPackageManager().getDefaultActivityIcon() : d), "Icône du navigateur");
+        proposer(Site.dessiner(d == null ? getPackageManager().getDefaultActivityIcon() : d), Mots.de(R.string.icone_navigateur));
         EditText e = new EditText(this);
-        e.setSingleLine(); e.setHint("Nom"); e.setText(Site.etiquette(q.getShortcutInfo())); e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(40)});
+        e.setSingleLine(); e.setHint(Mots.de(R.string.nom)); e.setText(Site.etiquette(q.getShortcutInfo())); e.setFilters(new InputFilter[] {new InputFilter.LengthFilter(40)});
         f.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 12));
-        AlertDialog a = new AlertDialog.Builder(this).setTitle("Ajouter cette web app ?").setView(f)
-            .setMessage("Elle rejoindra tes plateformes sur l'accueil et s'ouvrira d'un toucher, sans tendances ni recommandations.")
-            .setPositiveButton("Ajouter", (x, w) -> {
+        AlertDialog a = new AlertDialog.Builder(this).setTitle(Mots.de(R.string.epingle_titre)).setView(f)
+            .setMessage(Mots.de(R.string.epingle_texte))
+            .setPositiveButton(Mots.de(R.string.ajouter), (x, w) -> {
                 String cle = Site.ajouter(this, q, e.getText().toString().trim(), choisie);
-                if (cle == null) { Toast.makeText(this, "L'ajout n'a pas abouti. Recommence depuis le navigateur.", Toast.LENGTH_LONG).show(); return; }
+                if (cle == null) { Toast.makeText(this, Mots.de(R.string.epingle_echec), Toast.LENGTH_LONG).show(); return; }
                 // Pour reproposer les icônes du site au moment d'en changer.
                 if (!adresse.isEmpty()) Prive.de(this).reglages().edit().putString("adresse." + cle, adresse).apply();
                 startActivity(new Intent(this, Home.class).putExtra("site", cle));
             })
-            .setNegativeButton("Annuler", null).setOnDismissListener(x -> finish()).create();
+            .setNegativeButton(Mots.de(R.string.annuler), null).setOnDismissListener(x -> finish()).create();
         Ui.valider(a, e, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         chercher();
     }
@@ -64,7 +64,7 @@ public final class Epingle extends Activity {
             Bitmap i = IconeSite.chercher(u);
             if (i == null) return;
             Bitmap p = Site.dessiner(new BitmapDrawable(getResources(), i));
-            runOnUiThread(() -> { if (!isDestroyed()) proposer(p, "Icône du site"); });
+            runOnUiThread(() -> { if (!isDestroyed()) proposer(p, Mots.de(R.string.icone_site)); });
         }).start();
     }
 

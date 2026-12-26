@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="langue">zh</string>
+    <string name="annuler">取消</string>
+    <string name="enregistrer">保存</string>
+    <string name="retirer">移除</string>
+    <string name="ajouter">添加</string>
+    <string name="ouvrir">打开</string>
+    <string name="fermer">关闭</string>
+    <string name="chercher">搜索</string>
+    <string name="plus_tard">稍后</string>
+    <string name="ouvrir_reglage">打开设置</string>
+    <string name="personnaliser">自定义</string>
+    <string name="masquer">隐藏</string>
+    <string name="montrer">显示</string>
+    <string name="activer">开启</string>
+    <string name="active">已开启</string>
+    <string name="arreter">停止</string>
+    <string name="lancer">开始</string>
+    <string name="effacer">清除</string>
+    <string name="changer">更改</string>
+    <string name="definir">设置</string>
+    <string name="installer">安装</string>
+    <string name="actualiser">刷新</string>
+    <string name="termine">完成</string>
+    <string name="appareil_tablette">（平板）</string>
+    <string name="appareil_smartphone">（手机）</string>
+    <string name="en_ligne">在线</string>
+    <string name="inactif">闲置</string>
+    <string name="ne_pas_deranger">请勿打扰</string>
+    <string name="en_direct">直播中</string>
+    <string name="en_direct_badge">直播</string>
+    <string name="statut_inconnu">状态未知</string>
+    <string name="via">%1$s（%2$s）</string>
+    <string name="valeur_de">%1$s：%2$s</string>
+    <string name="hors_ligne">离线</string>
+    <string name="nom_et_icone">名称和图标</string>
+    <string name="apparence_aide">输入想要的名称，例如 Reddit，然后点按推荐的图标，或使用平板上的图片。</string>
+    <string name="icone_choisie">所选图标</string>
+    <string name="nom_affiche">显示名称</string>
+    <string name="image_tablette">平板上的图片</string>
+    <string name="remettre_pack">恢复图标包的图标</string>
+    <string name="remettre_original">恢复原图标</string>
+    <string name="icone_appli">应用图标</string>
+    <string name="sur_le_web">网络上</string>
+    <string name="chercher_site">在网站上搜索</string>
+    <string name="chercher_site_aide">输入此应用的网站地址以查看其图标。</string>
+    <string name="adresse_site">网站地址</string>
+    <string name="chercher_site_texte">输入服务的地址，例如 reddit.com。</string>
+    <string name="recherche_en_cours">正在搜索…</string>
+    <string name="icone_site">网站图标</string>
+    <string name="icones_aucune">在 %1$s 上未找到图标。请检查 Wi-Fi 或尝试其他地址。</string>
+    <string name="icones_trouvees">在 %1$s 上找到</string>
+    <string name="image_illisible">无法打开这张图片，请选择其他图片。</string>
+    <string name="icone_non_enregistree">无法保存图标。</string>
+    <string-array name="sons">
+        <item>雨声</item>
+        <item>海浪</item>
+        <item>风声</item>
+        <item>篝火</item>
+        <item>布朗噪声</item>
+        <item>粉红噪声</item>
+        <item>白噪声</item>
+        <item>风扇</item>
+    </string-array>
+    <string name="mode_detente">放松模式</string>
+    <string name="detente_en_cours">正在播放环境音。</string>
+    <string name="discord_annule">已取消连接 Discord。</string>
+    <string name="discord_refus">Discord 拒绝了连接（%1$s）。</string>
+    <string name="discord_injoignable">无法连接 Discord，请检查 Wi-Fi。</string>
+    <string name="icone_navigateur">浏览器图标</string>
+    <string name="nom">名称</string>
+    <string name="epingle_titre">添加这个网页应用？</string>
+    <string name="epingle_texte">它会加入主屏幕上的平台，点按即可打开，但没有热门内容和推荐。</string>
+    <string name="epingle_echec">添加失败，请从浏览器重新开始。</string>
+    <string name="discord_connecte">已连接 Discord 帐号。</string>
+    <string name="toutes_applis">所有应用</string>
+    <string name="reprendre">继续观看</string>
+    <string name="ma_liste">我的片单</string>
+    <string name="mes_chaines">我的 Twitch 频道</string>
+    <string name="pour_toi">为你推荐</string>
+    <string name="tendances">%1$s 热门</string>
+    <string name="titres_arrivent">影片即将显示。如果什么都没有，请检查 Wi-Fi。</string>
+    <string name="aucune_rangee">没有可显示的栏目。可在“自定义”中恢复显示。</string>
+    <string name="chaine_aide">输入频道名称或粘贴链接</string>
+    <string name="chaine_ajouter">添加频道</string>
+    <string name="mettre_en_premier">移到最前</string>
+    <string name="chaine_retirer">从我的频道中移除</string>
+    <string name="chaines_titre">添加 Twitch 频道</string>
+    <string name="chaines_texte">输入名称或粘贴链接。要添加多个，请用空格或逗号分隔。</string>
+    <string name="chaines_aucune">未识别到新频道。</string>
+    <string name="serie">剧集</string>
+    <string name="film">电影</string>
+    <string name="derniere_lecture">上次观看，%1$s</string>
+    <string name="reprendre_sur">在 %1$s 上继续</string>
+    <string name="regarder_sur">在 %1$s 上观看</string>
+    <string name="dans_ma_liste">已在我的片单</string>
+    <string name="liste_ajouter">加入我的片单</string>
+    <string name="liste_retirer">从我的片单移除</string>
+    <string-array name="lundiz_noms">
+        <item>客厅</item>
+        <item>蠕虫</item>
+        <item>探险</item>
+        <item>演播室</item>
+        <item>高尔夫</item>
+        <item>山顶</item>
+        <item>庄园</item>
+        <item>通话</item>
+    </string-array>
+    <string-array name="fonds_noms">
+        <item>海滨步道</item>
+        <item>老城</item>
+        <item>港口</item>
+        <item>巴黎</item>
+        <item>东京</item>
+        <item>纽约</item>
+        <item>高山</item>
+        <item>森林</item>
+        <item>热气球</item>
+        <item>土星</item>
+        <item>月球之上</item>
+        <item>银河</item>
+        <item>深海</item>
+        <item>极光</item>
+        <item>天灯</item>
+    </string-array>
+    <string name="pas_de_grande_image">“应用优先”布局没有大图。</string>
+    <string name="lundiz_titre">今天是 Lundiz！</string>
+    <string name="lundiz_texte">主播们今晚一起玩游戏。\n看看你关注的频道中谁在直播。</string>
+    <string name="mes_suivis">我在 Twitch 上的关注</string>
+    <string name="revoir_films">回到电影</string>
+    <string name="bonne_nuit">晚安</string>
+    <string name="bonjour">你好</string>
+    <string name="bonsoir">晚上好</string>
+    <string name="tu_regardais">你刚才在看《%1$s》。</string>
+    <string name="non_installe">未安装 %1$s。</string>
+    <string name="duree_min">%1$d 分钟</string>
+    <string name="duree_h">%1$d 小时</string>
+    <string name="duree_h_min">%1$d 小时 %2$02d 分</string>
+    <string name="genre_action">动作</string>
+    <string name="genre_aventure">冒险</string>
+    <string name="genre_animation">动画</string>
+    <string name="genre_biographie">传记</string>
+    <string name="genre_comedie">喜剧</string>
+    <string name="genre_policier">犯罪</string>
+    <string name="genre_documentaire">纪录片</string>
+    <string name="genre_drame">剧情</string>
+    <string name="genre_famille">家庭</string>
+    <string name="genre_fantastique">奇幻</string>
+    <string name="genre_histoire">历史</string>
+    <string name="genre_horreur">恐怖</string>
+    <string name="genre_musique">音乐</string>
+    <string name="genre_comedie_musicale">歌舞</string>
+    <string name="genre_mystere">悬疑</string>
+    <string name="genre_romance">爱情</string>
+    <string name="genre_science_fiction">科幻</string>
+    <string name="genre_sport">体育</string>
+    <string name="genre_thriller">惊悚</string>
+    <string name="genre_guerre">战争</string>
+    <string name="genre_western">西部</string>
+    <string name="genre_telerealite">真人秀</string>
+    <string name="genre_court_metrage">短片</string>
+    <string name="ouvert_recemment">最近打开</string>
+    <string name="ouvert_hier">昨天打开</string>
+    <plurals name="ouvert_jours">
+        <item quantity="other">%1$d 天前打开</item>
+    </plurals>
+    <string name="lien_introuvable">未找到直达链接。请在 %2$s 中搜索“%1$s”。</string>
+    <string name="batterie_pourcent">%1$d%%</string>
+    <string name="batterie_charge">%1$d%%，充电中</string>
+    <string name="pause_a">%1$s 暂停</string>
+    <string name="images_aucune_appli">没有应用可以打开你的图片。</string>
+    <string name="ne_s_ouvre_plus">%1$s 无法再打开。请将其移除，然后从浏览器重新添加。</string>
+    <string name="lache_retirer">拖放到这里以移除 %1$s</string>
+    <string name="retirer_question">移除 %1$s？</string>
+    <string name="retirer_web_texte">要恢复它，需要从浏览器重新添加。</string>
+    <string name="est_retire">已移除 %1$s。可在“自定义”中恢复。</string>
+    <string name="web_defaut">请先将此主屏幕设为默认主屏幕：Android 只向默认主屏幕提供网页应用。</string>
+    <string name="web_ajouter">添加网页应用</string>
+    <string name="web_texte">1. 输入网址，然后点按“打开”。\n2. 在浏览器菜单中选择“添加到主屏幕”或“安装”，有时位于“更多”中。\n3. 回到这里并确认。\n\n在 Firefox 中，你的扩展在这些网页应用里同样有效，例如广告拦截器 uBlock Origin。</string>
+    <string name="aucun_navigateur">未找到浏览器。</string>
+    <string name="aucun_magasin">未找到应用商店。</string>
+    <string name="changer_nom_icone">更改名称或图标</string>
+    <string name="deplacer_gauche">向左移动</string>
+    <string name="deplacer_droite">向右移动</string>
+    <string name="retirer_accueil">从主屏幕移除</string>
+    <string name="barre_android">设置 Android 的底栏</string>
+    <string name="barre_android_texte">即将打开 Android 自带的主屏幕。按住应用并拖放到它的底栏，或从中移出应用。用主屏幕按钮返回。\n\n请按以下顺序放入：\n%1$s</string>
+    <string name="barre_android_echec">无法从这里打开 Android 自带的主屏幕。</string>
+    <string name="lache_retirer_barre">拖放到这里以从底栏移除 %1$s</string>
+    <string name="detente">放松</string>
+    <string name="minuteur">定时器</string>
+    <string name="minuteur_sommeil">睡眠定时器</string>
+    <string name="titres_reprendre">观看记录</string>
+    <string name="titres_actives">观看记录，已开启</string>
+    <string name="titres_desactives">观看记录，已关闭</string>
+    <string name="nocturne">夜间模式</string>
+    <string name="nocturne_active">夜间模式，已开启</string>
+    <string name="nocturne_desactive">夜间模式，已关闭</string>
+    <string name="muet">静音</string>
+    <string name="son_remettre">恢复声音</string>
+    <string name="son_couper">静音</string>
+    <string name="volume">音量</string>
+    <string name="luminosite">亮度</string>
+    <string name="luminosite_reglages">亮度设置</string>
+    <string name="wifi_reglages">Wi-Fi 设置</string>
+    <string name="bluetooth_reglages">蓝牙设置</string>
+    <string name="horloge">时钟</string>
+    <string name="horloge_grande">大时钟</string>
+    <string name="suivis_twitch">Twitch 关注</string>
+    <string name="film_hasard">随机电影</string>
+    <string name="film_hasard_proposer">随机推荐一部电影</string>
+    <string name="catalogues_pas_recus">尚未收到片库。</string>
+    <string name="presence_montre">Discord Rich Presence，正在显示 %1$s</string>
+    <string name="amis_discord">Discord 好友</string>
+    <string name="amis_connectes_acces">在线的 Discord 好友</string>
+    <string name="ami_discord">一位 Discord 好友</string>
+    <string name="ami_discord_statut">一位 Discord 好友及其状态</string>
+    <string name="tiroir">应用抽屉</string>
+    <string name="parametres_android">Android 设置</string>
+    <string name="parametres_android_long">Android 设置</string>
+    <string name="personnaliser_accueil">自定义主屏幕</string>
+    <string name="titres_couper_question">关闭观看记录？</string>
+    <string name="titres_couper_texte">“继续观看”、“我的片单”、“为你推荐”和你的 Twitch 频道会从主屏幕消失，你观看的内容也不再记录。\n\n不会删除任何内容：点按划线的眼睛图标，再点按“重新开启”，即可全部恢复。</string>
+    <string name="desactiver">关闭</string>
+    <string name="reactiver">重新开启</string>
+    <string name="rien_note">不会记录任何内容。</string>
+    <string name="de_nouveau_notes">已恢复记录影片。</string>
+    <string name="nom_series">剧集名称</string>
+    <string name="ecran_autorise">已允许。剧集名称显示时，会从 %1$s 中读取。这些应用更新后可能无法继续读取。</string>
+    <string name="ecran_netflix">没有名称的 Netflix 剧集可以手动命名：点按它即可。</string>
+    <plurals name="ecran_propose">
+        <item quantity="other">%1$s 不提供剧集名称。主屏幕可以从屏幕上读取。</item>
+    </plurals>
+    <string name="ecran_lire">从屏幕读取名称</string>
+    <string name="ecran_lire_titre">读取剧集名称</string>
+    <string name="ecran_lire_texte">在打开的列表中点按“%1$s”并开启。Android 会将其说明为广泛的权限，因为没有更小的权限可选。%2$s只保留剧集和集数，关闭观看记录时不会读取任何内容。</string>
+    <string name="ecran_lire_netflix">Netflix 在视频播放器之外读取，因为播放器中不显示名称。其他应用只读取其播放器。</string>
+    <string name="ecran_lire_lecteur">只读取它们的视频播放器。</string>
+    <string name="beta">测试版</string>
+    <string name="titres_aide">主屏幕会记录你观看的内容，方便更快地继续。部分影片可能缺失或识别有误。</string>
+    <string name="desactives">已关闭</string>
+    <string name="actives">已开启</string>
+    <string name="titres_coupes">不会记录任何内容，“继续观看”、“我的片单”和“为你推荐”已隐藏。你的影片仍然保留。</string>
+    <string name="titres_notes">你的影片会加密记录在平板上。片名也用于在网上查找图片。</string>
+    <string name="titre_en_cours">正在播放</string>
+    <string name="suivi_autorise">已允许。主屏幕可以看到你的流媒体应用正在播放的内容。</string>
+    <string name="suivi_absent">没有此权限时，只会记录从主屏幕启动的影片。</string>
+    <string name="autoriser">允许</string>
+    <string name="code_titre">需要设置屏幕锁定</string>
+    <string name="code_texte">请为平板设置密码，它也会保护私密应用。</string>
+    <string name="code_choisir">设置密码</string>
+    <string name="applis_discretes">私密应用</string>
+    <string name="accueil_defaut_ok">这已是你的默认主屏幕。</string>
+    <string name="lache_epingler">拖放到这里以将 %1$s 固定到底栏</string>
+    <string name="est_epingle">%1$s 已在底栏中。</string>
+    <string name="rechercher_applis">搜索应用</string>
+    <string name="lundiz_debloque">已解锁 Lundiz。可在“自定义”的“大图”中找到。</string>
+    <string name="lundiz_cache">Lundiz 已重新隐藏。</string>
+    <string name="effacer_question">全部清除？</string>
+    <string name="effacer_texte">“继续观看”、“我的片单”和已排除的影片将从平板上删除。此操作无法撤消。</string>
+    <string name="tout_effacer">全部清除</string>
+    <string name="presence_aide">让你的 Discord 好友看到你在看什么。</string>
+    <string name="indisponible">不可用</string>
+    <string name="discord_sans_module">此版本的应用在构建时未包含 Discord 模块。项目的 README 文件说明了如何添加。</string>
+    <string name="compte">帐号</string>
+    <string name="discord_accord">Discord 会在浏览器中打开并征求你的同意。主屏幕看不到你的密码。它只保留对你的动态和好友列表的有限访问权限，并加密保存在平板上。只有在你要求时才会读取好友。</string>
+    <string name="connecter_compte">连接我的帐号</string>
+    <string name="discord_rien">帐号已连接。不显示任何内容。</string>
+    <string name="discord_rien_prive">帐号已连接。观看记录关闭时不显示任何内容。</string>
+    <string name="discord_attente">帐号已连接。播放视频即可显示。</string>
+    <string name="en_ce_moment">当前：%1$s。</string>
+    <string name="montrer_regarde">显示我在看什么</string>
+    <string name="montrer_titre">同时显示片名</string>
+    <string name="deconnecter">断开连接</string>
+    <string name="amis">好友</string>
+    <string name="amis_voir_aide">无需打开 Discord 即可查看谁在线。</string>
+    <string name="amis_voir">查看我的好友</string>
+    <string name="autorisation">权限</string>
+    <string name="suivi_pourquoi">要知道哪个应用在播放视频，需要开启播放跟踪。</string>
+    <string name="suivi_activer">开启跟踪</string>
+    <string name="applis_montrees">显示的应用</string>
+    <string name="aucune_streaming">未安装流媒体应用。</string>
+    <string name="applis_montrees_aide">私密应用和从“继续观看”中排除的影片绝不会显示。暂停后，视频仍会显示十分钟。</string>
+    <string name="navigateur">浏览器</string>
+    <string name="videos_de">%1$s 中的视频</string>
+    <string name="navigateur_aide">显示在此浏览器中播放的所有视频和声音，包括网页应用，无法按网站选择。绝不会显示隐私标签页的标题。当网页标题包含网站名称时会显示该名称。</string>
+    <string name="affichage">显示方式</string>
+    <string name="exemple_episode">S1 E3 · 过去与现在</string>
+    <string name="apercu_exemple">示例预览。播放视频即可查看实际效果。</string>
+    <string name="apercu_en_cours">你正在观看的内容的预览。</string>
+    <string name="en_titre">标题显示</string>
+    <string name="la_plateforme">平台</string>
+    <string name="la_video">视频</string>
+    <string name="titre">标题</string>
+    <string name="ligne_1">第 1 行</string>
+    <string name="ligne_2">第 2 行</string>
+    <string name="vide">空</string>
+    <string name="modifier">编辑%1$s：%2$s</string>
+    <string name="grande_image">大图</string>
+    <string name="affiche">海报</string>
+    <string name="logo">标志</string>
+    <string name="affiche_aide">没有已知海报时（例如 Twitch 或 YouTube），会改用标志。为了找到海报，会在 Wikidata 和 Cinemeta 上搜索片名。</string>
+    <string name="badge">角标</string>
+    <string name="appareil">设备</string>
+    <string name="aucun">无</string>
+    <string name="temps">时间</string>
+    <string name="progression">进度</string>
+    <string name="ecoule">已播放</string>
+    <string name="sous_ton_nom">在列表中你的名字下方</string>
+    <string name="affichage_origine">恢复默认显示</string>
+    <string name="regarde">正在看 %1$s</string>
+    <string name="appli">应用</string>
+    <string name="episode">集</string>
+    <string name="inserer">插入%1$s</string>
+    <string name="modele_aide">输入文字，并插入会自动变化的内容。%1$s 表示集数，在 Twitch 和 YouTube 上则表示频道。</string>
+    <string name="d_origine">默认</string>
+    <string name="sur_discord">%1$s，Discord 状态：%2$s</string>
+    <plurals name="connectes">
+        <item quantity="other">%1$d 人在线</item>
+    </plurals>
+    <string name="amis_nombre">Discord 好友，%1$s</string>
+    <string name="discord_abord">请先连接你的 Discord 帐号。</string>
+    <string name="discord_reglages">打开 Discord 设置</string>
+    <string name="amis_masques">观看记录关闭时隐藏。</string>
+    <string name="discord_connexion">正在连接 Discord…</string>
+    <string name="personne">没有人在线。</string>
+    <string name="amis_connectes">在线</string>
+    <string name="ami_garder">点按好友，即可将其头像和状态保留在快捷方式中。</string>
+    <string name="afficher_autres">显示其他 %1$d 人</string>
+    <string name="reglage">设置</string>
+    <string name="amis_photos">在时间旁显示头像</string>
+    <string name="amis_confidentialite">显示主屏幕期间及之后一分钟内，Discord 会显示你在线。列表只保留在内存中。除了所选好友的 ID，不会向平板写入任何内容。</string>
+    <string name="dans_acces">%1$s，在快捷方式中</string>
+    <string name="acces_retirer">%1$s，%2$s。从快捷方式移除</string>
+    <string name="acces_mettre">%1$s，%2$s。放入快捷方式</string>
+    <string name="son">声音</string>
+    <string name="volume_son">声音音量</string>
+    <string name="volume_valeur">音量：%1$d%%</string>
+    <string name="continuer_video">播放视频时继续</string>
+    <string name="arret_auto">自动停止</string>
+    <string name="jamais">从不</string>
+    <string name="son_continue">声音会一直播放，直到你停止它。</string>
+    <string name="arret_a">%1$s 渐弱停止。</string>
+    <string name="acouphene">耳鸣</string>
+    <string name="frequence_retirer">从声音中去除我的频率</string>
+    <string name="frequence_acouphene">耳鸣频率</string>
+    <string name="frequence">频率：%1$s Hz</string>
+    <string name="revenir_ambiance">返回环境音</string>
+    <string name="ecouter_note">试听音调</string>
+    <string name="note_aide">试听音调并移动滑块，直到它与你的耳鸣相似。</string>
+    <string name="acouphene_avertissement">柔和的声音可能比寂静更舒适，但这不是治疗。请保持低音量。如果耳鸣是新出现的、只在一侧或伴有听力下降，请尽快就医。</string>
+    <string name="plus_de_sons">更多声音</string>
+    <string name="noice_aide">Noice 是一款自由开源应用，提供许多可混合的环境录音。</string>
+    <string name="noice_ouvrir">打开 Noice</string>
+    <string name="noice_voir">在 F-Droid 上查看 Noice</string>
+    <string name="suivi_titre">跟踪正在播放的内容</string>
+    <string name="suivi_texte">Android 会请求通知访问权限，这超出了实际需要。主屏幕只读取以下应用中正在播放的内容：%1$s。Tor、浏览器和其他应用会被忽略，隐私模式下不会记录任何内容。如果你开启 Discord Rich Presence，它还会读取其他平台（例如 Twitch）以及你选择的 Firefox 中正在播放的内容，以便在 Discord 上显示。</string>
+    <string name="barre_retirer">从底栏移除</string>
+    <string name="barre_epingler">固定到底栏</string>
+    <string name="discrete_non">不再设为私密</string>
+    <string name="discrete_oui">设为私密（隐藏，需要密码）</string>
+    <string name="infos_appli">信息和卸载</string>
+    <string name="reprendre_retirer">从“继续观看”中移除</string>
+    <string name="ne_plus_noter">不再记录此影片</string>
+    <string name="serie_nommer">为剧集命名</string>
+    <string name="serie_corriger">更正剧集名称</string>
+    <string name="serie_nom">剧集名称</string>
+    <string name="serie_a_nommer">未命名剧集</string>
+    <string name="serie_question">这是哪部剧集？</string>
+    <string name="serie_texte">%1$s 只提供集数。只需输入一次名称，之后会通过图片识别这部剧集。</string>
+    <string name="serie_texte_episode">%1$s 只提供集数（%2$s）。只需输入一次名称，之后会通过图片识别这部剧集。</string>
+    <string name="serie_hors_ligne">没有网络连接，无法搜索。你可以保留输入的名称。</string>
+    <string name="serie_garder">保留“%1$s”，不使用图片</string>
+    <string name="serie_choisir">选择正确的剧集</string>
+    <string name="dernier_episode">再看最后一集？</string>
+    <string name="tu_t_endors">快睡着了？</string>
+    <string name="il_est">现在是 %1$s。</string>
+    <string name="choisis_quand">选择何时暂停视频。</string>
+    <string name="continuer_sur">在 %1$s 上继续</string>
+    <string name="j_arrete">今晚就到这里</string>
+    <string name="mettre_en_pause">暂停视频</string>
+    <string name="choisir_heure">选择时间</string>
+    <string name="dans">%1$s后</string>
+    <string name="pas_de_pause">不暂停</string>
+    <string name="pas_de_minuteur">没有正在运行的定时器。</string>
+    <string name="pause_puis">%1$s 暂停，随后屏幕自动关闭。</string>
+    <string name="idee_soir">今晚看什么</string>
+    <string name="meteo_ville">%2$s %1$d°，%3$s</string>
+    <string name="ciel_clair">晴</string>
+    <string name="ciel_nuages">少云</string>
+    <string name="ciel_couvert">阴</string>
+    <string name="ciel_brouillard">雾</string>
+    <string name="ciel_bruine">毛毛雨</string>
+    <string name="ciel_pluie">雨</string>
+    <string name="ciel_neige">雪</string>
+    <string name="ciel_averses">阵雨</string>
+    <string name="ciel_averses_neige">阵雪</string>
+    <string name="ciel_orage">雷雨</string>
+    <string name="encore_question">还在看吗？</string>
+    <string name="encore_oui">是的，继续</string>
+    <string name="encore_non">休眠</string>
+    <string name="encore_compte">无应答时，%1$d 秒后暂停并休眠。\n点按屏幕任意位置即可继续。</string>
+    <string name="video_en_pause">正在暂停视频。</string>
+    <string-array name="onglets">
+        <item>外观</item>
+        <item>大图</item>
+        <item>快捷方式</item>
+        <item>应用和栏目</item>
+        <item>床上</item>
+        <item>服务</item>
+    </string-array>
+    <string-array name="onglets_courts">
+        <item>样式</item>
+        <item>大图</item>
+        <item>快捷</item>
+        <item>应用</item>
+        <item>床上</item>
+        <item>服务</item>
+    </string-array>
+    <string-array name="onglets_details">
+        <item>布局、颜色、文字</item>
+        <item>电影、天空、插画</item>
+        <item>顶部按钮和底栏</item>
+        <item>顺序、名称、图标和大小</item>
+        <item>夜间模式、休眠、时钟</item>
+        <item>连接和隐私</item>
+    </string-array>
+    <string name="panneau_cote">返回侧边面板</string>
+    <string name="panneau_plein">全屏打开设置</string>
+    <string name="onglet">%1$s标签页</string>
+    <string name="couleur">颜色 %1$s</string>
+    <string name="couleur_du_jour">%1$s的颜色</string>
+    <string name="couleur_origine">默认颜色</string>
+    <string name="disposition">布局</string>
+    <string name="disposition_nom">%1$s布局</string>
+    <string name="dispo_affiche">大海报</string>
+    <string name="dispo_compacte">紧凑</string>
+    <string name="dispo_colonne">侧栏</string>
+    <string name="dispo_applis">应用优先</string>
+    <string name="style">样式</string>
+    <string name="hero_fondue">融合</string>
+    <string name="hero_carte">卡片</string>
+    <string name="hero_film">推荐影片</string>
+    <string name="hero_derniere">我上次看的</string>
+    <string name="hero_illustration">插画</string>
+    <string name="hero_tourne">每分钟更换</string>
+    <string name="hero_suivi">主屏幕只知道从这里启动的影片。要包括在应用中启动的影片，需要开启跟踪。</string>
+    <string name="lundiz_soiree">Lundiz 之夜</string>
+    <string name="lundiz_afficher">周一晚上显示</string>
+    <string name="a_partir_de">开始时间</string>
+    <string name="illustration">插画</string>
+    <string name="illustration_nom">插画：%1$s</string>
+    <string name="au_hasard">随机</string>
+    <string name="lundiz_hasard">每周一都不同。再次点按骰子可换一张。</string>
+    <string name="voir_apercu">查看预览</string>
+    <string name="couleur_principale">主色</string>
+    <string name="couleur_suit">颜色跟随</string>
+    <string name="suit_theme">主题</string>
+    <string name="suit_jour">星期</string>
+    <string name="suit_image">大图</string>
+    <string name="couleur_jour_aide">点按某一天可更改其颜色。</string>
+    <string name="theme">主题</string>
+    <string name="theme_bleu">夜蓝</string>
+    <string name="theme_noir">黑色</string>
+    <string name="theme_prune">梅紫</string>
+    <string name="theme_foret">森林</string>
+    <string name="theme_braise">余烬</string>
+    <string name="theme_bougie">烛光</string>
+    <string name="theme_lavande">薰衣草</string>
+    <string name="theme_ardoise">石板灰</string>
+    <string name="couleurs">%1$s配色</string>
+    <string name="taille_texte">文字大小</string>
+    <string name="normale">标准</string>
+    <string name="petite">小</string>
+    <string name="moyenne">中</string>
+    <string name="grande">大</string>
+    <string name="tres_grande">特大</string>
+    <string name="textes_afficher">显示的文字</string>
+    <string name="noms_applis">应用名称</string>
+    <string name="noms_titres">电影和剧集标题</string>
+    <string name="tags">标签：类型、集数</string>
+    <string name="logos_titres">图片上的平台标志</string>
+    <string name="noms_rangees">栏目名称</string>
+    <string name="au_lit">床上</string>
+    <string name="nocturne_aide">Android 的夜间模式会让整个屏幕（包括视频）呈暖色。时间安排和强度在 Android 中设置。</string>
+    <string name="nocturne_regler">设置夜间模式</string>
+    <string name="pixel_c_aide">在 Pixel C 上，只有在开发者选项中开启“停用 HW 叠加层”后才有效。Android 每次重启都会重置此选项。</string>
+    <string name="options_developpeurs">开发者选项</string>
+    <string name="nuit_commence">夜晚开始于</string>
+    <string name="heure_ronde">%1$02d:00</string>
+    <string name="minuit">午夜</string>
+    <string name="soiree_proposer">夜间在一集结束后建议停止</string>
+    <string name="encore_demander">询问我是否还在看</string>
+    <string name="demander_a">询问时间</string>
+    <string name="redemander">如果我回答“是”，再次询问</string>
+    <string name="non">否</string>
+    <string name="apres">%1$s后</string>
+    <string name="encore_aide">一分钟内无应答：暂停并休眠。</string>
+    <string name="encore_autorisation">缺少用于显示问题和关闭屏幕的 Android 权限。</string>
+    <string name="essayer">立即试用</string>
+    <string name="donner_autorisation">授予权限</string>
+    <string name="service_demarre">服务正在启动，请稍后再试。</string>
+    <string name="paysage_garder">主屏幕保持横屏，躺着时也一样</string>
+    <string name="films_series">电影和剧集</string>
+    <string name="toucher_film">点按影片时</string>
+    <string name="voir_fiche">查看详情</string>
+    <string name="le_lancer">直接播放</string>
+    <string name="format">格式</string>
+    <string name="paysage">横向</string>
+    <string name="taille">大小</string>
+    <string name="applis_streaming">流媒体应用</string>
+    <string name="taille_applis">应用大小</string>
+    <string name="taille_adaptee">适应宽度</string>
+    <string name="taille_fixe">固定大小</string>
+    <string name="taille_choisie">所选大小</string>
+    <string name="forme_logos">标志形状</string>
+    <string name="arrondis">圆角</string>
+    <string name="ronds">圆形</string>
+    <string name="carres">方形</string>
+    <string name="applis_aide">点按名称可更改名称或图标。</string>
+    <string name="pack">图标包</string>
+    <string name="pack_nom">图标包：%1$s</string>
+    <string name="pack_aucun">未安装图标包。从应用商店安装兼容 Nova 或 ADW 的图标包后，会显示在这里。</string>
+    <string name="icones_origine">原始图标</string>
+    <string name="pack_aide">图标包中没有的应用会保留原图标。手动选择的图标始终优先。</string>
+    <string name="rangees">栏目</string>
+    <string name="rangees_aide">点按名称即可更改。</string>
+    <string name="haut_ecran">屏幕顶部</string>
+    <string name="heure">时间</string>
+    <string name="batterie">电池</string>
+    <string name="date">日期</string>
+    <string name="bas_ecran">屏幕底部</string>
+    <string name="barre_montrer">固定应用栏</string>
+    <string name="barre_cacher">向下浏览影片时隐藏</string>
+    <string name="barre_acces">将快捷方式放入其中</string>
+    <string name="meteo">天气</string>
+    <string name="ville">城市：%1$s</string>
+    <string name="accueil_vie_privee">主屏幕和隐私</string>
+    <string name="accueil_defaut">默认主屏幕</string>
+    <string name="accueil_defaut_oui">此应用是你的主屏幕</string>
+    <string name="accueil_defaut_non">Android 仍打开旧的主屏幕</string>
+    <string name="historique">记录和片单</string>
+    <string name="historique_detail">“继续观看”、“我的片单”和已排除的影片</string>
+    <string name="discretes_detail">需要平板的密码</string>
+    <string name="sources">影片：OmniCatalogs、Streaming Catalogs、Cinemeta 和 Wikidata。天气：Open-Meteo。标志搜索：App Store。</string>
+    <string name="reinitialiser">恢复默认主屏幕设置</string>
+    <string name="reinitialiser_question">恢复默认主屏幕设置？</string>
+    <string name="reinitialiser_texte">此面板中的所有选项和底栏应用都将恢复初始值。你的记录和片单会保留。</string>
+    <string name="revenir">恢复</string>
+    <string name="encore_autoriser">允许夜间提醒</string>
+    <string name="encore_autoriser_texte">在打开的列表中点按“%1$s”并开启。Android 会将其说明为广泛的权限。主屏幕只用它在视频上方显示问题并关闭屏幕，不会请求读取屏幕内容。</string>
+    <string name="services_connexions">服务和连接</string>
+    <string name="services_aide">点按服务即可打开并登录。Android 会隐藏其他应用的帐号：点按“帐号”可记录你的登录情况。</string>
+    <string name="catalogues">影片片库</string>
+    <string name="catalogues_en_cours">正在刷新</string>
+    <string name="catalogues_jamais">从未收到</string>
+    <string name="catalogues_recus">收到时间：%1$s</string>
+    <string name="catalogues_a_jour">片库已是最新。</string>
+    <string name="catalogues_injoignables">无法连接片库，请检查 Wi-Fi。</string>
+    <string name="suivi_lectures">播放跟踪</string>
+    <string name="suivi_oui">可看到你的应用正在播放的内容</string>
+    <string name="suivi_non">只能看到从这里启动的影片</string>
+    <string name="installee_simple">已安装，仅支持打开</string>
+    <string name="installee_injoignable">已安装，无法连接片库</string>
+    <string name="installee_attente">已安装，尚未收到片库</string>
+    <plurals name="installee_titres">
+        <item quantity="other">已安装，%1$d 部影片</item>
+    </plurals>
+    <string name="avec_lien">%1$s，其中 %2$d 部有直达链接</string>
+    <string name="connecte">已登录</string>
+    <string name="compte_question">帐号？</string>
+    <string name="services_autres">其他可安装的服务</string>
+    <string name="services_autres_aide">“安装”会在应用商店中打开相应页面。安装后，应用会自动出现在主屏幕上。</string>
+    <string name="sans_recommandations">%1$s，无推荐</string>
+    <string name="avec_recommandations">%1$s，有推荐</string>
+    <string name="ouvrir_nom">打开 %1$s，%2$s</string>
+    <string name="rangee_nom">栏目名称</string>
+    <string name="nom_origine">默认名称</string>
+    <string name="acces_affiches">显示的快捷方式</string>
+    <string name="acces_aide">按住按钮并拖动可调整顺序。点按可移除。</string>
+    <string name="acces_reste">此按钮会保留，它用于打开这些设置。</string>
+    <string name="a_ajouter">可添加</string>
+    <string name="liste_fermer">关闭列表</string>
+    <string name="plateforme_ajouter">添加平台</string>
+    <string name="plateforme_aide">在这里添加的应用点按即可打开。如果它不在片库中，就没有热门内容、推荐和“继续观看”。</string>
+    <string name="sur_accueil">%1$s 已在主屏幕上。</string>
+    <string name="idee_arte">免费，电影和纪录片</string>
+    <string name="idee_m6">注册帐号后免费，直播和回看</string>
+    <string name="idee_pluto">免费，有广告</string>
+    <string name="idee_kick">免费，主播直播</string>
+    <string name="idee_plex">免费，有广告，也可播放你自己的视频</string>
+    <string name="idee_jellyfin">免费，播放你自己服务器上的视频</string>
+    <string name="idee_rakuten">租借，以及免费电影</string>
+    <string name="idee_abonnement">订阅</string>
+    <string name="idee_mubi">订阅，艺术电影</string>
+    <string name="pas_installee">未安装</string>
+    <string name="applis_epinglees">固定的应用</string>
+    <string name="epingles_aide">按住应用并拖动可调整顺序。点按可移除。</string>
+    <string name="applis_ajouter">添加应用</string>
+    <string name="barre_android_aide">在其他应用中显示的是 Android 的底栏。它有自己的列表，Android 只允许自带的主屏幕使用。</string>
+    <string name="le_ciel">天空</string>
+    <string name="fond_hasard">每天一幅不同的插画。再次点按骰子可换一张。</string>
+    <string-array name="fonds_themes">
+        <item>海边</item>
+        <item>城市</item>
+        <item>自然</item>
+        <item>太空</item>
+        <item>梦境</item>
+    </string-array>
+    <string name="lumiere">光线</string>
+    <string name="selon_soleil">跟随太阳</string>
+    <string name="jour">白天</string>
+    <string name="nuit_moment">夜晚</string>
+    <string name="fond_anime">插画动画</string>
+    <string name="ville_nom">城市名称</string>
+    <string name="ville_titre">天气所用城市</string>
+    <string name="ville_aucune">未找到城市“%1$s”。</string>
+    <string name="recherche_echec">搜索失败，请检查 Wi-Fi。</string>
+    <string name="deplacer">移动 %1$s</string>
+    <string name="monter_action">上移</string>
+    <string name="descendre_action">下移</string>
+    <string name="veille">夜间时钟</string>
+    <string name="suivi">Night Owl：正在播放</string>
+    <string name="nuit">Night Owl：夜间提醒</string>
+    <string name="nuit_texte">夜间询问你是否还在看。一分钟内无应答，就会暂停视频并让平板休眠。不会读取屏幕上的内容。</string>
+    <string name="ecran">Night Owl：剧集名称</string>
+    <string name="ecran_texte">在 Netflix（首页和详情页）以及 Crunchyroll 和 Prime Video 的视频播放器中读取剧集名称和集数，用于观看记录和 Discord。不会读取其他应用，关闭观看记录时也不会读取任何内容。</string>
+</resources>

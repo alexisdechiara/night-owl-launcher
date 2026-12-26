@@ -1,6 +1,7 @@
 package fr.alexisdechiara.accueil;
 
 import android.content.Context;
+import java.util.Set;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.MediaMetadata;
@@ -12,7 +13,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.Set;
 
 /** Option éteinte au départ. Choisit, parmi les plateformes de l'accueil et Firefox, celle que Discord montre à tes amis. */
 final class Presence {
@@ -74,7 +74,7 @@ final class Presence {
         try { s = c.getPackageManager().getApplicationInfo(paquet, 0).loadLabel(c.getPackageManager()).toString().trim(); }
         catch (PackageManager.NameNotFoundException e) { return p.nom; }
         if (s.isEmpty() || s.equals(paquet)) return p.nom;
-        return s.toLowerCase(Locale.ROOT).contains(p.nom.toLowerCase(Locale.ROOT)) ? s : p.nom + " via " + s;
+        return s.toLowerCase(Locale.ROOT).contains(p.nom.toLowerCase(Locale.ROOT)) ? s : Mots.de(R.string.via, p.nom, s);
     }
 
     /** Appelé par Suivi avec les lectures d'Android. */

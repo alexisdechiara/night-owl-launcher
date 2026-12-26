@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="langue">hi</string>
+    <string name="annuler">रद्द करें</string>
+    <string name="enregistrer">सेव करें</string>
+    <string name="retirer">हटाएँ</string>
+    <string name="ajouter">जोड़ें</string>
+    <string name="ouvrir">खोलें</string>
+    <string name="fermer">बंद करें</string>
+    <string name="chercher">खोजें</string>
+    <string name="plus_tard">बाद में</string>
+    <string name="ouvrir_reglage">सेटिंग खोलें</string>
+    <string name="personnaliser">पसंद के मुताबिक बनाएँ</string>
+    <string name="masquer">छिपाएँ</string>
+    <string name="montrer">दिखाएँ</string>
+    <string name="activer">चालू करें</string>
+    <string name="active">चालू है</string>
+    <string name="arreter">रोकें</string>
+    <string name="lancer">शुरू करें</string>
+    <string name="effacer">मिटाएँ</string>
+    <string name="changer">बदलें</string>
+    <string name="definir">सेट करें</string>
+    <string name="installer">इंस्टॉल करें</string>
+    <string name="actualiser">रीफ़्रेश करें</string>
+    <string name="termine">हो गया</string>
+    <string name="appareil_tablette">टैबलेट पर</string>
+    <string name="appareil_smartphone">फ़ोन पर</string>
+    <string name="en_ligne">ऑनलाइन</string>
+    <string name="inactif">निष्क्रिय</string>
+    <string name="ne_pas_deranger">परेशान न करें</string>
+    <string name="en_direct">लाइव</string>
+    <string name="en_direct_badge">लाइव</string>
+    <string name="statut_inconnu">स्टेटस पता नहीं</string>
+    <string name="via">%1$s, %2$s से</string>
+    <string name="valeur_de">%1$s: %2$s</string>
+    <string name="hors_ligne">ऑफ़लाइन</string>
+    <string name="nom_et_icone">नाम और आइकॉन</string>
+    <string name="apparence_aide">मनचाहा नाम लिखें, जैसे Reddit, फिर सुझाए गए किसी आइकॉन पर टैप करें या टैबलेट की कोई इमेज चुनें।</string>
+    <string name="icone_choisie">चुना गया आइकॉन</string>
+    <string name="nom_affiche">दिखने वाला नाम</string>
+    <string name="image_tablette">टैबलेट की इमेज</string>
+    <string name="remettre_pack">पैक वाला आइकॉन वापस लाएँ</string>
+    <string name="remettre_original">मूल आइकॉन वापस लाएँ</string>
+    <string name="icone_appli">ऐप का आइकॉन</string>
+    <string name="sur_le_web">वेब पर</string>
+    <string name="chercher_site">किसी साइट पर खोजें</string>
+    <string name="chercher_site_aide">इस ऐप की साइट का पता लिखें, ताकि उसके आइकॉन दिखें।</string>
+    <string name="adresse_site">साइट का पता</string>
+    <string name="chercher_site_texte">सेवा का पता लिखें, जैसे reddit.com.</string>
+    <string name="recherche_en_cours">खोजा जा रहा है…</string>
+    <string name="icone_site">साइट का आइकॉन</string>
+    <string name="icones_aucune">%1$s पर कोई आइकॉन नहीं मिला। वाई-फ़ाई जाँचें या कोई और पता आज़माएँ।</string>
+    <string name="icones_trouvees">%1$s पर मिले</string>
+    <string name="image_illisible">यह इमेज नहीं खुल रही। कोई और चुनें।</string>
+    <string name="icone_non_enregistree">आइकॉन सेव नहीं हो सका।</string>
+    <string-array name="sons">
+        <item>बारिश</item>
+        <item>लहरें</item>
+        <item>हवा</item>
+        <item>अलाव</item>
+        <item>ब्राउन नॉइज़</item>
+        <item>पिंक नॉइज़</item>
+        <item>व्हाइट नॉइज़</item>
+        <item>पंखा</item>
+    </string-array>
+    <string name="mode_detente">आराम मोड</string>
+    <string name="detente_en_cours">माहौल वाली आवाज़ चल रही है।</string>
+    <string name="discord_annule">Discord से कनेक्शन रद्द किया गया।</string>
+    <string name="discord_refus">Discord ने कनेक्शन अस्वीकार किया (%1$s)।</string>
+    <string name="discord_injoignable">Discord तक पहुँचा नहीं जा सका। वाई-फ़ाई जाँचें।</string>
+    <string name="icone_navigateur">ब्राउज़र का आइकॉन</string>
+    <string name="nom">नाम</string>
+    <string name="epingle_titre">यह वेब ऐप जोड़ें?</string>
+    <string name="epingle_texte">यह होम स्क्रीन पर आपके प्लैटफ़ॉर्म के साथ दिखेगा और एक टैप से खुलेगा, ट्रेंड या सुझावों के बिना।</string>
+    <string name="epingle_echec">जोड़ा नहीं जा सका। ब्राउज़र से फिर शुरू करें।</string>
+    <string name="discord_connecte">Discord खाता कनेक्ट हो गया।</string>
+    <string name="toutes_applis">सभी ऐप्लिकेशन</string>
+    <string name="reprendre">देखना जारी रखें</string>
+    <string name="ma_liste">मेरी सूची</string>
+    <string name="mes_chaines">मेरे Twitch चैनल</string>
+    <string name="pour_toi">आपके लिए</string>
+    <string name="tendances">%1$s पर ट्रेंडिंग</string>
+    <string name="titres_arrivent">टाइटल आ रहे हैं। कुछ न दिखे तो वाई-फ़ाई जाँचें।</string>
+    <string name="aucune_rangee">दिखाने के लिए कोई पंक्ति नहीं। “पसंद के मुताबिक बनाएँ” में जाकर इन्हें वापस ला सकते हैं।</string>
+    <string name="chaine_aide">उनका नाम लिखें या लिंक पेस्ट करें</string>
+    <string name="chaine_ajouter">चैनल जोड़ें</string>
+    <string name="mettre_en_premier">सबसे पहले रखें</string>
+    <string name="chaine_retirer">मेरे चैनलों से हटाएँ</string>
+    <string name="chaines_titre">Twitch चैनल जोड़ें</string>
+    <string name="chaines_texte">नाम लिखें या लिंक पेस्ट करें। एक से ज़्यादा जोड़ने के लिए उन्हें स्पेस या कॉमा से अलग करें।</string>
+    <string name="chaines_aucune">कोई नया चैनल नहीं पहचाना गया।</string>
+    <string name="serie">सीरीज़</string>
+    <string name="film">फ़िल्म</string>
+    <string name="derniere_lecture">पिछली बार देखा, %1$s</string>
+    <string name="reprendre_sur">%1$s पर जारी रखें</string>
+    <string name="regarder_sur">%1$s पर देखें</string>
+    <string name="dans_ma_liste">मेरी सूची में है</string>
+    <string name="liste_ajouter">मेरी सूची में जोड़ें</string>
+    <string name="liste_retirer">मेरी सूची से हटाएँ</string>
+    <string-array name="lundiz_noms">
+        <item>बैठक</item>
+        <item>कीड़े</item>
+        <item>अभियान</item>
+        <item>स्टूडियो</item>
+        <item>गोल्फ़</item>
+        <item>शिखर</item>
+        <item>हवेली</item>
+        <item>कॉल</item>
+    </string-array>
+    <string-array name="fonds_noms">
+        <item>समुद्री सैरगाह</item>
+        <item>पुराना शहर</item>
+        <item>बंदरगाह</item>
+        <item>पेरिस</item>
+        <item>टोक्यो</item>
+        <item>न्यूयॉर्क</item>
+        <item>पहाड़</item>
+        <item>जंगल</item>
+        <item>हॉट एयर बलून</item>
+        <item>शनि</item>
+        <item>चाँद पर</item>
+        <item>आकाशगंगा</item>
+        <item>गहरा समुद्र</item>
+        <item>ध्रुवीय रोशनी</item>
+        <item>लालटेन</item>
+    </string-array>
+    <string name="pas_de_grande_image">“पहले ऐप्लिकेशन” लेआउट में बड़ी इमेज नहीं होती।</string>
+    <string name="lundiz_titre">आज Lundiz है!</string>
+    <string name="lundiz_texte">आज शाम स्ट्रीमर साथ खेल रहे हैं।\nदेखें कि आपके फ़ॉलो किए चैनलों में कौन लाइव है।</string>
+    <string name="mes_suivis">Twitch पर मेरे फ़ॉलो किए चैनल</string>
+    <string name="revoir_films">फ़िल्मों पर वापस जाएँ</string>
+    <string name="bonne_nuit">शुभ रात्रि</string>
+    <string name="bonjour">नमस्ते</string>
+    <string name="bonsoir">शुभ संध्या</string>
+    <string name="tu_regardais">आप %1$s देख रहे थे।</string>
+    <string name="non_installe">%1$s इंस्टॉल नहीं है।</string>
+    <string name="duree_min">%1$d मिनट</string>
+    <string name="duree_h">%1$d घं॰</string>
+    <string name="duree_h_min">%1$d घं॰ %2$02d</string>
+    <string name="genre_action">ऐक्शन</string>
+    <string name="genre_aventure">रोमांच</string>
+    <string name="genre_animation">ऐनिमेशन</string>
+    <string name="genre_biographie">जीवनी</string>
+    <string name="genre_comedie">कॉमेडी</string>
+    <string name="genre_policier">क्राइम</string>
+    <string name="genre_documentaire">डॉक्यूमेंट्री</string>
+    <string name="genre_drame">ड्रामा</string>
+    <string name="genre_famille">पारिवारिक</string>
+    <string name="genre_fantastique">फ़ैंटेसी</string>
+    <string name="genre_histoire">इतिहास</string>
+    <string name="genre_horreur">हॉरर</string>
+    <string name="genre_musique">संगीत</string>
+    <string name="genre_comedie_musicale">म्यूज़िकल</string>
+    <string name="genre_mystere">रहस्य</string>
+    <string name="genre_romance">रोमांस</string>
+    <string name="genre_science_fiction">साइंस फ़िक्शन</string>
+    <string name="genre_sport">खेल</string>
+    <string name="genre_thriller">थ्रिलर</string>
+    <string name="genre_guerre">युद्ध</string>
+    <string name="genre_western">वेस्टर्न</string>
+    <string name="genre_telerealite">रिऐलिटी टीवी</string>
+    <string name="genre_court_metrage">शॉर्ट फ़िल्म</string>
+    <string name="ouvert_recemment">हाल ही में खोला गया</string>
+    <string name="ouvert_hier">कल खोला गया</string>
+    <plurals name="ouvert_jours">
+        <item quantity="one">%1$d दिन पहले खोला गया</item>
+        <item quantity="other">%1$d दिन पहले खोला गया</item>
+    </plurals>
+    <string name="lien_introuvable">सीधा लिंक नहीं मिला। %2$s में “%1$s” खोजें।</string>
+    <string name="batterie_pourcent">%1$d%%</string>
+    <string name="batterie_charge">%1$d%%, चार्ज हो रहा है</string>
+    <string name="pause_a">%1$s पर रुकेगा</string>
+    <string name="images_aucune_appli">आपकी इमेज खोलने वाला कोई ऐप नहीं है।</string>
+    <string name="ne_s_ouvre_plus">%1$s अब नहीं खुलता। इसे हटाएँ, फिर ब्राउज़र से दोबारा जोड़ें।</string>
+    <string name="lache_retirer">%1$s को हटाने के लिए यहाँ छोड़ें</string>
+    <string name="retirer_question">%1$s को हटाएँ?</string>
+    <string name="retirer_web_texte">इसे वापस लाने के लिए ब्राउज़र से दोबारा जोड़ना होगा।</string>
+    <string name="est_retire">%1$s हटा दिया गया। इसे “पसंद के मुताबिक बनाएँ” में जाकर वापस ला सकते हैं।</string>
+    <string name="web_defaut">पहले इसे डिफ़ॉल्ट होम स्क्रीन बनाएँ: Android वेब ऐप सिर्फ़ डिफ़ॉल्ट होम स्क्रीन को देता है।</string>
+    <string name="web_ajouter">वेब ऐप जोड़ें</string>
+    <string name="web_texte">1. इसका पता लिखें, फिर “खोलें” पर टैप करें।\n2. ब्राउज़र के मेन्यू में “होम स्क्रीन पर जोड़ें” या “इंस्टॉल करें” चुनें, जो कभी-कभी “ज़्यादा” में होता है।\n3. यहाँ लौटकर पुष्टि करें।\n\nFirefox में आपके एक्सटेंशन इन वेब ऐप में भी काम करते हैं, जैसे विज्ञापन रोकने वाला uBlock Origin.</string>
+    <string name="aucun_navigateur">कोई ब्राउज़र नहीं मिला।</string>
+    <string name="aucun_magasin">कोई ऐप स्टोर नहीं मिला।</string>
+    <string name="changer_nom_icone">नाम या आइकॉन बदलें</string>
+    <string name="deplacer_gauche">बाईं ओर ले जाएँ</string>
+    <string name="deplacer_droite">दाईं ओर ले जाएँ</string>
+    <string name="retirer_accueil">होम स्क्रीन से हटाएँ</string>
+    <string name="barre_android">Android का बार सेट करें</string>
+    <string name="barre_android_texte">Android की अपनी होम स्क्रीन खुलेगी। किसी ऐप को दबाकर रखें और उसके निचले बार में छोड़ें, या वहाँ से निकालें। होम बटन से वापस आएँ।\n\nइस क्रम में रखें:\n%1$s</string>
+    <string name="barre_android_echec">Android की होम स्क्रीन यहाँ से नहीं खुलती।</string>
+    <string name="lache_retirer_barre">%1$s को बार से हटाने के लिए यहाँ छोड़ें</string>
+    <string name="detente">आराम</string>
+    <string name="minuteur">टाइमर</string>
+    <string name="minuteur_sommeil">स्लीप टाइमर</string>
+    <string name="titres_reprendre">देखने का इतिहास</string>
+    <string name="titres_actives">देखने का इतिहास, चालू</string>
+    <string name="titres_desactives">देखने का इतिहास, बंद</string>
+    <string name="nocturne">नाइट लाइट</string>
+    <string name="nocturne_active">नाइट लाइट, चालू</string>
+    <string name="nocturne_desactive">नाइट लाइट, बंद</string>
+    <string name="muet">म्यूट</string>
+    <string name="son_remettre">आवाज़ वापस चालू करें</string>
+    <string name="son_couper">आवाज़ बंद करें</string>
+    <string name="volume">वॉल्यूम</string>
+    <string name="luminosite">चमक</string>
+    <string name="luminosite_reglages">चमक की सेटिंग</string>
+    <string name="wifi_reglages">वाई-फ़ाई की सेटिंग</string>
+    <string name="bluetooth_reglages">ब्लूटूथ की सेटिंग</string>
+    <string name="horloge">घड़ी</string>
+    <string name="horloge_grande">बड़ी घड़ी</string>
+    <string name="suivis_twitch">Twitch फ़ॉलो</string>
+    <string name="film_hasard">कोई भी फ़िल्म</string>
+    <string name="film_hasard_proposer">कोई भी फ़िल्म सुझाएँ</string>
+    <string name="catalogues_pas_recus">कैटलॉग अभी नहीं मिले हैं।</string>
+    <string name="presence_montre">Discord Rich Presence, %1$s दिखा रहा है</string>
+    <string name="amis_discord">Discord दोस्त</string>
+    <string name="amis_connectes_acces">ऑनलाइन Discord दोस्त</string>
+    <string name="ami_discord">एक Discord दोस्त</string>
+    <string name="ami_discord_statut">एक Discord दोस्त और उसका स्टेटस</string>
+    <string name="tiroir">ऐप ड्रॉर</string>
+    <string name="parametres_android">Android सेटिंग</string>
+    <string name="parametres_android_long">Android की सेटिंग</string>
+    <string name="personnaliser_accueil">होम स्क्रीन को पसंद के मुताबिक बनाएँ</string>
+    <string name="titres_couper_question">देखने का इतिहास बंद करें?</string>
+    <string name="titres_couper_texte">“देखना जारी रखें”, “मेरी सूची”, “आपके लिए” और आपके Twitch चैनल होम स्क्रीन से हट जाएँगे, और आप जो देखते हैं वह दर्ज नहीं होगा।\n\nकुछ मिटाया नहीं जाता: सब वापस पाने के लिए कटी हुई आँख पर, फिर “दोबारा चालू करें” पर टैप करें।</string>
+    <string name="desactiver">बंद करें</string>
+    <string name="reactiver">दोबारा चालू करें</string>
+    <string name="rien_note">कुछ भी दर्ज नहीं होता।</string>
+    <string name="de_nouveau_notes">टाइटल फिर से दर्ज हो रहे हैं।</string>
+    <string name="nom_series">सीरीज़ के नाम</string>
+    <string name="ecran_autorise">अनुमति है। सीरीज़ का नाम %1$s में दिखने पर पढ़ा जाता है। इन ऐप्लिकेशन के अपडेट से यह रुक सकता है।</string>
+    <string name="ecran_netflix">बिना नाम वाली Netflix सीरीज़ को खुद नाम दे सकते हैं: उस पर टैप करें।</string>
+    <plurals name="ecran_propose">
+        <item quantity="one">%1$s सीरीज़ का नाम नहीं बताता। होम स्क्रीन इसे स्क्रीन से पढ़ सकती है।</item>
+        <item quantity="other">%1$s सीरीज़ का नाम नहीं बताते। होम स्क्रीन इसे स्क्रीन से पढ़ सकती है।</item>
+    </plurals>
+    <string name="ecran_lire">स्क्रीन से नाम पढ़ें</string>
+    <string name="ecran_lire_titre">सीरीज़ के नाम पढ़ें</string>
+    <string name="ecran_lire_texte">खुलने वाली सूची में “%1$s” पर टैप करें, फिर उसे चालू करें। Android इसे व्यापक ऐक्सेस बताता है, क्योंकि इससे सीमित विकल्प नहीं है। %2$s सिर्फ़ सीरीज़ और एपिसोड रखे जाते हैं, और देखने का इतिहास बंद होने पर कुछ नहीं पढ़ा जाता।</string>
+    <string name="ecran_lire_netflix">Netflix को वीडियो प्लेयर के बाहर पढ़ा जाता है, क्योंकि प्लेयर में यह नाम नहीं दिखता। बाकी सिर्फ़ उनके प्लेयर में पढ़े जाते हैं।</string>
+    <string name="ecran_lire_lecteur">सिर्फ़ उनका वीडियो प्लेयर पढ़ा जाता है।</string>
+    <string name="beta">बीटा</string>
+    <string name="titres_aide">होम स्क्रीन दर्ज करती है कि आप क्या देखते हैं, ताकि उसे जल्दी जारी रख सकें। कुछ टाइटल छूट सकते हैं या गलत पहचाने जा सकते हैं।</string>
+    <string name="desactives">बंद है</string>
+    <string name="actives">चालू है</string>
+    <string name="titres_coupes">कुछ भी दर्ज नहीं होता, और “देखना जारी रखें”, “मेरी सूची” और “आपके लिए” छिपे हैं। आपके टाइटल अब भी मौजूद हैं।</string>
+    <string name="titres_notes">आपके टाइटल टैबलेट पर एन्क्रिप्ट करके दर्ज होते हैं। उनके नाम से ऑनलाइन इमेज भी खोजी जाती है।</string>
+    <string name="titre_en_cours">अभी चल रहा है</string>
+    <string name="suivi_autorise">अनुमति है। होम स्क्रीन देखती है कि आपके स्ट्रीमिंग ऐप्लिकेशन में क्या चल रहा है।</string>
+    <string name="suivi_absent">इस अनुमति के बिना सिर्फ़ होम स्क्रीन से शुरू की गई फ़िल्में दर्ज होती हैं।</string>
+    <string name="autoriser">अनुमति दें</string>
+    <string name="code_titre">स्क्रीन लॉक ज़रूरी है</string>
+    <string name="code_texte">टैबलेट के लिए कोड चुनें। यह निजी ऐप्लिकेशन को भी सुरक्षित रखेगा।</string>
+    <string name="code_choisir">कोड चुनें</string>
+    <string name="applis_discretes">निजी ऐप्लिकेशन</string>
+    <string name="accueil_defaut_ok">यह अब आपकी डिफ़ॉल्ट होम स्क्रीन है।</string>
+    <string name="lache_epingler">%1$s को बार में पिन करने के लिए यहाँ छोड़ें</string>
+    <string name="est_epingle">%1$s निचले बार में है।</string>
+    <string name="rechercher_applis">ऐप्लिकेशन खोजें</string>
+    <string name="lundiz_debloque">Lundiz अनलॉक हो गया। इसे “पसंद के मुताबिक बनाएँ” की “बड़ी इमेज” में पाएँ।</string>
+    <string name="lundiz_cache">Lundiz फिर से छिपा है।</string>
+    <string name="effacer_question">सब मिटाएँ?</string>
+    <string name="effacer_texte">“देखना जारी रखें”, “मेरी सूची” और हटाए गए टाइटल टैबलेट से मिट जाएँगे। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="tout_effacer">सब मिटाएँ</string>
+    <string name="presence_aide">अपने Discord दोस्तों को दिखाएँ कि आप क्या देख रहे हैं।</string>
+    <string name="indisponible">उपलब्ध नहीं</string>
+    <string name="discord_sans_module">ऐप का यह वर्शन Discord मॉड्यूल के बिना बनाया गया है। प्रोजेक्ट की README फ़ाइल में इसे जोड़ने का तरीका है।</string>
+    <string name="compte">खाता</string>
+    <string name="discord_accord">Discord आपके ब्राउज़र में खुलकर आपकी सहमति माँगता है। होम स्क्रीन आपका पासवर्ड नहीं देखती। वह सिर्फ़ आपकी गतिविधि और दोस्तों की सूची तक सीमित ऐक्सेस रखती है, जो टैबलेट पर एन्क्रिप्ट है। दोस्तों की सूची आपके कहने पर ही पढ़ी जाती है।</string>
+    <string name="connecter_compte">मेरा खाता कनेक्ट करें</string>
+    <string name="discord_rien">खाता कनेक्ट है। कुछ नहीं दिखाया जा रहा।</string>
+    <string name="discord_rien_prive">खाता कनेक्ट है। देखने का इतिहास बंद रहने तक कुछ नहीं दिखाया जाता।</string>
+    <string name="discord_attente">खाता कनेक्ट है। दिखाने के लिए कोई वीडियो चलाएँ।</string>
+    <string name="en_ce_moment">अभी: %1$s.</string>
+    <string name="montrer_regarde">मेरा देखा जा रहा वीडियो दिखाएँ</string>
+    <string name="montrer_titre">टाइटल भी दिखाएँ</string>
+    <string name="deconnecter">डिसकनेक्ट करें</string>
+    <string name="amis">दोस्त</string>
+    <string name="amis_voir_aide">Discord खोले बिना देखें कि कौन ऑनलाइन है।</string>
+    <string name="amis_voir">मेरे दोस्त देखें</string>
+    <string name="autorisation">अनुमति</string>
+    <string name="suivi_pourquoi">कौन-सा ऐप वीडियो चला रहा है, यह जानने के लिए प्लेबैक ट्रैकिंग चालू होनी चाहिए।</string>
+    <string name="suivi_activer">ट्रैकिंग चालू करें</string>
+    <string name="applis_montrees">दिखाए जाने वाले ऐप्लिकेशन</string>
+    <string name="aucune_streaming">कोई स्ट्रीमिंग ऐप इंस्टॉल नहीं है।</string>
+    <string name="applis_montrees_aide">निजी ऐप्लिकेशन और “देखना जारी रखें” से हटाए गए टाइटल कभी नहीं दिखाए जाते। रोकने के बाद वीडियो दस मिनट तक दिखता रहता है।</string>
+    <string name="navigateur">ब्राउज़र</string>
+    <string name="videos_de">%1$s के वीडियो</string>
+    <string name="navigateur_aide">इस ब्राउज़र में चलने वाले सभी वीडियो और आवाज़ें दिखाता है, वेब ऐप समेत, साइट चुने बिना। निजी टैब का शीर्षक कभी नहीं दिखाया जाता। पेज के शीर्षक में साइट का नाम हो तो वह दिखाया जाता है।</string>
+    <string name="affichage">डिसप्ले</string>
+    <string name="exemple_episode">S1 E3 · अतीत और वर्तमान</string>
+    <string name="apercu_exemple">उदाहरण के साथ झलक। असली देखने के लिए कोई वीडियो चलाएँ।</string>
+    <string name="apercu_en_cours">आप अभी जो देख रहे हैं उसकी झलक।</string>
+    <string name="en_titre">शीर्षक में</string>
+    <string name="la_plateforme">प्लैटफ़ॉर्म</string>
+    <string name="la_video">वीडियो</string>
+    <string name="titre">शीर्षक</string>
+    <string name="ligne_1">लाइन 1</string>
+    <string name="ligne_2">लाइन 2</string>
+    <string name="vide">खाली</string>
+    <string name="modifier">%1$s बदलें: %2$s</string>
+    <string name="grande_image">बड़ी इमेज</string>
+    <string name="affiche">पोस्टर</string>
+    <string name="logo">लोगो</string>
+    <string name="affiche_aide">पोस्टर न मिलने पर, जैसे Twitch या YouTube पर, उसकी जगह लोगो आता है। पोस्टर ढूँढने के लिए टाइटल को Wikidata और Cinemeta पर खोजा जाता है।</string>
+    <string name="badge">बैज</string>
+    <string name="appareil">डिवाइस</string>
+    <string name="aucun">कुछ नहीं</string>
+    <string name="temps">समय</string>
+    <string name="progression">प्रगति</string>
+    <string name="ecoule">बीता समय</string>
+    <string name="sous_ton_nom">सूचियों में आपके नाम के नीचे</string>
+    <string name="affichage_origine">मूल डिसप्ले</string>
+    <string name="regarde">%1$s देख रहे हैं</string>
+    <string name="appli">ऐप</string>
+    <string name="episode">एपिसोड</string>
+    <string name="inserer">%1$s डालें</string>
+    <string name="modele_aide">अपना टेक्स्ट लिखें और अपने-आप बदलने वाली चीज़ें डालें। %1$s एपिसोड है, या Twitch और YouTube पर चैनल।</string>
+    <string name="d_origine">मूल</string>
+    <string name="sur_discord">%1$s, Discord पर %2$s</string>
+    <plurals name="connectes">
+        <item quantity="one">%1$d ऑनलाइन</item>
+        <item quantity="other">%1$d ऑनलाइन</item>
+    </plurals>
+    <string name="amis_nombre">Discord दोस्त, %1$s</string>
+    <string name="discord_abord">पहले अपना Discord खाता कनेक्ट करें।</string>
+    <string name="discord_reglages">Discord सेटिंग खोलें</string>
+    <string name="amis_masques">देखने का इतिहास बंद रहने तक छिपे हैं।</string>
+    <string name="discord_connexion">Discord से कनेक्ट हो रहा है…</string>
+    <string name="personne">कोई ऑनलाइन नहीं है।</string>
+    <string name="amis_connectes">ऑनलाइन</string>
+    <string name="ami_garder">किसी दोस्त पर टैप करें, ताकि उसकी फ़ोटो और स्टेटस शॉर्टकट में रहें।</string>
+    <string name="afficher_autres">बाकी %1$d दिखाएँ</string>
+    <string name="reglage">सेटिंग</string>
+    <string name="amis_photos">समय के पास फ़ोटो</string>
+    <string name="amis_confidentialite">होम स्क्रीन दिखने के दौरान और उसके एक मिनट बाद तक Discord आपको ऑनलाइन दिखाता है। सूची मेमोरी में रहती है। चुने गए दोस्त की आईडी के अलावा टैबलेट पर कुछ नहीं लिखा जाता।</string>
+    <string name="dans_acces">%1$s, शॉर्टकट में</string>
+    <string name="acces_retirer">%1$s, %2$s. शॉर्टकट से हटाएँ</string>
+    <string name="acces_mettre">%1$s, %2$s. शॉर्टकट में रखें</string>
+    <string name="son">आवाज़</string>
+    <string name="volume_son">आवाज़ का वॉल्यूम</string>
+    <string name="volume_valeur">वॉल्यूम: %1$d%%</string>
+    <string name="continuer_video">वीडियो के दौरान जारी रखें</string>
+    <string name="arret_auto">अपने-आप रुकना</string>
+    <string name="jamais">कभी नहीं</string>
+    <string name="son_continue">आवाज़ तब तक चलती है जब तक आप उसे न रोकें।</string>
+    <string name="arret_a">%1$s पर धीरे-धीरे रुकेगी।</string>
+    <string name="acouphene">टिनिटस</string>
+    <string name="frequence_retirer">आवाज़ से मेरी फ़्रीक्वेंसी हटाएँ</string>
+    <string name="frequence_acouphene">टिनिटस की फ़्रीक्वेंसी</string>
+    <string name="frequence">फ़्रीक्वेंसी: %1$s Hz</string>
+    <string name="revenir_ambiance">माहौल वाली आवाज़ पर लौटें</string>
+    <string name="ecouter_note">टोन सुनें</string>
+    <string name="note_aide">टोन सुनें और स्लाइडर को तब तक खिसकाएँ जब तक वह आपके टिनिटस जैसी न लगे।</string>
+    <string name="acouphene_avertissement">हल्की आवाज़ सन्नाटे से कम परेशान कर सकती है, लेकिन यह इलाज नहीं है। वॉल्यूम कम रखें। टिनिटस नया हो, सिर्फ़ एक कान में हो या सुनने में कमी के साथ हो, तो जल्द डॉक्टर से मिलें।</string>
+    <string name="plus_de_sons">और आवाज़ें</string>
+    <string name="noice_aide">Noice एक मुक्त ऐप है, जिसमें मिलाने के लिए माहौल वाली कई रिकॉर्ड की गई आवाज़ें हैं।</string>
+    <string name="noice_ouvrir">Noice खोलें</string>
+    <string name="noice_voir">F-Droid पर Noice देखें</string>
+    <string name="suivi_titre">चल रहे टाइटल को ट्रैक करें</string>
+    <string name="suivi_texte">Android सूचनाओं का ऐक्सेस माँगता है, जो ज़रूरत से ज़्यादा व्यापक है। होम स्क्रीन सिर्फ़ इन ऐप्लिकेशन में चल रही चीज़ें पढ़ती है: %1$s. Tor, ब्राउज़र और दूसरे ऐप्लिकेशन को अनदेखा किया जाता है, और निजी मोड में कुछ दर्ज नहीं होता। Discord Rich Presence चालू करने पर, Discord पर दिखाने के लिए Twitch जैसे आपके दूसरे प्लैटफ़ॉर्म और आपके चुनने पर Firefox में चल रही चीज़ें भी पढ़ी जाती हैं।</string>
+    <string name="barre_retirer">निचले बार से हटाएँ</string>
+    <string name="barre_epingler">निचले बार में पिन करें</string>
+    <string name="discrete_non">अब निजी न रखें</string>
+    <string name="discrete_oui">निजी बनाएँ (छिपा हुआ, कोड माँगता है)</string>
+    <string name="infos_appli">जानकारी और अनइंस्टॉल</string>
+    <string name="reprendre_retirer">“देखना जारी रखें” से हटाएँ</string>
+    <string name="ne_plus_noter">यह टाइटल फिर कभी दर्ज न करें</string>
+    <string name="serie_nommer">सीरीज़ को नाम दें</string>
+    <string name="serie_corriger">सीरीज़ का नाम ठीक करें</string>
+    <string name="serie_nom">सीरीज़ का नाम</string>
+    <string name="serie_a_nommer">बिना नाम की सीरीज़</string>
+    <string name="serie_question">यह कौन-सी सीरीज़ है?</string>
+    <string name="serie_texte">%1$s सिर्फ़ एपिसोड बताता है। नाम एक बार लिखें: इसके बाद सीरीज़ अपनी इमेज से पहचानी जाएगी।</string>
+    <string name="serie_texte_episode">%1$s सिर्फ़ एपिसोड बताता है (%2$s)। नाम एक बार लिखें: इसके बाद सीरीज़ अपनी इमेज से पहचानी जाएगी।</string>
+    <string name="serie_hors_ligne">कनेक्शन के बिना खोज नहीं हो सकती। लिखा हुआ नाम रख सकते हैं।</string>
+    <string name="serie_garder">बिना इमेज के “%1$s” रखें</string>
+    <string name="serie_choisir">सही सीरीज़ चुनें</string>
+    <string name="dernier_episode">एक आखिरी एपिसोड?</string>
+    <string name="tu_t_endors">नींद आ रही है?</string>
+    <string name="il_est">अभी %1$s बजे हैं।</string>
+    <string name="choisis_quand">चुनें कि वीडियो कब रुके।</string>
+    <string name="continuer_sur">%1$s पर जारी रखें</string>
+    <string name="j_arrete">आज के लिए बस</string>
+    <string name="mettre_en_pause">वीडियो रोकें</string>
+    <string name="choisir_heure">समय चुनें</string>
+    <string name="dans">%1$s में</string>
+    <string name="pas_de_pause">न रोकें</string>
+    <string name="pas_de_minuteur">कोई टाइमर नहीं चल रहा।</string>
+    <string name="pause_puis">%1$s पर वीडियो रुकेगा, फिर स्क्रीन अपने-आप बंद हो जाएगी।</string>
+    <string name="idee_soir">आज शाम के लिए एक सुझाव</string>
+    <string name="meteo_ville">%2$s में %1$d°, %3$s</string>
+    <string name="ciel_clair">साफ़ आसमान</string>
+    <string name="ciel_nuages">हल्के बादल</string>
+    <string name="ciel_couvert">घने बादल</string>
+    <string name="ciel_brouillard">कोहरा</string>
+    <string name="ciel_bruine">बूँदाबाँदी</string>
+    <string name="ciel_pluie">बारिश</string>
+    <string name="ciel_neige">बर्फ़बारी</string>
+    <string name="ciel_averses">बौछारें</string>
+    <string name="ciel_averses_neige">बर्फ़ की बौछारें</string>
+    <string name="ciel_orage">आँधी-तूफ़ान</string>
+    <string name="encore_question">क्या आप अब भी देख रहे हैं?</string>
+    <string name="encore_oui">हाँ, जारी रखें</string>
+    <string name="encore_non">स्क्रीन बंद करें</string>
+    <string name="encore_compte">जवाब न मिलने पर %1$d सेकंड में वीडियो रुकेगा और स्क्रीन बंद होगी।\nजारी रखने के लिए स्क्रीन पर कहीं भी टैप करें।</string>
+    <string name="video_en_pause">वीडियो रोका जा रहा है।</string>
+    <string-array name="onglets">
+        <item>दिखावट</item>
+        <item>बड़ी इमेज</item>
+        <item>शॉर्टकट</item>
+        <item>ऐप्लिकेशन और पंक्तियाँ</item>
+        <item>बिस्तर पर</item>
+        <item>सेवाएँ</item>
+    </string-array>
+    <string-array name="onglets_courts">
+        <item>स्टाइल</item>
+        <item>इमेज</item>
+        <item>शॉर्टकट</item>
+        <item>ऐप</item>
+        <item>बिस्तर</item>
+        <item>सेवाएँ</item>
+    </string-array>
+    <string-array name="onglets_details">
+        <item>लेआउट, रंग, टेक्स्ट</item>
+        <item>फ़िल्में, आसमान, चित्र</item>
+        <item>ऊपर के बटन और निचला बार</item>
+        <item>क्रम, नाम, आइकॉन और आकार</item>
+        <item>नाइट लाइट, स्लीप, घड़ी</item>
+        <item>कनेक्शन और निजता</item>
+    </string-array>
+    <string name="panneau_cote">साइड पैनल पर लौटें</string>
+    <string name="panneau_plein">सेटिंग पूरी स्क्रीन पर खोलें</string>
+    <string name="onglet">%1$s टैब</string>
+    <string name="couleur">रंग %1$s</string>
+    <string name="couleur_du_jour">%1$s का रंग</string>
+    <string name="couleur_origine">मूल रंग</string>
+    <string name="disposition">लेआउट</string>
+    <string name="disposition_nom">%1$s लेआउट</string>
+    <string name="dispo_affiche">बड़ा पोस्टर</string>
+    <string name="dispo_compacte">छोटा</string>
+    <string name="dispo_colonne">कॉलम</string>
+    <string name="dispo_applis">पहले ऐप्लिकेशन</string>
+    <string name="style">स्टाइल</string>
+    <string name="hero_fondue">घुली हुई</string>
+    <string name="hero_carte">कार्ड</string>
+    <string name="hero_film">सुझाई गई फ़िल्म</string>
+    <string name="hero_derniere">पिछली बार देखा</string>
+    <string name="hero_illustration">चित्र</string>
+    <string name="hero_tourne">हर मिनट बदलें</string>
+    <string name="hero_suivi">होम स्क्रीन यहाँ से शुरू की गई फ़िल्में जानती है। ऐप्लिकेशन में शुरू की गई फ़िल्मों के लिए ट्रैकिंग चालू होनी चाहिए।</string>
+    <string name="lundiz_soiree">Lundiz शाम</string>
+    <string name="lundiz_afficher">सोमवार की शाम दिखाएँ</string>
+    <string name="a_partir_de">शुरुआत का समय</string>
+    <string name="illustration">चित्र</string>
+    <string name="illustration_nom">चित्र: %1$s</string>
+    <string name="au_hasard">कोई भी</string>
+    <string name="lundiz_hasard">हर सोमवार अलग। दूसरा पाने के लिए पासे पर फिर टैप करें।</string>
+    <string name="voir_apercu">झलक देखें</string>
+    <string name="couleur_principale">मुख्य रंग</string>
+    <string name="couleur_suit">रंग किसके मुताबिक हो</string>
+    <string name="suit_theme">थीम</string>
+    <string name="suit_jour">दिन</string>
+    <string name="suit_image">बड़ी इमेज</string>
+    <string name="couleur_jour_aide">किसी दिन का रंग बदलने के लिए उस पर टैप करें।</string>
+    <string name="theme">थीम</string>
+    <string name="theme_bleu">रात नीली</string>
+    <string name="theme_noir">काला</string>
+    <string name="theme_prune">प्लम</string>
+    <string name="theme_foret">जंगल</string>
+    <string name="theme_braise">अंगारा</string>
+    <string name="theme_bougie">मोमबत्ती</string>
+    <string name="theme_lavande">लैवेंडर</string>
+    <string name="theme_ardoise">स्लेट</string>
+    <string name="couleurs">%1$s रंग</string>
+    <string name="taille_texte">टेक्स्ट का आकार</string>
+    <string name="normale">सामान्य</string>
+    <string name="petite">छोटा</string>
+    <string name="moyenne">मध्यम</string>
+    <string name="grande">बड़ा</string>
+    <string name="tres_grande">बहुत बड़ा</string>
+    <string name="textes_afficher">दिखाने वाले टेक्स्ट</string>
+    <string name="noms_applis">ऐप्लिकेशन के नाम</string>
+    <string name="noms_titres">फ़िल्मों और सीरीज़ के टाइटल</string>
+    <string name="tags">टैग: शैली, एपिसोड</string>
+    <string name="logos_titres">इमेज पर प्लैटफ़ॉर्म का लोगो</string>
+    <string name="noms_rangees">पंक्तियों के नाम</string>
+    <string name="au_lit">बिस्तर पर</string>
+    <string name="nocturne_aide">Android की नाइट लाइट पूरी स्क्रीन को, वीडियो समेत, गर्म रंग देती है। इसका समय और तीव्रता Android में सेट होते हैं।</string>
+    <string name="nocturne_regler">नाइट लाइट सेट करें</string>
+    <string name="pixel_c_aide">Pixel C पर यह तभी काम करती है जब डेवलपर के लिए सेटिंग और टूल में “HW ओवरले बंद करें” चालू हो। हर बार रीस्टार्ट होने पर Android इसे भूल जाता है।</string>
+    <string name="options_developpeurs">डेवलपर के लिए सेटिंग</string>
+    <string name="nuit_commence">रात की शुरुआत</string>
+    <string name="heure_ronde">%1$02d:00</string>
+    <string name="minuit">आधी रात</string>
+    <string name="soiree_proposer">रात में एक एपिसोड के बाद रुकने का सुझाव दें</string>
+    <string name="encore_demander">पूछें कि क्या अब भी देखा जा रहा है</string>
+    <string name="demander_a">पूछने का समय</string>
+    <string name="redemander">हाँ कहने पर फिर पूछें</string>
+    <string name="non">नहीं</string>
+    <string name="apres">%1$s बाद</string>
+    <string name="encore_aide">एक मिनट में जवाब न मिलने पर: वीडियो रुकेगा और स्क्रीन बंद होगी।</string>
+    <string name="encore_autorisation">सवाल दिखाने और स्क्रीन बंद करने के लिए Android की अनुमति नहीं है।</string>
+    <string name="essayer">अभी आज़माएँ</string>
+    <string name="donner_autorisation">अनुमति दें</string>
+    <string name="service_demarre">सेवा शुरू हो रही है, थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="paysage_garder">लेटे होने पर भी होम स्क्रीन को आड़ा रखें</string>
+    <string name="films_series">फ़िल्में और सीरीज़</string>
+    <string name="toucher_film">फ़िल्म पर टैप करने पर</string>
+    <string name="voir_fiche">जानकारी दिखाएँ</string>
+    <string name="le_lancer">उसे चलाएँ</string>
+    <string name="format">फ़ॉर्मैट</string>
+    <string name="paysage">आड़ा</string>
+    <string name="taille">आकार</string>
+    <string name="applis_streaming">स्ट्रीमिंग ऐप्लिकेशन</string>
+    <string name="taille_applis">ऐप्लिकेशन का आकार</string>
+    <string name="taille_adaptee">चौड़ाई के मुताबिक</string>
+    <string name="taille_fixe">तय आकार</string>
+    <string name="taille_choisie">चुना गया आकार</string>
+    <string name="forme_logos">लोगो की बनावट</string>
+    <string name="arrondis">गोल किनारे</string>
+    <string name="ronds">गोल</string>
+    <string name="carres">चौकोर</string>
+    <string name="applis_aide">नाम या आइकॉन बदलने के लिए नाम पर टैप करें।</string>
+    <string name="pack">आइकॉन पैक</string>
+    <string name="pack_nom">आइकॉन पैक: %1$s</string>
+    <string name="pack_aucun">कोई पैक इंस्टॉल नहीं है। अपने ऐप स्टोर से Nova या ADW के साथ काम करने वाला पैक इंस्टॉल करें, वह यहाँ दिखेगा।</string>
+    <string name="icones_origine">मूल आइकॉन</string>
+    <string name="pack_aide">जो ऐप पैक में नहीं है, उसका आइकॉन वही रहता है। खुद चुना गया आइकॉन हमेशा पहले आता है।</string>
+    <string name="rangees">पंक्तियाँ</string>
+    <string name="rangees_aide">नाम बदलने के लिए उस पर टैप करें।</string>
+    <string name="haut_ecran">स्क्रीन पर सबसे ऊपर</string>
+    <string name="heure">समय</string>
+    <string name="batterie">बैटरी</string>
+    <string name="date">तारीख</string>
+    <string name="bas_ecran">स्क्रीन पर सबसे नीचे</string>
+    <string name="barre_montrer">पिन किए गए ऐप्लिकेशन का बार</string>
+    <string name="barre_cacher">फ़िल्मों में नीचे जाने पर इसे छिपाएँ</string>
+    <string name="barre_acces">शॉर्टकट इसमें रखें</string>
+    <string name="meteo">मौसम</string>
+    <string name="ville">शहर: %1$s</string>
+    <string name="accueil_vie_privee">होम स्क्रीन और निजता</string>
+    <string name="accueil_defaut">डिफ़ॉल्ट होम स्क्रीन</string>
+    <string name="accueil_defaut_oui">यह ऐप आपकी होम स्क्रीन है</string>
+    <string name="accueil_defaut_non">Android अब भी पुरानी होम स्क्रीन खोलता है</string>
+    <string name="historique">इतिहास और सूची</string>
+    <string name="historique_detail">“देखना जारी रखें”, “मेरी सूची” और हटाए गए टाइटल</string>
+    <string name="discretes_detail">टैबलेट का कोड माँगता है</string>
+    <string name="sources">टाइटल: OmniCatalogs, Streaming Catalogs, Cinemeta और Wikidata. मौसम: Open-Meteo. खोजे गए लोगो: App Store.</string>
+    <string name="reinitialiser">मूल होम स्क्रीन पर लौटें</string>
+    <string name="reinitialiser_question">मूल होम स्क्रीन पर लौटें?</string>
+    <string name="reinitialiser_texte">इस पैनल के सभी विकल्प और निचले बार के ऐप्लिकेशन शुरुआती स्थिति में लौट जाएँगे। आपका इतिहास और सूची बने रहेंगे।</string>
+    <string name="revenir">लौटें</string>
+    <string name="encore_autoriser">रात की जाँच की अनुमति दें</string>
+    <string name="encore_autoriser_texte">खुलने वाली सूची में “%1$s” पर टैप करें, फिर उसे चालू करें। Android इसे व्यापक ऐक्सेस बताता है। होम स्क्रीन इसका इस्तेमाल सिर्फ़ वीडियो के ऊपर सवाल दिखाने और स्क्रीन बंद करने के लिए करती है। यह स्क्रीन पढ़ने की अनुमति नहीं माँगती।</string>
+    <string name="services_connexions">सेवाएँ और कनेक्शन</string>
+    <string name="services_aide">किसी सेवा को खोलने और साइन इन करने के लिए उस पर टैप करें। Android दूसरे ऐप्लिकेशन के खाते छिपाता है: अपनी स्थिति दर्ज करने के लिए “खाता” पर टैप करें।</string>
+    <string name="catalogues">फ़िल्मों के कैटलॉग</string>
+    <string name="catalogues_en_cours">रीफ़्रेश हो रहे हैं</string>
+    <string name="catalogues_jamais">कभी नहीं मिले</string>
+    <string name="catalogues_recus">%1$s को मिले</string>
+    <string name="catalogues_a_jour">कैटलॉग अप-टू-डेट हैं।</string>
+    <string name="catalogues_injoignables">कैटलॉग तक पहुँचा नहीं जा सका। वाई-फ़ाई जाँचें।</string>
+    <string name="suivi_lectures">प्लेबैक ट्रैकिंग</string>
+    <string name="suivi_oui">आपके ऐप्लिकेशन में चल रहा टाइटल देखता है</string>
+    <string name="suivi_non">सिर्फ़ यहाँ से शुरू की गई फ़िल्में देखता है</string>
+    <string name="installee_simple">इंस्टॉल है, सिर्फ़ खुलता है</string>
+    <string name="installee_injoignable">इंस्टॉल है, कैटलॉग तक पहुँच नहीं</string>
+    <string name="installee_attente">इंस्टॉल है, कैटलॉग अभी नहीं मिला</string>
+    <plurals name="installee_titres">
+        <item quantity="one">इंस्टॉल है, %1$d टाइटल</item>
+        <item quantity="other">इंस्टॉल है, %1$d टाइटल</item>
+    </plurals>
+    <string name="avec_lien">%1$s, %2$d सीधे लिंक के साथ</string>
+    <string name="connecte">साइन इन है</string>
+    <string name="compte_question">खाता?</string>
+    <string name="services_autres">इंस्टॉल करने लायक दूसरी सेवाएँ</string>
+    <string name="services_autres_aide">“इंस्टॉल करें” आपके ऐप स्टोर में पेज खोलता है। इंस्टॉल होने के बाद ऐप अपने-आप होम स्क्रीन पर आ जाता है।</string>
+    <string name="sans_recommandations">%1$s, सुझावों के बिना</string>
+    <string name="avec_recommandations">%1$s, सुझावों के साथ</string>
+    <string name="ouvrir_nom">%1$s खोलें, %2$s</string>
+    <string name="rangee_nom">पंक्ति का नाम</string>
+    <string name="nom_origine">मूल नाम</string>
+    <string name="acces_affiches">दिखाए गए शॉर्टकट</string>
+    <string name="acces_aide">क्रम बदलने के लिए बटन को दबाकर खींचें। हटाने के लिए उस पर टैप करें।</string>
+    <string name="acces_reste">यह बटन बना रहता है, क्योंकि यही ये सेटिंग खोलता है।</string>
+    <string name="a_ajouter">जोड़ने के लिए</string>
+    <string name="liste_fermer">सूची बंद करें</string>
+    <string name="plateforme_ajouter">प्लैटफ़ॉर्म जोड़ें</string>
+    <string name="plateforme_aide">यहाँ जोड़ा गया ऐप एक टैप से खुलता है। वह कैटलॉग में न हो तो उसमें ट्रेंड, सुझाव और “देखना जारी रखें” नहीं होंगे।</string>
+    <string name="sur_accueil">%1$s होम स्क्रीन पर है।</string>
+    <string name="idee_arte">मुफ़्त, फ़िल्में और डॉक्यूमेंट्री</string>
+    <string name="idee_m6">खाते के साथ मुफ़्त, लाइव और रीप्ले</string>
+    <string name="idee_pluto">विज्ञापनों के साथ मुफ़्त</string>
+    <string name="idee_kick">मुफ़्त, स्ट्रीमर के लाइव</string>
+    <string name="idee_plex">विज्ञापनों के साथ मुफ़्त, और आपके अपने वीडियो</string>
+    <string name="idee_jellyfin">मुफ़्त, आपके सर्वर से आपके अपने वीडियो</string>
+    <string name="idee_rakuten">किराये पर, और मुफ़्त फ़िल्में</string>
+    <string name="idee_abonnement">सदस्यता</string>
+    <string name="idee_mubi">सदस्यता, कला सिनेमा</string>
+    <string name="pas_installee">इंस्टॉल नहीं है</string>
+    <string name="applis_epinglees">पिन किए गए ऐप्लिकेशन</string>
+    <string name="epingles_aide">क्रम बदलने के लिए ऐप को दबाकर खींचें। हटाने के लिए उस पर टैप करें।</string>
+    <string name="applis_ajouter">ऐप्लिकेशन जोड़ें</string>
+    <string name="barre_android_aide">दूसरे ऐप्लिकेशन में Android का अपना बार दिखता है। उसकी अपनी सूची है, जिसे Android अपनी होम स्क्रीन के लिए ही रखता है।</string>
+    <string name="le_ciel">आसमान</string>
+    <string name="fond_hasard">हर दिन अलग चित्र। दूसरा पाने के लिए पासे पर फिर टैप करें।</string>
+    <string-array name="fonds_themes">
+        <item>समुद्र किनारा</item>
+        <item>शहर</item>
+        <item>प्रकृति</item>
+        <item>अंतरिक्ष</item>
+        <item>सपने</item>
+    </string-array>
+    <string name="lumiere">रोशनी</string>
+    <string name="selon_soleil">सूरज के मुताबिक</string>
+    <string name="jour">दिन</string>
+    <string name="nuit_moment">रात</string>
+    <string name="fond_anime">चित्रों को ऐनिमेट करें</string>
+    <string name="ville_nom">शहर का नाम</string>
+    <string name="ville_titre">मौसम के लिए शहर</string>
+    <string name="ville_aucune">“%1$s” के लिए कोई शहर नहीं मिला।</string>
+    <string name="recherche_echec">खोज नहीं हो सकी। वाई-फ़ाई जाँचें।</string>
+    <string name="deplacer">%1$s को खिसकाएँ</string>
+    <string name="monter_action">ऊपर ले जाएँ</string>
+    <string name="descendre_action">नीचे ले जाएँ</string>
+    <string name="veille">शाम की घड़ी</string>
+    <string name="suivi">Night Owl: अभी चल रहा है</string>
+    <string name="nuit">Night Owl: रात की जाँच</string>
+    <string name="nuit_texte">रात में पूछता है कि क्या आप अब भी देख रहे हैं। एक मिनट में जवाब न मिलने पर वीडियो रोकता है और टैबलेट की स्क्रीन बंद करता है। स्क्रीन पर दिख रही चीज़ें नहीं पढ़ता।</string>
+    <string name="ecran">Night Owl: सीरीज़ के नाम</string>
+    <string name="ecran_texte">देखने के इतिहास और Discord के लिए, Netflix (होम और जानकारी वाले पेज) में और Crunchyroll व Prime Video के वीडियो प्लेयर में सीरीज़ का नाम और एपिसोड पढ़ता है। कोई और ऐप नहीं पढ़ा जाता, और देखने का इतिहास बंद होने पर कुछ नहीं पढ़ा जाता।</string>
+</resources>

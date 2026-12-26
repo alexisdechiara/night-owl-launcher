@@ -5,6 +5,7 @@ import org.json.JSONObject;
 
 /** Un film ou une série affiché dans l'accueil. */
 final class Titre {
+    /** nomFr : le nom dans la langue affichée, quelle qu'elle soit. Il garde ce nom dans les fichiers déjà enregistrés. */
     String id = "", nom = "", nomFr = "", plat = "", annee = "", desc = "", lien = "", episode = "";
     boolean serie;
     int minutes;
@@ -12,7 +13,7 @@ final class Titre {
     String[] genres = new String[0];
     long vu;
 
-    String titre() { return nomFr.isEmpty() ? nom : nomFr; }
+    String titre() { return Series.inconnue(this) ? Mots.de(R.string.serie_a_nommer) : nomFr.isEmpty() ? nom : nomFr; }
 
     JSONObject json() {
         JSONObject o = new JSONObject();

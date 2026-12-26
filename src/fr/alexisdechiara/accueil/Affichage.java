@@ -26,7 +26,7 @@ final class Affichage {
     }
 
     static boolean tablette(Context c) { return c.getResources().getConfiguration().smallestScreenWidthDp >= 600; }
-    static String appareil(Context c) { return tablette(c) ? "sur tablette" : "sur smartphone"; }
+    static String appareil(Context c) { return tablette(c) ? Mots.de(R.string.appareil_tablette) : Mots.de(R.string.appareil_smartphone); }
 
     static String modele(SharedPreferences r, int ligne) { return r.getString(CLES[ligne], STYLES[0][ligne]); }
 
@@ -57,7 +57,7 @@ final class Affichage {
         int badge = badge(r);
         if (badge == PLATEFORME && !affiche) badge = APPAREIL;
         String petit = badge == AUCUN ? "" : badge == PLATEFORME ? logo(b.cle) : IMAGES + (tablette(c) ? "tablette" : "smartphone") + ".png";
-        String mot = badge == AUCUN ? "" : badge == PLATEFORME ? b.appli : appareil.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + appareil.substring(1);
+        String mot = badge == AUCUN ? "" : badge == PLATEFORME ? b.appli : Mots.majuscule(appareil);
         return new Presence.Lecture(b.paquet, l[0], l[1], l[2], affiche ? b.affiche : logo(b.cle), petit, mot, r.getInt("discordStatut", 0), debut, fin);
     }
 

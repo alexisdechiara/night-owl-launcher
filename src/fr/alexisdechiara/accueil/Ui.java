@@ -27,15 +27,15 @@ final class Ui {
     static int CARTE = 0xFF152736, CHOIX = SOLEIL, ENCRE_CHOIX = FOND;
     /** Clé, nom, puis fond, surface, encre, texte doux, accent. */
     static final Object[][] THEMES = {
-        {"android", "Android", 0xFF0F1415, 0xFF303637, 0xFFDEE3E5, 0xFFBFC8CA, 0xFF82D3E0},
-        {"bleu", "Nuit bleue", 0xFF0C1A26, 0xFF1D3447, 0xFFF8F3E8, 0xFFB5C3CE, 0xFFF4B860},
-        {"noir", "Noir", 0xFF000000, 0xFF232326, 0xFFF5F5F5, 0xFFB9B9C0, 0xFF8FC7FF},
-        {"prune", "Prune", 0xFF1D1020, 0xFF3C2542, 0xFFF9EFF5, 0xFFCFB9CD, 0xFFF29FB5},
-        {"foret", "Forêt", 0xFF0B1C15, 0xFF1C392D, 0xFFF2F5E9, 0xFFB4C9BB, 0xFFE3C567},
-        {"braise", "Braise", 0xFF1C100B, 0xFF3D261B, 0xFFFBEFE3, 0xFFD5BAA8, 0xFFF2935A},
-        {"bougie", "Bougie", 0xFF000000, 0xFF2A1B0E, 0xFFF0D3AE, 0xFFB8946C, 0xFFE59A4C},
-        {"lavande", "Lavande", 0xFF14132A, 0xFF2D2B52, 0xFFF1EFFF, 0xFFBDB9DC, 0xFFB9A5FF},
-        {"ardoise", "Ardoise", 0xFF17191C, 0xFF30343A, 0xFFF3F4F5, 0xFFB7BCC3, 0xFF8ED1C1},
+        {"android", R.string.theme_android, 0xFF0F1415, 0xFF303637, 0xFFDEE3E5, 0xFFBFC8CA, 0xFF82D3E0},
+        {"bleu", R.string.theme_bleu, 0xFF0C1A26, 0xFF1D3447, 0xFFF8F3E8, 0xFFB5C3CE, 0xFFF4B860},
+        {"noir", R.string.theme_noir, 0xFF000000, 0xFF232326, 0xFFF5F5F5, 0xFFB9B9C0, 0xFF8FC7FF},
+        {"prune", R.string.theme_prune, 0xFF1D1020, 0xFF3C2542, 0xFFF9EFF5, 0xFFCFB9CD, 0xFFF29FB5},
+        {"foret", R.string.theme_foret, 0xFF0B1C15, 0xFF1C392D, 0xFFF2F5E9, 0xFFB4C9BB, 0xFFE3C567},
+        {"braise", R.string.theme_braise, 0xFF1C100B, 0xFF3D261B, 0xFFFBEFE3, 0xFFD5BAA8, 0xFFF2935A},
+        {"bougie", R.string.theme_bougie, 0xFF000000, 0xFF2A1B0E, 0xFFF0D3AE, 0xFFB8946C, 0xFFE59A4C},
+        {"lavande", R.string.theme_lavande, 0xFF14132A, 0xFF2D2B52, 0xFFF1EFFF, 0xFFBDB9DC, 0xFFB9A5FF},
+        {"ardoise", R.string.theme_ardoise, 0xFF17191C, 0xFF30343A, 0xFFF3F4F5, 0xFFB7BCC3, 0xFF8ED1C1},
     };
 
     private static final float[] ECHELLES = {1f, 1.15f, 1.3f};
@@ -63,7 +63,6 @@ final class Ui {
         echelle = ECHELLES[r.getInt("texte", 0)];
     }
 
-    static final String[] JOURS = {"Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"};
     /** De lundi à dimanche : sept teintes qu'on ne confond pas, même de loin. */
     private static final int[] COULEURS_JOURS = {0xFF8AB4FF, 0xFFFF8A80, 0xFF7FD992, 0xFFFFB35C, 0xFFD3A0FF, 0xFFFFE066, 0xFFFF9BD2};
     static int accentTheme; private static int choixTheme, encreTheme;

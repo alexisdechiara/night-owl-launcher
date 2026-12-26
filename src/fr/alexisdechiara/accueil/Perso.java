@@ -31,9 +31,6 @@ final class Perso extends FrameLayout {
     /** L'onglet ouvert et le plein écran survivent à la fermeture du panneau, pas à celle de l'appli. */
     private static int onglet;
     private static boolean plein;
-    private static final String[] ONGLETS = {"Apparence", "Grande image", "Accès rapides", "Applis et rangées", "Au lit", "Services"},
-        COURTS = {"Style", "Image", "Accès", "Applis", "Au lit", "Services"},
-        DETAILS = {"Disposition, couleurs, textes", "Films, ciel, illustrations", "Boutons du haut et barre du bas", "Ordre, noms, icônes et tailles", "Éclairage, veille, horloge", "Connexions et vie privée"};
     private static final int[] ICONES = {R.drawable.ic_palette, R.drawable.ic_image, R.drawable.ic_eclair, R.drawable.ic_applis, R.drawable.ic_lune, R.drawable.ic_lien};
 
     Perso(Home h, SharedPreferences reglages) {
@@ -84,25 +81,25 @@ final class Perso extends FrameLayout {
         LinearLayout e = Ui.pile(c, false);
         e.setGravity(Gravity.CENTER_VERTICAL);
         e.setPadding(Ui.dp(c, 36), Ui.dp(c, 28), Ui.dp(c, 20), Ui.dp(c, 8));
-        TextView t = Ui.texte(c, plein ? ONGLETS[onglet] : "Personnaliser", 32, Ui.ENCRE, 0);
+        TextView t = Ui.texte(c, plein ? Mots.liste(R.array.onglets)[onglet] : Mots.de(R.string.personnaliser), 32, Ui.ENCRE, 0);
         t.setAccessibilityHeading(true);
         e.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
-        e.addView(Ui.bouton(c, "Terminé", Ui.SOLEIL, Ui.FOND, 48, 18, v -> home.quitterPerso()));
+        e.addView(Ui.bouton(c, Mots.de(R.string.termine), Ui.SOLEIL, Ui.FOND, 48, 18, v -> home.quitterPerso()));
         LinearLayout.LayoutParams reste = new LinearLayout.LayoutParams(Ui.M, 0, 1);
         if (!plein) {
             corps.addView(e);
             LinearLayout b = Ui.pile(c, false);
             b.setPadding(Ui.dp(c, 12), Ui.dp(c, 4), Ui.dp(c, 12), Ui.dp(c, 6));
-            for (int i = 0; i < ONGLETS.length; i++) b.addView(ongletCourt(i), new LinearLayout.LayoutParams(0, Ui.W, 1));
+            for (int i = 0; i < ICONES.length; i++) b.addView(ongletCourt(i), new LinearLayout.LayoutParams(0, Ui.W, 1));
             corps.addView(b);
             corps.addView(defile, reste);
         } else {
             LinearLayout g = Ui.pile(c, true);
             g.setPadding(Ui.dp(c, 20), Ui.dp(c, 28), Ui.dp(c, 28), Ui.dp(c, 28));
-            TextView n = Ui.texte(c, "Personnaliser", 32, Ui.ENCRE, 0);
+            TextView n = Ui.texte(c, Mots.de(R.string.personnaliser), 32, Ui.ENCRE, 0);
             n.setPadding(Ui.dp(c, 16), 0, 0, Ui.dp(c, 16));
             g.addView(n);
-            for (int i = 0; i < ONGLETS.length; i++) g.addView(ongletLong(i), Ui.lp(c, Ui.M, Ui.W, 0, 6));
+            for (int i = 0; i < ICONES.length; i++) g.addView(ongletLong(i), Ui.lp(c, Ui.M, Ui.W, 0, 6));
             ScrollView s = new ScrollView(c);
             s.addView(g);
             corps.addView(s, new LinearLayout.LayoutParams(Ui.dp(c, 380), Ui.M));
@@ -111,7 +108,7 @@ final class Perso extends FrameLayout {
             d.addView(e); d.addView(defile, reste);
             corps.addView(d, new LinearLayout.LayoutParams(0, Ui.M, 1));
         }
-        chevron.setContentDescription(plein ? "Revenir au panneau sur le côté" : "Ouvrir les paramètres en plein écran");
+        chevron.setContentDescription(plein ? Mots.de(R.string.panneau_cote) : Mots.de(R.string.panneau_plein));
         chevron.setBackgroundColor(Ui.CHOIX); chevron.setColorFilter(Ui.ENCRE_CHOIX);
         chevron.setRotation(plein ? 0 : 180); // il montre où va le bord du panneau
         FrameLayout.LayoutParams q = (FrameLayout.LayoutParams) chevron.getLayoutParams();
@@ -135,10 +132,10 @@ final class Perso extends FrameLayout {
         v.setPadding(0, Ui.dp(home, 5), 0, Ui.dp(home, 5));
         v.setBackground(Ui.appui(home, pris ? Ui.CHOIX : Ui.FOND, 17));
         b.addView(v, Ui.lp(home, 60, 34, 0, 6));
-        TextView t = Ui.texte(home, COURTS[i], 14, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 2);
+        TextView t = Ui.texte(home, Mots.liste(R.array.onglets_courts)[i], 14, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 2);
         t.setSingleLine();
         b.addView(t, Ui.lp(home, Ui.W, Ui.W, 0, 4));
-        choisissable(b, "Onglet " + ONGLETS[i], pris, x -> ouvrir(i));
+        choisissable(b, Mots.de(R.string.onglet, Mots.liste(R.array.onglets)[i]), pris, x -> ouvrir(i));
         return b;
     }
 
@@ -150,10 +147,10 @@ final class Perso extends FrameLayout {
         b.setBackground(Ui.appui(home, pris ? Ui.CHOIX : Ui.FOND, 24));
         b.addView(icone(i, pris), Ui.lp(home, 26, 26, 0, 0));
         LinearLayout t = Ui.pile(home, true);
-        t.addView(Ui.texte(home, ONGLETS[i], 18, pris ? Ui.ENCRE_CHOIX : Ui.ENCRE, 2));
-        t.addView(Ui.texte(home, DETAILS[i], 14, pris ? Ui.ENCRE_CHOIX : Ui.DOUX, 1));
+        t.addView(Ui.texte(home, Mots.liste(R.array.onglets)[i], 18, pris ? Ui.ENCRE_CHOIX : Ui.ENCRE, 2));
+        t.addView(Ui.texte(home, Mots.liste(R.array.onglets_details)[i], 14, pris ? Ui.ENCRE_CHOIX : Ui.DOUX, 1));
         b.addView(t, Ui.lp(home, Ui.W, Ui.W, 18, 0));
-        choisissable(b, "Onglet " + ONGLETS[i], pris, x -> ouvrir(i));
+        choisissable(b, Mots.de(R.string.onglet, Mots.liste(R.array.onglets)[i]), pris, x -> ouvrir(i));
         return b;
     }
 
@@ -200,21 +197,21 @@ final class Perso extends FrameLayout {
         for (int c : PALETTE) {
             View v = new View(home);
             v.setBackground(Ui.appui(home, c, 26));
-            choisissable(v, "Couleur " + Integer.toHexString(c & 0xFFFFFF), false, x -> { d[0].dismiss(); changer(r.edit().putInt("jour." + jour, c)); });
+            choisissable(v, Mots.de(R.string.couleur, Integer.toHexString(c & 0xFFFFFF)), false, x -> { d[0].dismiss(); changer(r.edit().putInt("jour." + jour, c)); });
             android.widget.GridLayout.LayoutParams q = new android.widget.GridLayout.LayoutParams();
             q.width = q.height = Ui.dp(home, 52); q.setMargins(Ui.dp(home, 6), Ui.dp(home, 6), Ui.dp(home, 6), Ui.dp(home, 6));
             g.addView(v, q);
         }
-        d[0] = new android.app.AlertDialog.Builder(home).setTitle("Couleur du " + new String[] {"lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"}[jour]).setView(g)
-            .setNeutralButton("Couleur d'origine", (x, w) -> changer(r.edit().remove("jour." + jour))).setNegativeButton("Annuler", null).show();
+        d[0] = new android.app.AlertDialog.Builder(home).setTitle(Mots.de(R.string.couleur_du_jour, Mots.jour(jour, false))).setView(g)
+            .setNeutralButton(Mots.de(R.string.couleur_origine), (x, w) -> changer(r.edit().remove("jour." + jour))).setNegativeButton(Mots.de(R.string.annuler), null).show();
     }
 
     // ---- Les sections, dans l'ordre des onglets
 
     private void sectionDisposition(LinearLayout p) {
         Context c = home;
-        titre(p, "Disposition");
-        String[][] d = {{"affiche", "Grande affiche"}, {"compacte", "Compacte"}, {"colonne", "Colonne"}, {"applis", "Applis d'abord"}};
+        titre(p, Mots.de(R.string.disposition));
+        String[][] d = {{"affiche", Mots.de(R.string.dispo_affiche)}, {"compacte", Mots.de(R.string.dispo_compacte)}, {"colonne", Mots.de(R.string.dispo_colonne)}, {"applis", Mots.de(R.string.dispo_applis)}};
         for (int i = 0; i < d.length; i += 2) {
             LinearLayout l = Ui.pile(c, false);
             for (int k = i; k < i + 2; k++) {
@@ -228,47 +225,47 @@ final class Perso extends FrameLayout {
 
     private void sectionGrandeImage(LinearLayout p) {
         Context c = home;
-        titre(p, "Grande image");
-        if (home.dispo().equals("applis")) p.addView(Ui.texte(c, "« Applis d'abord » n'a pas de grande image.", 16, Ui.DOUX, 1), Ui.lp(c, Ui.W, Ui.W, 0, 12));
+        titre(p, Mots.de(R.string.grande_image));
+        if (home.dispo().equals("applis")) p.addView(Ui.texte(c, Mots.de(R.string.pas_de_grande_image), 16, Ui.DOUX, 1), Ui.lp(c, Ui.W, Ui.W, 0, 12));
         String hero = r.getString("hero", "");
         String[] st = {"", "material", "carte"};
-        choix(p, "Style", new String[] {"Fondue", "Material", "Carte"}, new String[] {"hero0", "hero3", "hero1"}, Math.max(0, java.util.Arrays.asList(st).indexOf(r.getString("heroStyle", ""))), i -> r.edit().putString("heroStyle", st[i]));
+        choix(p, Mots.de(R.string.style), new String[] {Mots.de(R.string.hero_fondue), "Material", Mots.de(R.string.hero_carte)}, new String[] {"hero0", "hero3", "hero1"}, Math.max(0, java.util.Arrays.asList(st).indexOf(r.getString("heroStyle", ""))), i -> r.edit().putString("heroStyle", st[i]));
         String[] h = {"", "derniere", "fond"};
-        choix(p, "Montrer", new String[] {"Un film conseillé", "Ma dernière lecture", "Une illustration"}, new String[] {"film", "reprise", "tableau"}, Math.max(0, java.util.Arrays.asList(h).indexOf(hero)), i -> r.edit().putString("hero", h[i]));
+        choix(p, Mots.de(R.string.montrer), new String[] {Mots.de(R.string.hero_film), Mots.de(R.string.hero_derniere), Mots.de(R.string.hero_illustration)}, new String[] {"film", "reprise", "tableau"}, Math.max(0, java.util.Arrays.asList(h).indexOf(hero)), i -> r.edit().putString("hero", h[i]));
         if (hero.equals("fond")) fonds(p);
-        if (hero.isEmpty()) oui(p, "En changer chaque minute", "tourne", false);
+        if (hero.isEmpty()) oui(p, Mots.de(R.string.hero_tourne), "tourne", false);
         if (hero.equals("derniere") && !Suivi.actif(c)) {
-            p.addView(Ui.texte(c, "L'accueil connaît les films lancés d'ici. Pour ceux lancés dans les applis, il faut activer le suivi.", 16, Ui.DOUX, 1), Ui.lp(c, Ui.W, Ui.W, 0, 14));
-            p.addView(Ui.bouton(c, "Activer le suivi", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.expliquerSuivi()), Ui.lp(c, Ui.W, Ui.W, 0, 12));
+            p.addView(Ui.texte(c, Mots.de(R.string.hero_suivi), 16, Ui.DOUX, 1), Ui.lp(c, Ui.W, Ui.W, 0, 14));
+            p.addView(Ui.bouton(c, Mots.de(R.string.suivi_activer), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.expliquerSuivi()), Ui.lp(c, Ui.W, Ui.W, 0, 12));
         }
     }
 
     private void sectionLundiz(LinearLayout p) {
         Context c = home;
-        titre(p, "Soirée Lundiz");
-        oui(p, "L'afficher le lundi soir", "lundiz", false);
+        titre(p, Mots.de(R.string.lundiz_soiree));
+        oui(p, Mots.de(R.string.lundiz_afficher), "lundiz", false);
         if (r.getBoolean("lundiz", false)) {
             int[] debuts = {18, 19, 20, 21};
-            choix(p, "À partir de", new String[] {"18 h", "19 h", "20 h", "21 h"}, new String[] {"h18", "h19", "h20", "h21"}, Math.max(0, Math.min(3, r.getInt("lundizHeure", 19) - 18)), i -> r.edit().putInt("lundizHeure", debuts[i]));
+            choix(p, Mots.de(R.string.a_partir_de), new String[] {Mots.heureRonde(18), Mots.heureRonde(19), Mots.heureRonde(20), Mots.heureRonde(21)}, new String[] {"h18", "h19", "h20", "h21"}, Math.max(0, Math.min(3, r.getInt("lundizHeure", 19) - 18)), i -> r.edit().putInt("lundizHeure", debuts[i]));
         }
-        p.addView(Ui.texte(c, "Illustration", 18, Ui.ENCRE, 1), Ui.lp(c, Ui.W, Ui.W, 0, 18));
+        p.addView(Ui.texte(c, Mots.de(R.string.illustration), 18, Ui.ENCRE, 1), Ui.lp(c, Ui.W, Ui.W, 0, 18));
         int image = r.getInt("lundizImage", -1);
         List<View> w = new ArrayList<>();
-        w.add(carte(new Picto.Des(c), "Au hasard", image < 0, () -> changer(image < 0 ? r.edit().putInt("deLundi", r.getInt("deLundi", 0) + 1) : r.edit().remove("lundizImage"))));
-        for (int i = 0; i < Home.LUNDIZ.length; i++) { int k = i; w.add(vignette("lundiz_" + Home.LUNDIZ[k], Home.LUNDIZ_NOMS[k], k == image, () -> changer(r.edit().putInt("lundizImage", k)))); }
+        w.add(carte(new Picto.Des(c), Mots.de(R.string.au_hasard), image < 0, () -> changer(image < 0 ? r.edit().putInt("deLundi", r.getInt("deLundi", 0) + 1) : r.edit().remove("lundizImage"))));
+        for (int i = 0; i < Home.LUNDIZ.length; i++) { int k = i; w.add(vignette("lundiz_" + Home.LUNDIZ[k], Mots.liste(R.array.lundiz_noms)[k], k == image, () -> changer(r.edit().putInt("lundizImage", k)))); }
         grille(p, w, 3);
-        if (image < 0) aide(p, "Une différente chaque lundi. Retouche les dés pour en tirer une autre.");
-        p.addView(Ui.bouton(c, "Voir l'aperçu", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.apercuLundi()), Ui.lp(c, Ui.W, Ui.W, 0, 14));
+        if (image < 0) aide(p, Mots.de(R.string.lundiz_hasard));
+        p.addView(Ui.bouton(c, Mots.de(R.string.voir_apercu), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.apercuLundi()), Ui.lp(c, Ui.W, Ui.W, 0, 14));
     }
 
     private void sectionCouleurs(LinearLayout p) {
         Context c = home;
-        titre(p, "Couleur principale");
+        titre(p, Mots.de(R.string.couleur_principale));
         String[] ac = {"", "jour", "image"};
         String accent = r.getString("accent", "");
-        choix(p, "La couleur suit", new String[] {"Le thème", "Le jour", "La grande image"}, new String[] {"accent0", "accent1", "accent2"}, Math.max(0, java.util.Arrays.asList(ac).indexOf(accent)), i -> r.edit().putString("accent", ac[i]));
+        choix(p, Mots.de(R.string.couleur_suit), new String[] {Mots.de(R.string.suit_theme), Mots.de(R.string.suit_jour), Mots.de(R.string.suit_image)}, new String[] {"accent0", "accent1", "accent2"}, Math.max(0, java.util.Arrays.asList(ac).indexOf(accent)), i -> r.edit().putString("accent", ac[i]));
         if (accent.equals("jour")) {
-            aide(p, "Touche un jour pour changer sa couleur.");
+            aide(p, Mots.de(R.string.couleur_jour_aide));
             LinearLayout js = Ui.pile(c, false);
             int ici = (java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7;
             for (int i = 0; i < 7; i++) {
@@ -281,14 +278,14 @@ final class Perso extends FrameLayout {
                 if (i == ici) g.setStroke(Ui.dp(c, 4), Ui.ENCRE);
                 rond.setBackground(g);
                 b.addView(rond, Ui.lp(c, 44, 44, 0, 0));
-                b.addView(Ui.texte(c, Ui.JOURS[i], 15, i == ici ? Ui.ENCRE : Ui.DOUX, i == ici ? 3 : 1), Ui.lp(c, Ui.W, Ui.W, 0, 6));
-                choisissable(b, "Couleur de " + Ui.JOURS[i], i == ici, v -> couleurDuJour(k));
+                b.addView(Ui.texte(c, Mots.jour(i, true), 15, i == ici ? Ui.ENCRE : Ui.DOUX, i == ici ? 3 : 1), Ui.lp(c, Ui.W, Ui.W, 0, 6));
+                choisissable(b, Mots.de(R.string.couleur_du_jour, Mots.jour(i, false)), i == ici, v -> couleurDuJour(k));
                 js.addView(b, new LinearLayout.LayoutParams(0, Ui.W, 1));
             }
             p.addView(js, Ui.lp(c, Ui.M, Ui.W, 0, 14));
         }
 
-        titre(p, "Thème");
+        titre(p, Mots.de(R.string.theme));
         LinearLayout l = null;
         String theme = r.getString("theme", "android");
         for (int i = 0; i < Ui.THEMES.length; i++) {
@@ -303,79 +300,79 @@ final class Perso extends FrameLayout {
             g.setStroke(Ui.dp(c, pris ? 4 : 2), (int) x[6] & (pris ? -1 : 0x80FFFFFF));
             rond.setBackground(g);
             b.addView(rond, Ui.lp(c, 52, 52, 0, 0));
-            TextView n = Ui.texte(c, (String) x[1], 15, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1);
+            TextView n = Ui.texte(c, Mots.de((int) x[1]), 15, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1);
             n.setSingleLine();
             b.addView(n, Ui.lp(c, Ui.W, Ui.W, 0, 8));
-            choisissable(b, "Couleurs " + x[1], pris, v -> changer(r.edit().putString("theme", (String) x[0])));
+            choisissable(b, Mots.de(R.string.couleurs, Mots.de((int) x[1])), pris, v -> changer(r.edit().putString("theme", (String) x[0])));
             l.addView(b, new LinearLayout.LayoutParams(0, Ui.W, 1));
         }
         // La dernière ligne garde l'alignement des autres.
         for (int i = Ui.THEMES.length; i % 4 != 0; i++) l.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1));
-        choix(p, "Taille du texte", new String[] {"Normale", "Grande", "Très grande"}, new String[] {"aa0", "aa1", "aa2"}, r.getInt("texte", 0), i -> r.edit().putInt("texte", i));
+        choix(p, Mots.de(R.string.taille_texte), new String[] {Mots.de(R.string.normale), Mots.de(R.string.grande), Mots.de(R.string.tres_grande)}, new String[] {"aa0", "aa1", "aa2"}, r.getInt("texte", 0), i -> r.edit().putInt("texte", i));
     }
 
     private void sectionTextes(LinearLayout p) {
         Context c = home;
-        titre(p, "Textes à afficher");
-        oui(p, "Noms des applis", "nomsApplis", true);
-        oui(p, "Titres des films et séries", "nomsTitres", true);
-        oui(p, "Tags : genre, épisode", "tags", true);
-        oui(p, "Logo de la plateforme sur les images", "logosTitres", true);
-        oui(p, "Noms des rangées", "nomsRangees", true);
+        titre(p, Mots.de(R.string.textes_afficher));
+        oui(p, Mots.de(R.string.noms_applis), "nomsApplis", true);
+        oui(p, Mots.de(R.string.noms_titres), "nomsTitres", true);
+        oui(p, Mots.de(R.string.tags), "tags", true);
+        oui(p, Mots.de(R.string.logos_titres), "logosTitres", true);
+        oui(p, Mots.de(R.string.noms_rangees), "nomsRangees", true);
     }
 
     private void sectionLit(LinearLayout p) {
         Context c = home;
-        titre(p, "Au lit");
-        aide(p, "L'éclairage nocturne d'Android réchauffe tout l'écran, vidéos comprises. Ses horaires et sa force se règlent dans Android.");
-        p.addView(Ui.bouton(home, "Régler l'éclairage nocturne", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.reglageAndroid(android.provider.Settings.ACTION_NIGHT_DISPLAY_SETTINGS)), Ui.lp(home, Ui.W, Ui.W, 0, 12));
+        titre(p, Mots.de(R.string.au_lit));
+        aide(p, Mots.de(R.string.nocturne_aide));
+        p.addView(Ui.bouton(home, Mots.de(R.string.nocturne_regler), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.reglageAndroid(android.provider.Settings.ACTION_NIGHT_DISPLAY_SETTINGS)), Ui.lp(home, Ui.W, Ui.W, 0, 12));
         if (android.os.Build.MODEL.equals("Pixel C")) {
-        aide(p, "Sur la Pixel C, il n'agit que si « Désactiver les superpositions matérielles » est activé dans les options pour les développeurs. Android l'oublie à chaque redémarrage.");
-        p.addView(Ui.bouton(home, "Options pour les développeurs", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.reglageAndroid(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)), Ui.lp(home, Ui.W, Ui.W, 0, 12));
+        aide(p, Mots.de(R.string.pixel_c_aide));
+        p.addView(Ui.bouton(home, Mots.de(R.string.options_developpeurs), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.reglageAndroid(android.provider.Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)), Ui.lp(home, Ui.W, Ui.W, 0, 12));
         }
         int[] heures = {21, 22, 23, 0};
         int nuit = 2;
         for (int i = 0; i < 4; i++) if (heures[i] == r.getInt("nuit", 23)) nuit = i;
-        choix(p, "La nuit commence à", new String[] {"21 h", "22 h", "23 h", "Minuit"}, new String[] {"h21", "h22", "h23", "h0"}, nuit, i -> r.edit().putInt("nuit", heures[i]));
-        oui(p, "Proposer d'arrêter après un épisode, la nuit", "soiree", true);
-        bascule(p, "Demander si je regarde encore", r.getBoolean("veilleNuit", false), o -> {
+        choix(p, Mots.de(R.string.nuit_commence), new String[] {Mots.heureRonde(21), Mots.heureRonde(22), Mots.heureRonde(23), Mots.heureRonde(0)}, new String[] {"h21", "h22", "h23", "h0"}, nuit, i -> r.edit().putInt("nuit", heures[i]));
+        oui(p, Mots.de(R.string.soiree_proposer), "soiree", true);
+        bascule(p, Mots.de(R.string.encore_demander), r.getBoolean("veilleNuit", false), o -> {
             if (o && !Nuit.actif(home)) expliquerNuit();
             changer(r.edit().putBoolean("veilleNuit", o));
         });
         if (r.getBoolean("veilleNuit", false)) {
             nuitActive = Nuit.actif(home);
             int[] quand = {23, 0, 1, 2}, encore = {0, 30, 60};
-            choix(p, "Demander à", new String[] {"23 h", "Minuit", "1 h", "2 h"}, new String[] {"h23", "h0", "h1", "h2"}, rang(quand, r.getInt("nuitHeure", 0)), i -> r.edit().putInt("nuitHeure", quand[i]));
-            choix(p, "Si je réponds oui, redemander", new String[] {"Non", "30 min après", "1 h après"}, new String[] {"non", "m30", "m60"}, rang(encore, r.getInt("nuitEncore", 0)), i -> r.edit().putInt("nuitEncore", encore[i]));
-            aide(p, nuitActive ? "Sans réponse en une minute : pause et veille." : "Il manque l'autorisation d'Android pour afficher la question et éteindre l'écran.");
-            p.addView(Ui.bouton(c, nuitActive ? "Essayer maintenant" : "Donner l'autorisation", nuitActive ? Ui.SURFACE : Ui.SOLEIL, nuitActive ? Ui.ENCRE : Ui.FOND, 48, 17, v -> {
-                if (!nuitActive) expliquerNuit(); else if (!Nuit.essayer()) home.dire("Le service démarre, réessaie dans un instant.");
+            choix(p, Mots.de(R.string.demander_a), new String[] {Mots.heureRonde(23), Mots.heureRonde(0), Mots.heureRonde(1), Mots.heureRonde(2)}, new String[] {"h23", "h0", "h1", "h2"}, rang(quand, r.getInt("nuitHeure", 0)), i -> r.edit().putInt("nuitHeure", quand[i]));
+            choix(p, Mots.de(R.string.redemander), new String[] {Mots.de(R.string.non), Mots.de(R.string.apres, Mots.duree(30)), Mots.de(R.string.apres, Mots.duree(60))}, new String[] {"non", "m30", "m60"}, rang(encore, r.getInt("nuitEncore", 0)), i -> r.edit().putInt("nuitEncore", encore[i]));
+            aide(p, nuitActive ? Mots.de(R.string.encore_aide) : Mots.de(R.string.encore_autorisation));
+            p.addView(Ui.bouton(c, nuitActive ? Mots.de(R.string.essayer) : Mots.de(R.string.donner_autorisation), nuitActive ? Ui.SURFACE : Ui.SOLEIL, nuitActive ? Ui.ENCRE : Ui.FOND, 48, 17, v -> {
+                if (!nuitActive) expliquerNuit(); else if (!Nuit.essayer()) home.dire(Mots.de(R.string.service_demarre));
             }), Ui.lp(c, Ui.W, Ui.W, 0, 12));
         }
-        oui(p, "Garder l'accueil en paysage, même allongé", "paysage", false);
+        oui(p, Mots.de(R.string.paysage_garder), "paysage", false);
     }
 
     private void sectionFilms(LinearLayout p) {
         Context c = home;
-        titre(p, "Films et séries");
-        choix(p, "Toucher un film", new String[] {"Voir la fiche", "Le lancer"}, new String[] {"fiche", "lancer"}, r.getBoolean("direct", false) ? 1 : 0, i -> r.edit().putBoolean("direct", i == 1));
-        choix(p, "Format", new String[] {"Paysage", "Affiche"}, new String[] {"paysage", "portrait"}, r.getString("format", "").equals("affiche") ? 1 : 0, i -> r.edit().putString("format", i == 1 ? "affiche" : "paysage"));
-        choix(p, "Taille", new String[] {"Petite", "Moyenne", "Grande"}, new String[] {"carte0", "carte1", "carte2"}, r.getInt("carte", 1), i -> r.edit().putInt("carte", i));
+        titre(p, Mots.de(R.string.films_series));
+        choix(p, Mots.de(R.string.toucher_film), new String[] {Mots.de(R.string.voir_fiche), Mots.de(R.string.le_lancer)}, new String[] {"fiche", "lancer"}, r.getBoolean("direct", false) ? 1 : 0, i -> r.edit().putBoolean("direct", i == 1));
+        choix(p, Mots.de(R.string.format), new String[] {Mots.de(R.string.paysage), Mots.de(R.string.affiche)}, new String[] {"paysage", "portrait"}, r.getString("format", "").equals("affiche") ? 1 : 0, i -> r.edit().putString("format", i == 1 ? "affiche" : "paysage"));
+        choix(p, Mots.de(R.string.taille), new String[] {Mots.de(R.string.petite), Mots.de(R.string.moyenne), Mots.de(R.string.grande)}, new String[] {"carte0", "carte1", "carte2"}, r.getInt("carte", 1), i -> r.edit().putInt("carte", i));
     }
 
     private void sectionApplis(LinearLayout p) {
         Context c = home;
-        titre(p, "Applis de streaming");
+        titre(p, Mots.de(R.string.applis_streaming));
         boolean colonne = home.dispo().equals("colonne");
-        if (!colonne) choix(p, "Taille des applis", new String[] {"Adaptée à la largeur", "Taille fixe"}, new String[] {"largeur0", "largeur1"}, r.getBoolean("tuileLargeur", true) ? 0 : 1, i -> r.edit().putBoolean("tuileLargeur", i == 0));
+        if (!colonne) choix(p, Mots.de(R.string.taille_applis), new String[] {Mots.de(R.string.taille_adaptee), Mots.de(R.string.taille_fixe)}, new String[] {"largeur0", "largeur1"}, r.getBoolean("tuileLargeur", true) ? 0 : 1, i -> r.edit().putBoolean("tuileLargeur", i == 0));
         if (colonne || !r.getBoolean("tuileLargeur", true))
-            choix(p, colonne ? "Taille des applis" : "Taille choisie", new String[] {"Petite", "Moyenne", "Grande", "Très grande"}, new String[] {"tuile0", "tuile1", "tuile2", "tuile3"}, r.getInt("tuile", 1), i -> r.edit().putInt("tuile", i));
-        choix(p, "Forme des logos", new String[] {"Arrondis", "Ronds", "Carrés"}, new String[] {"forme0", "forme1", "forme2"}, r.getInt("forme", 0), i -> r.edit().putInt("forme", i));
+            choix(p, colonne ? Mots.de(R.string.taille_applis) : Mots.de(R.string.taille_choisie), new String[] {Mots.de(R.string.petite), Mots.de(R.string.moyenne), Mots.de(R.string.grande), Mots.de(R.string.tres_grande)}, new String[] {"tuile0", "tuile1", "tuile2", "tuile3"}, r.getInt("tuile", 1), i -> r.edit().putInt("tuile", i));
+        choix(p, Mots.de(R.string.forme_logos), new String[] {Mots.de(R.string.arrondis), Mots.de(R.string.ronds), Mots.de(R.string.carres)}, new String[] {"forme0", "forme1", "forme2"}, r.getInt("forme", 0), i -> r.edit().putInt("forme", i));
         packs(p);
         List<String> cles = new ArrayList<>(), noms = new ArrayList<>();
         for (Plat x : home.plateformes()) { cles.add(x.cle); noms.add(home.nom(x)); }
-        aide(p, "Touche un nom pour changer le nom ou l'icône.");
-        liste(p, cles, noms, "ordre", k -> home.habiller(Plat.de(k).installe(c), Plat.de(k).nom), Collections.emptySet(), "Retirer", k -> home.retirer(Plat.de(k), () -> { home.rebatir(); remplir(); }));
+        aide(p, Mots.de(R.string.applis_aide));
+        liste(p, cles, noms, "ordre", k -> home.habiller(Plat.de(k).installe(c), Plat.de(k).nom), Collections.emptySet(), Mots.de(R.string.retirer), k -> home.retirer(Plat.de(k), () -> { home.rebatir(); remplir(); }));
         plateformes(p);
     }
 
@@ -383,14 +380,14 @@ final class Perso extends FrameLayout {
     private void packs(LinearLayout p) {
         java.util.Map<String, String> m = Pack.installes(home);
         m.keySet().removeAll(r.getStringSet("discretes", Collections.emptySet()));
-        p.addView(Ui.texte(home, "Pack d'icônes", 18, Ui.ENCRE, 1), Ui.lp(home, Ui.W, Ui.W, 0, 18));
-        if (m.isEmpty()) { aide(p, "Aucun pack installé. Installe un pack compatible Nova ou ADW depuis ton magasin d'applis, il apparaîtra ici."); return; }
+        p.addView(Ui.texte(home, Mots.de(R.string.pack), 18, Ui.ENCRE, 1), Ui.lp(home, Ui.W, Ui.W, 0, 18));
+        if (m.isEmpty()) { aide(p, Mots.de(R.string.pack_aucun)); return; }
         String pris = Pack.choisi(r);
         LinearLayout l = Ui.pile(home, true);
-        ligne(l, "Icônes d'origine", pris.isEmpty(), "");
+        ligne(l, Mots.de(R.string.icones_origine), pris.isEmpty(), "");
         m.forEach((s, n) -> ligne(l, n, s.equals(pris), s));
         p.addView(l, Ui.lp(home, Ui.M, Ui.W, 0, 10));
-        aide(p, "Une appli que le pack ne connaît pas garde son icône. Une icône choisie à la main passe toujours avant.");
+        aide(p, Mots.de(R.string.pack_aide));
     }
 
     private void ligne(LinearLayout l, String nom, boolean pris, String pack) {
@@ -405,18 +402,18 @@ final class Perso extends FrameLayout {
             b.addView(v, Ui.lp(home, 40, 40, 0, 0));
         }
         b.addView(Ui.texte(home, nom, 17, pris ? Ui.ENCRE_CHOIX : Ui.ENCRE, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, pack.isEmpty() ? 0 : 14, 0));
-        choisissable(b, "Pack d'icônes : " + nom, pris, v -> { changer(r.edit().putString("packIcones", pack)); home.iconesChangees(); home.suivrePack(); });
+        choisissable(b, Mots.de(R.string.pack_nom, nom), pris, v -> { changer(r.edit().putString("packIcones", pack)); home.iconesChangees(); home.suivrePack(); });
         l.addView(b, Ui.lp(home, Ui.M, Ui.W, 0, l.getChildCount() == 0 ? 0 : 8));
     }
 
     private void sectionRangees(LinearLayout p) {
         Context c = home;
-        titre(p, "Rangées");
+        titre(p, Mots.de(R.string.rangees));
         LinkedHashMap<String, String> m = home.nomsRangees();
         List<String> cles = new ArrayList<>(m.keySet()), noms = new ArrayList<>(m.values());
-        aide(p, "Touche un nom pour le changer.");
+        aide(p, Mots.de(R.string.rangees_aide));
         Set<String> sans = new HashSet<>(r.getStringSet("rangeesMasquees", Collections.emptySet()));
-        liste(p, cles, noms, "ordreRangees", k -> renommer(k, m.get(k)), sans, "Masquer", k -> {
+        liste(p, cles, noms, "ordreRangees", k -> renommer(k, m.get(k)), sans, Mots.de(R.string.masquer), k -> {
             if (!sans.remove(k)) sans.add(k);
             changer(r.edit().putStringSet("rangeesMasquees", sans));
         });
@@ -424,45 +421,45 @@ final class Perso extends FrameLayout {
 
     private void sectionHaut(LinearLayout p) {
         Context c = home;
-        titre(p, "En haut de l'écran");
-        oui(p, "Heure", "heure", true);
-        oui(p, "Batterie", "batterie", true);
-        oui(p, "Date", "date", true);
+        titre(p, Mots.de(R.string.haut_ecran));
+        oui(p, Mots.de(R.string.heure), "heure", true);
+        oui(p, Mots.de(R.string.batterie), "batterie", true);
+        oui(p, Mots.de(R.string.date), "date", true);
     }
 
     private void sectionBas(LinearLayout p) {
         Context c = home;
-        titre(p, "En bas de l'écran");
-        oui(p, "Barre des applis épinglées", "ronds.visibles", true);
+        titre(p, Mots.de(R.string.bas_ecran));
+        oui(p, Mots.de(R.string.barre_montrer), "ronds.visibles", true);
         if (r.getBoolean("ronds.visibles", true)) {
             epingles(p);
-            choix(p, "Taille", new String[] {"Petite", "Android", "Grande"}, new String[] {"dock0", "dock1", "dock2"}, r.getInt("dock", 1), i -> r.edit().putInt("dock", i));
-            oui(p, "La cacher en descendant dans les films", "dockAuto", false);
-            oui(p, "Y mettre les accès rapides", "outilsBas", false);
+            choix(p, Mots.de(R.string.taille), new String[] {Mots.de(R.string.petite), "Android", Mots.de(R.string.grande)}, new String[] {"dock0", "dock1", "dock2"}, r.getInt("dock", 1), i -> r.edit().putInt("dock", i));
+            oui(p, Mots.de(R.string.barre_cacher), "dockAuto", false);
+            oui(p, Mots.de(R.string.barre_acces), "outilsBas", false);
         }
     }
 
     private void sectionHeure(LinearLayout p) {
         Context c = home;
-        titre(p, "Horloge");
-        oui(p, "Météo", "meteo", true);
-        if (r.getBoolean("meteo", true)) p.addView(Ui.bouton(c, "Ville : " + r.getString("ville", "Paris"), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> ville()), Ui.lp(c, Ui.W, Ui.W, 0, 12));
+        titre(p, Mots.de(R.string.horloge));
+        oui(p, Mots.de(R.string.meteo), "meteo", true);
+        if (r.getBoolean("meteo", true)) p.addView(Ui.bouton(c, Mots.de(R.string.ville, r.getString("ville", "Paris")), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> ville()), Ui.lp(c, Ui.W, Ui.W, 0, 12));
     }
 
     private void sectionVie(LinearLayout p) {
         Context c = home;
-        titre(p, "Accueil et vie privée");
+        titre(p, Mots.de(R.string.accueil_vie_privee));
         boolean defaut = home.parDefaut();
-        service(p, null, "Accueil par défaut", defaut ? "Cette appli est ton accueil" : "Android ouvre encore l'ancien accueil", defaut ? "Changer" : "Définir", false, v -> home.choisirAccueil());
-        service(p, null, "Historique et liste", "« Reprendre », « Ma liste » et titres exclus", "Effacer", false, v -> home.effacerTout());
-        if (home.aDesDiscretes()) service(p, null, "Applis discrètes", "Demande le code de la tablette", "Ouvrir", false, v -> home.applisDiscretes());
-        aide(p, "Titres : OmniCatalogs, Streaming Catalogs, Cinemeta et Wikidata. Météo : Open-Meteo. Logos cherchés : App Store.");
+        service(p, null, Mots.de(R.string.accueil_defaut), defaut ? Mots.de(R.string.accueil_defaut_oui) : Mots.de(R.string.accueil_defaut_non), defaut ? Mots.de(R.string.changer) : Mots.de(R.string.definir), false, v -> home.choisirAccueil());
+        service(p, null, Mots.de(R.string.historique), Mots.de(R.string.historique_detail), Mots.de(R.string.effacer), false, v -> home.effacerTout());
+        if (home.aDesDiscretes()) service(p, null, Mots.de(R.string.applis_discretes), Mots.de(R.string.discretes_detail), Mots.de(R.string.ouvrir), false, v -> home.applisDiscretes());
+        aide(p, Mots.de(R.string.sources));
 
-        p.addView(Ui.bouton(c, "Revenir à l'accueil d'origine", Ui.SURFACE, Ui.ENCRE, 52, 18, v ->
-            new android.app.AlertDialog.Builder(c).setTitle("Revenir à l'accueil d'origine ?")
-                .setMessage("Tous les choix de ce panneau et les applis de la barre du bas reprennent leur valeur de départ. Ton historique et ta liste restent.")
-                .setPositiveButton("Revenir", (dialogue, bouton) -> { SharedPreferences.Editor x = r.edit(); for (String k : CLES) x.remove(k); changer(x); home.iconesChangees(); home.suivrePack(); })
-                .setNegativeButton("Annuler", null).show()), Ui.lp(c, Ui.W, Ui.W, 0, 28));
+        p.addView(Ui.bouton(c, Mots.de(R.string.reinitialiser), Ui.SURFACE, Ui.ENCRE, 52, 18, v ->
+            new android.app.AlertDialog.Builder(c).setTitle(Mots.de(R.string.reinitialiser_question))
+                .setMessage(Mots.de(R.string.reinitialiser_texte))
+                .setPositiveButton(Mots.de(R.string.revenir), (dialogue, bouton) -> { SharedPreferences.Editor x = r.edit(); for (String k : CLES) x.remove(k); changer(x); home.iconesChangees(); home.suivrePack(); })
+                .setNegativeButton(Mots.de(R.string.annuler), null).show()), Ui.lp(c, Ui.W, Ui.W, 0, 28));
         p.getChildAt(p.getChildCount() - 1).setTag("titre");
     }
 
@@ -470,10 +467,10 @@ final class Perso extends FrameLayout {
     private static int rang(int[] l, int v) { for (int i = 0; i < l.length; i++) if (l[i] == v) return i; return 0; }
 
     private void expliquerNuit() {
-        new android.app.AlertDialog.Builder(home).setTitle("Autoriser la veille de nuit")
-            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : veille de nuit », puis active-la. Android l'annonce comme un accès large. L'accueil s'en sert seulement pour afficher la question par-dessus la vidéo et éteindre l'écran. Il ne demande pas à lire l'écran.")
-            .setPositiveButton("Ouvrir le réglage", (d, w) -> home.startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)))
-            .setNegativeButton("Annuler", null).show();
+        new android.app.AlertDialog.Builder(home).setTitle(Mots.de(R.string.encore_autoriser))
+            .setMessage(Mots.de(R.string.encore_autoriser_texte, Mots.de(R.string.nuit)))
+            .setPositiveButton(Mots.de(R.string.ouvrir_reglage), (d, w) -> home.startActivity(new android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)))
+            .setNegativeButton(Mots.de(R.string.annuler), null).show();
     }
 
     /** Au retour des réglages d'Android, l'état du suivi a pu changer. */
@@ -489,21 +486,20 @@ final class Perso extends FrameLayout {
     private void services(LinearLayout p) {
         Context c = home;
         Catalogue k = Catalogue.de(c);
-        titre(p, "Services et connexions");
-        aide(p, "Touche un service pour l'ouvrir et t'y connecter. Android cache les comptes des autres applis : touche « Compte » pour noter où tu en es.");
-        java.text.DateFormat h = new java.text.SimpleDateFormat("EEEE HH:mm", java.util.Locale.FRANCE);
+        titre(p, Mots.de(R.string.services_connexions));
+        aide(p, Mots.de(R.string.services_aide));
         suivi = Suivi.actif(c);
-        service(p, null, "Catalogues des films", actualise ? "Actualisation en cours" : k.date() == 0 ? "Jamais reçus" : "Reçus " + h.format(new java.util.Date(k.date())), "Actualiser", false, v -> {
+        service(p, null, Mots.de(R.string.catalogues), actualise ? Mots.de(R.string.catalogues_en_cours) : k.date() == 0 ? Mots.de(R.string.catalogues_jamais) : Mots.de(R.string.catalogues_recus, Mots.jourEtHeure(k.date())), Mots.de(R.string.actualiser), false, v -> {
             if (actualise) return;
             actualise = true; remplir();
             k.forcer(bien -> {
                 actualise = false;
                 if (!isAttachedToWindow()) return;
-                home.dire(bien ? "Catalogues à jour." : "Catalogues injoignables. Vérifie le Wi-Fi.");
+                home.dire(bien ? Mots.de(R.string.catalogues_a_jour) : Mots.de(R.string.catalogues_injoignables));
                 home.rebatir(); remplir();
             });
         });
-        service(p, null, "Suivi des lectures", suivi ? "Voit le titre en cours dans tes applis" : "Ne voit que les films lancés d'ici", suivi ? "Activé" : "Activer", suivi, v -> home.expliquerSuivi());
+        service(p, null, Mots.de(R.string.suivi_lectures), suivi ? Mots.de(R.string.suivi_oui) : Mots.de(R.string.suivi_non), suivi ? Mots.de(R.string.active) : Mots.de(R.string.activer), suivi, v -> home.expliquerSuivi());
         List<Plat> absentes = new ArrayList<>(), ici = home.plateformes();
         Set<String> retirees = Plat.retirees(r);
         for (Plat x : home.ordre()) {
@@ -511,17 +507,18 @@ final class Perso extends FrameLayout {
             if (!ici.contains(x)) continue;
             int n = k.de(x).size(), d = 0;
             for (Titre t : k.de(x)) if (!t.lien.isEmpty()) d++;
-            String s = x.catalogue == null ? "Installée, ouverture simple"
-                : k.echecs.contains(x.cle) ? "Installée, catalogue injoignable"
-                : n == 0 ? "Installée, catalogue pas encore reçu"
-                : "Installée, " + n + " titres" + (d > 0 ? ", " + d + " avec lien direct" : "");
+            String s = x.catalogue == null ? Mots.de(R.string.installee_simple)
+                : k.echecs.contains(x.cle) ? Mots.de(R.string.installee_injoignable)
+                : n == 0 ? Mots.de(R.string.installee_attente)
+                : d == 0 ? Mots.nombre(R.plurals.installee_titres, n, n)
+                : Mots.de(R.string.avec_lien, Mots.nombre(R.plurals.installee_titres, n, n), d);
             boolean ok = r.getBoolean("compte." + x.cle, false);
-            service(p, x, home.nom(x), s, ok ? "Connecté" : "Compte ?", ok, v -> changer(r.edit().putBoolean("compte." + x.cle, !ok)));
+            service(p, x, home.nom(x), s, ok ? Mots.de(R.string.connecte) : Mots.de(R.string.compte_question), ok, v -> changer(r.edit().putBoolean("compte." + x.cle, !ok)));
         }
         if (absentes.isEmpty()) return;
-        titre(p, "Autres services à installer");
-        aide(p, "« Installer » ouvre la fiche dans ton magasin d'applis. Une fois installée, l'appli arrive toute seule sur l'accueil.");
-        for (Plat x : absentes) service(p, x, x.nom, idee(x) + (x.catalogue == null ? ", sans recommandations" : ", avec recommandations"), "Installer", false, v -> home.magasin(x.paquets[0]));
+        titre(p, Mots.de(R.string.services_autres));
+        aide(p, Mots.de(R.string.services_autres_aide));
+        for (Plat x : absentes) service(p, x, x.nom, Mots.de(x.catalogue == null ? R.string.sans_recommandations : R.string.avec_recommandations, idee(x)), Mots.de(R.string.installer), false, v -> home.magasin(x.paquets[0]));
     }
 
     private void service(LinearLayout p, Plat x, String nom, String etat, String bouton, boolean ok, View.OnClickListener l) {
@@ -529,7 +526,7 @@ final class Perso extends FrameLayout {
         e.setGravity(Gravity.CENTER_VERTICAL);
         if (x != null) {
             e.addView(home.carre(x, 48, 11));
-            if (x.installe(home) != null) { e.setClickable(true); e.setFocusable(true); e.setContentDescription("Ouvrir " + nom + ", " + etat); e.setOnClickListener(v -> x.ouvrir(home, null)); }
+            if (x.installe(home) != null) { e.setClickable(true); e.setFocusable(true); e.setContentDescription(Mots.de(R.string.ouvrir_nom, nom, etat)); e.setOnClickListener(v -> x.ouvrir(home, null)); }
         }
         LinearLayout t = Ui.pile(home, true);
         t.setPadding(x == null ? 0 : Ui.dp(home, 14), 0, Ui.dp(home, 12), 0);
@@ -579,13 +576,13 @@ final class Perso extends FrameLayout {
         FrameLayout f = new FrameLayout(home);
         f.setPadding(Ui.dp(home, 20), Ui.dp(home, 8), Ui.dp(home, 20), 0);
         f.addView(e);
-        new android.app.AlertDialog.Builder(home).setTitle("Nom de la rangée").setView(f)
-            .setPositiveButton("Enregistrer", (d, w) -> {
+        new android.app.AlertDialog.Builder(home).setTitle(Mots.de(R.string.rangee_nom)).setView(f)
+            .setPositiveButton(Mots.de(R.string.enregistrer), (d, w) -> {
                 String s = e.getText().toString().trim();
                 changer(s.isEmpty() ? r.edit().remove("rangee." + cle) : r.edit().putString("rangee." + cle, s));
             })
-            .setNeutralButton("Nom d'origine", (d, w) -> changer(r.edit().remove("rangee." + cle)))
-            .setNegativeButton("Annuler", null).show();
+            .setNeutralButton(Mots.de(R.string.nom_origine), (d, w) -> changer(r.edit().remove("rangee." + cle)))
+            .setNegativeButton(Mots.de(R.string.annuler), null).show();
     }
 
     private static void choisissable(View v, String nom, boolean pris, View.OnClickListener l) {
@@ -618,19 +615,19 @@ final class Perso extends FrameLayout {
         }
         b.addView(v, Ui.lp(home, Ui.M, plein ? 130 : large() < 600 ? 72 : 84, 0, 0));
         b.addView(Ui.texte(home, nom, 16, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, 0, 8));
-        choisissable(b, "Illustration " + nom, pris, x -> choisir.run());
+        choisissable(b, Mots.de(R.string.illustration_nom, nom), pris, x -> choisir.run());
         return b;
     }
 
     /** Les accès rapides : ceux du haut se rangent en les faisant glisser, ceux d'en dessous s'ajoutent. */
     private void acces(LinearLayout p) {
         List<String> pris = home.accesChoisis();
-        titre(p, "Accès rapides affichés");
-        aide(p, "Maintiens un bouton puis fais-le glisser pour le ranger. Touche-le pour le retirer.");
+        titre(p, Mots.de(R.string.acces_affiches));
+        aide(p, Mots.de(R.string.acces_aide));
         android.widget.GridLayout haut = boutons(p);
         for (String c : pris) {
             View b = acces(haut, c, true, () -> {
-                if (c.equals("regler")) { home.dire("Ce bouton reste, il ouvre ces paramètres."); return; }
+                if (c.equals("regler")) { home.dire(Mots.de(R.string.acces_reste)); return; }
                 List<String> l = new ArrayList<>(pris); l.remove(c);
                 changer(r.edit().putString("acces", String.join(",", l)));
             });
@@ -643,7 +640,7 @@ final class Perso extends FrameLayout {
             });
         }
         if (pris.size() == Home.ACCES.length) return;
-        titre(p, "À ajouter");
+        titre(p, Mots.de(R.string.a_ajouter));
         android.widget.GridLayout bas = boutons(p);
         for (String c : Home.ACCES) if (!pris.contains(c)) acces(bas, c, false, () -> {
             List<String> l = new ArrayList<>(pris); l.add(Math.max(0, l.indexOf("regler")), c);
@@ -682,7 +679,7 @@ final class Perso extends FrameLayout {
         TextView t = Ui.texte(home, nom, 14, Ui.ENCRE, 1);
         t.setGravity(Gravity.CENTER); t.setMaxLines(2); t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         b.addView(t, Ui.lp(home, Ui.W, 38, 0, 6));
-        choisissable(b, (pris ? "Retirer " : "Ajouter ") + nom, false, x -> toucher.run());
+        choisissable(b, Mots.de(pris ? R.string.retirer : R.string.ajouter) + " " + nom, false, x -> toucher.run());
         android.widget.GridLayout.LayoutParams q = new android.widget.GridLayout.LayoutParams(android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED), android.widget.GridLayout.spec(android.widget.GridLayout.UNDEFINED, 1f));
         q.width = 0;
         g.addView(b, q);
@@ -703,27 +700,35 @@ final class Perso extends FrameLayout {
         for (Plat x : home.ordre()) { String s = x.installe(home); if (s != null && Site.est(s)) libres.put(s, home.nom(x)); }
         libres.keySet().removeAll(prises);
         LinearLayout deux = Ui.pile(home, false);
-        deux.addView(Ui.bouton(home, toutesPlateformes ? "Fermer la liste" : "Ajouter une plateforme", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutesPlateformes = !toutesPlateformes; remplir(); }));
-        deux.addView(Ui.bouton(home, "Ajouter une web app", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.ajouterSite()), Ui.lp(home, Ui.W, Ui.W, 12, 0));
+        deux.addView(Ui.bouton(home, toutesPlateformes ? Mots.de(R.string.liste_fermer) : Mots.de(R.string.plateforme_ajouter), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutesPlateformes = !toutesPlateformes; remplir(); }));
+        deux.addView(Ui.bouton(home, Mots.de(R.string.web_ajouter), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.ajouterSite()), Ui.lp(home, Ui.W, Ui.W, 12, 0));
         p.addView(deux, Ui.lp(home, Ui.W, Ui.W, 0, 12));
         if (!toutesPlateformes) return;
-        aide(p, "Une appli ajoutée ici s'ouvre d'un toucher. Si elle ne fait pas partie des catalogues, elle n'aura ni tendances, ni recommandations, ni « Reprendre ».");
+        aide(p, Mots.de(R.string.plateforme_aide));
         android.widget.GridLayout t = boutons(p);
-        libres.forEach((s, n) -> bouton(t, image(s), n, false, false, () -> { home.ajouterPlateforme(s); home.dire(n + " est sur l'accueil."); home.rebatir(); remplir(); }));
+        libres.forEach((s, n) -> bouton(t, image(s), n, false, false, () -> { home.ajouterPlateforme(s); home.dire(Mots.de(R.string.sur_accueil, n)); home.rebatir(); remplir(); }));
     }
 
-    private static final String[] IDEES = {
-        "arte", "Gratuit, films et documentaires", "m6", "Gratuit avec un compte, direct et replay", "pluto", "Gratuit avec publicités",
-        "kick", "Gratuit, directs de streamers", "plex", "Gratuit avec publicités, et tes propres vidéos", "jellyfin", "Gratuit, tes propres vidéos depuis ton serveur",
-        "rakuten", "Location, et des films gratuits", "apple", "Abonnement", "paramount", "Abonnement", "mubi", "Abonnement, cinéma d'auteur"};
-
-    private static String idee(Plat x) { for (int i = 0; i < IDEES.length; i += 2) if (IDEES[i].equals(x.cle)) return IDEES[i + 1]; return "Pas installée"; }
+    private static String idee(Plat x) {
+        switch (x.cle) {
+            case "arte": return Mots.de(R.string.idee_arte);
+            case "m6": return Mots.de(R.string.idee_m6);
+            case "pluto": return Mots.de(R.string.idee_pluto);
+            case "kick": return Mots.de(R.string.idee_kick);
+            case "plex": return Mots.de(R.string.idee_plex);
+            case "jellyfin": return Mots.de(R.string.idee_jellyfin);
+            case "rakuten": return Mots.de(R.string.idee_rakuten);
+            case "mubi": return Mots.de(R.string.idee_mubi);
+            case "apple": case "paramount": return Mots.de(R.string.idee_abonnement);
+            default: return Mots.de(R.string.pas_installee);
+        }
+    }
 
     private void epingles(LinearLayout p) {
         java.util.Map<String, String> noms = home.applis();
         List<String> pris = home.listeRonds();
-        p.addView(Ui.texte(home, "Applis épinglées", 18, Ui.ENCRE, 1), Ui.lp(home, Ui.W, Ui.W, 0, 18));
-        aide(p, "Maintiens une appli puis fais-la glisser pour la ranger. Touche-la pour la retirer.");
+        p.addView(Ui.texte(home, Mots.de(R.string.applis_epinglees), 18, Ui.ENCRE, 1), Ui.lp(home, Ui.W, Ui.W, 0, 18));
+        aide(p, Mots.de(R.string.epingles_aide));
         android.widget.GridLayout g = boutons(p);
         for (String s : pris) if (noms.containsKey(s)) {
             View b = bouton(g, image(s), noms.get(s), true, false, () -> { List<String> l = new ArrayList<>(pris); l.remove(s); changer(r.edit().putString("ronds", String.join(",", l))); });
@@ -735,13 +740,13 @@ final class Perso extends FrameLayout {
                 return home.glisser().prendre(b, q);
             });
         }
-        p.addView(Ui.bouton(home, toutesApplis ? "Fermer la liste" : "Ajouter des applis", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutesApplis = !toutesApplis; remplir(); }), Ui.lp(home, Ui.W, Ui.W, 0, 12));
+        p.addView(Ui.bouton(home, toutesApplis ? Mots.de(R.string.liste_fermer) : Mots.de(R.string.applis_ajouter), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutesApplis = !toutesApplis; remplir(); }), Ui.lp(home, Ui.W, Ui.W, 0, 12));
         if (toutesApplis) {
             android.widget.GridLayout t = boutons(p);
             noms.forEach((s, n) -> { if (!pris.contains(s)) bouton(t, image(s), n, false, false, () -> { List<String> l = new ArrayList<>(pris); l.add(s); changer(r.edit().putString("ronds", String.join(",", l))); }); });
         }
-        aide(p, "Dans les autres applis, c'est la barre d'Android qui s'affiche. Elle a sa propre liste, qu'Android réserve à son accueil.");
-        if (home.natif()) p.addView(Ui.bouton(home, "Régler la barre d'Android", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.barreNative()), Ui.lp(home, Ui.W, Ui.W, 0, 12));
+        aide(p, Mots.de(R.string.barre_android_aide));
+        if (home.natif()) p.addView(Ui.bouton(home, Mots.de(R.string.barre_android), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.barreNative()), Ui.lp(home, Ui.W, Ui.W, 0, 12));
     }
 
     private ImageView image(String s) {
@@ -796,20 +801,20 @@ final class Perso extends FrameLayout {
         String s = r.getString("fondImage", "");
         List<View> t0 = new ArrayList<>();
         Ciel ciel = new Ciel(home);
-        t0.add(carte(ciel, "Le ciel", s.isEmpty(), () -> changer(r.edit().putString("fondImage", ""))));
-        t0.add(carte(new Picto.Des(home), "Au hasard", s.equals("jour"), () -> changer(s.equals("jour") ? r.edit().putInt("de", r.getInt("de", 0) + 1) : r.edit().putString("fondImage", "jour"))));
+        t0.add(carte(ciel, Mots.de(R.string.le_ciel), s.isEmpty(), () -> changer(r.edit().putString("fondImage", ""))));
+        t0.add(carte(new Picto.Des(home), Mots.de(R.string.au_hasard), s.equals("jour"), () -> changer(s.equals("jour") ? r.edit().putInt("de", r.getInt("de", 0) + 1) : r.edit().putString("fondImage", "jour"))));
         grille(p, t0, 3);
-        if (s.equals("jour")) aide(p, "Une illustration différente chaque jour. Retouche les dés pour en tirer une autre.");
-        String[] themes = {"Bord de mer", "Villes", "Nature", "Espace", "Rêves"};
+        if (s.equals("jour")) aide(p, Mots.de(R.string.fond_hasard));
+        String[] themes = Mots.liste(R.array.fonds_themes);
         for (int t = 0; t < themes.length; t++) {
             p.addView(Ui.texte(home, themes[t], 18, Ui.ENCRE, 1), Ui.lp(home, Ui.W, Ui.W, 0, 18));
             List<View> l = new ArrayList<>();
-            for (int i = 3 * t; i < 3 * t + 3; i++) { String k = Home.FONDS_CLES[i]; l.add(vignette("fond_" + k, Home.FONDS_NOMS[i], k.equals(s), () -> changer(r.edit().putString("fondImage", k)))); }
+            for (int i = 3 * t; i < 3 * t + 3; i++) { String k = Home.FONDS_CLES[i]; l.add(vignette("fond_" + k, Mots.liste(R.array.fonds_noms)[i], k.equals(s), () -> changer(r.edit().putString("fondImage", k)))); }
             grille(p, l, 3);
         }
         String m = r.getString("fondMoment", "");
-        if (!s.isEmpty()) choix(p, "Lumière", new String[] {"Selon le soleil", "Jour", "Nuit"}, new String[] {"soleillune", "soleil", "lune"}, m.equals("jour") ? 1 : m.equals("nuit") ? 2 : 0, i -> r.edit().putString("fondMoment", i == 0 ? "" : i == 1 ? "jour" : "nuit"));
-        oui(p, "Animer les illustrations", "fondAnime", true);
+        if (!s.isEmpty()) choix(p, Mots.de(R.string.lumiere), new String[] {Mots.de(R.string.selon_soleil), Mots.de(R.string.jour), Mots.de(R.string.nuit_moment)}, new String[] {"soleillune", "soleil", "lune"}, m.equals("jour") ? 1 : m.equals("nuit") ? 2 : 0, i -> r.edit().putString("fondMoment", i == 0 ? "" : i == 1 ? "jour" : "nuit"));
+        oui(p, Mots.de(R.string.fond_anime), "fondAnime", true);
     }
 
     private View disposition(String cle, String nom) {
@@ -817,7 +822,7 @@ final class Perso extends FrameLayout {
         LinearLayout b = Ui.pile(home, true);
         b.addView(new Croquis(home, cle, pris), Ui.lp(home, Ui.M, 116, 0, 0));
         b.addView(Ui.texte(home, nom, 17, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, 0, 8));
-        choisissable(b, "Disposition " + nom, pris, v -> changer(r.edit().putString("dispo", cle)));
+        choisissable(b, Mots.de(R.string.disposition_nom, nom), pris, v -> changer(r.edit().putString("dispo", cle)));
         return b;
     }
 
@@ -871,27 +876,27 @@ final class Perso extends FrameLayout {
 
     private void ville() {
         android.widget.EditText e = new android.widget.EditText(home);
-        e.setSingleLine(); e.setHint("Nom de la ville"); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        e.setSingleLine(); e.setHint(Mots.de(R.string.ville_nom)); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         FrameLayout f = new FrameLayout(home);
         f.setPadding(Ui.dp(home, 20), Ui.dp(home, 8), Ui.dp(home, 20), 0);
         f.addView(e);
-        new android.app.AlertDialog.Builder(home).setTitle("Ville pour la météo").setView(f)
-            .setPositiveButton("Chercher", (d, w) -> { String s = e.getText().toString().trim(); if (!s.isEmpty()) new Thread(() -> chercher(s)).start(); })
-            .setNegativeButton("Annuler", null).show();
+        new android.app.AlertDialog.Builder(home).setTitle(Mots.de(R.string.ville_titre)).setView(f)
+            .setPositiveButton(Mots.de(R.string.chercher), (d, w) -> { String s = e.getText().toString().trim(); if (!s.isEmpty()) new Thread(() -> chercher(s)).start(); })
+            .setNegativeButton(Mots.de(R.string.annuler), null).show();
     }
 
     private void chercher(String s) {
         String erreur;
         try {
-            org.json.JSONArray a = new org.json.JSONObject(Catalogue.lire("https://geocoding-api.open-meteo.com/v1/search?count=1&language=fr&name=" + android.net.Uri.encode(s), null)).optJSONArray("results");
+            org.json.JSONArray a = new org.json.JSONObject(Catalogue.lire("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + Mots.langue() + "&name=" + android.net.Uri.encode(s), null)).optJSONArray("results");
             if (a != null && a.length() > 0) {
                 org.json.JSONObject o = a.getJSONObject(0);
                 SharedPreferences.Editor x = r.edit().putString("ville", o.getString("name")).putString("ville.lat", o.getString("latitude")).putString("ville.lon", o.getString("longitude"));
                 home.runOnUiThread(() -> { x.apply(); if (isAttachedToWindow()) remplir(); });
                 return;
             }
-            erreur = "Aucune ville trouvée pour « " + s + " ».";
-        } catch (Exception e) { erreur = "La recherche n'a pas abouti. Vérifie le Wi-Fi."; }
+            erreur = Mots.de(R.string.ville_aucune, s);
+        } catch (Exception e) { erreur = Mots.de(R.string.recherche_echec); }
         String m = erreur;
         home.runOnUiThread(() -> android.widget.Toast.makeText(home, m, android.widget.Toast.LENGTH_LONG).show());
     }
@@ -913,8 +918,8 @@ final class Perso extends FrameLayout {
             l.setOnLongClickListener(v -> attraper(l, b, ordre));
             l.addView(poignee(nom, l, b, cles, x, ordre), 0, Ui.lp(home, 48, 48, 0, 0));
             ((LinearLayout.LayoutParams) t.getLayoutParams()).leftMargin = Ui.dp(home, 8);
-            TextView o = Ui.bouton(home, cache ? "Montrer" : verbe, cache ? Ui.SOLEIL : Ui.SURFACE, cache ? Ui.FOND : Ui.ENCRE, 48, 16, v -> basculer.accept(cle));
-            o.setPadding(0, 0, 0, 0); o.setContentDescription((cache ? "Montrer " : verbe + " ") + nom);
+            TextView o = Ui.bouton(home, cache ? Mots.de(R.string.montrer) : verbe, cache ? Ui.SOLEIL : Ui.SURFACE, cache ? Ui.FOND : Ui.ENCRE, 48, 16, v -> basculer.accept(cle));
+            o.setPadding(0, 0, 0, 0); o.setContentDescription((cache ? Mots.de(R.string.montrer) : verbe) + " " + nom);
             l.addView(o, Ui.lp(home, 100, Ui.W, 10, 0));
             b.addView(l, Ui.lp(home, Ui.M, Ui.W, 0, i == 0 ? 0 : 8));
         }
@@ -933,15 +938,15 @@ final class Perso extends FrameLayout {
     private View poignee(String nom, View l, LinearLayout b, List<String> cles, int x, String ordre) {
         ImageView v = new ImageView(home);
         v.setImageResource(R.drawable.ic_poignee); v.setColorFilter(Ui.DOUX);
-        v.setContentDescription("Déplacer " + nom); v.setFocusable(true);
+        v.setContentDescription(Mots.de(R.string.deplacer, nom)); v.setFocusable(true);
         int m = Ui.dp(home, 12);
         v.setPadding(0, m, m * 2, m);
         v.setOnTouchListener((w, e) -> e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN && attraper(l, b, ordre));
         v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View w, android.view.accessibility.AccessibilityNodeInfo i) {
                 super.onInitializeAccessibilityNodeInfo(w, i);
-                if (x > 0) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.monter, "Monter"));
-                if (x < cles.size() - 1) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.descendre, "Descendre"));
+                if (x > 0) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.monter, Mots.de(R.string.monter_action)));
+                if (x < cles.size() - 1) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.descendre, Mots.de(R.string.descendre_action)));
             }
             @Override public boolean performAccessibilityAction(View w, int a, android.os.Bundle z) {
                 if (a == R.id.monter && x > 0) { deplacer(cles, x, x - 1, ordre); return true; }

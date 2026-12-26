@@ -53,7 +53,7 @@ final class Navigateur {
         String nom = nom(s, paquet);
         // Une appli cachée de Discord l'est aussi quand on la regarde sur son site.
         if (p.plat != null) for (String x : p.plat.paquets) if (!Presence.permise(prive.reglages(), x)) return null;
-        String cle = p.plat == null ? "navigateur" : p.plat.cle, appli = p.site.isEmpty() ? nom : p.site + " via " + nom;
+        String cle = p.plat == null ? "navigateur" : p.plat.cle, appli = p.site.isEmpty() ? nom : Mots.de(R.string.via, p.site, nom);
         boolean exclu = false;
         if (!p.titre.isEmpty()) for (Plat x : Plat.TOUTES) if (x.suivi && prive.exclu(s.trouver(x, p.titre, "", null).id)) { exclu = true; break; }
         return exclu ? new Affichage.Brute(paquet, cle, appli, "", "", "") : new Affichage.Brute(paquet, cle, appli, p.titre, p.info, "");

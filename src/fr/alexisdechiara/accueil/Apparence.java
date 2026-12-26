@@ -68,19 +68,19 @@ final class Apparence extends ScrollView {
         p.setPadding(Ui.dp(h, 48), Ui.dp(h, 28), Ui.dp(h, 48), Ui.dp(h, 40));
         LinearLayout e = Ui.pile(h, false);
         e.setGravity(Gravity.CENTER_VERTICAL);
-        TextView t = Ui.texte(h, "Nom et icône", 38, Ui.ENCRE, 0);
+        TextView t = Ui.texte(h, Mots.de(R.string.nom_et_icone), 38, Ui.ENCRE, 0);
         t.setAccessibilityHeading(true);
         e.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
-        e.addView(Ui.bouton(h, "Annuler", Ui.SURFACE, Ui.ENCRE, 48, 18, v -> fin()));
-        e.addView(Ui.bouton(h, "Enregistrer", Ui.SOLEIL, Ui.FOND, 48, 18, v -> enregistrer()), Ui.lp(h, Ui.W, Ui.W, 12, 0));
+        e.addView(Ui.bouton(h, Mots.de(R.string.annuler), Ui.SURFACE, Ui.ENCRE, 48, 18, v -> fin()));
+        e.addView(Ui.bouton(h, Mots.de(R.string.enregistrer), Ui.SOLEIL, Ui.FOND, 48, 18, v -> enregistrer()), Ui.lp(h, Ui.W, Ui.W, 12, 0));
         p.addView(e);
 
-        note = Ui.texte(h, "Écris le nom voulu, par exemple Reddit, puis touche une des icônes proposées ou prends une image de la tablette.", 17, Ui.DOUX, 1);
+        note = Ui.texte(h, Mots.de(R.string.apparence_aide), 17, Ui.DOUX, 1);
         LinearLayout l = Ui.pile(h, false);
         l.setGravity(Gravity.CENTER_VERTICAL);
         apercu = new ImageView(h);
         apercu.setScaleType(ImageView.ScaleType.FIT_XY);
-        apercu.setContentDescription("Icône choisie");
+        apercu.setContentDescription(Mots.de(R.string.icone_choisie));
         Bitmap b = icone(h, paquet);
         apercu.setImageBitmap(b != null ? b : this.origine);
         Ui.arrondir(apercu, 24);
@@ -91,15 +91,15 @@ final class Apparence extends ScrollView {
         champ.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         champ.setTextColor(Ui.ENCRE); champ.setHintTextColor(Ui.DOUX); champ.setTypeface(Ui.police(h, 3));
         champ.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 24);
-        champ.setContentDescription("Nom affiché");
+        champ.setContentDescription(Mots.de(R.string.nom_affiche));
         champ.setBackground(Ui.forme(h, Ui.SURFACE, 16));
         champ.setPadding(Ui.dp(h, 20), 0, Ui.dp(h, 20), 0);
         champ.setOnEditorActionListener((v, a, k) -> { if (a != EditorInfo.IME_ACTION_DONE) return false; clavier(); return true; });
         LinearLayout d = Ui.pile(h, true);
         d.addView(champ, Ui.lp(h, Ui.M, 60, 0, 0));
         LinearLayout a = Ui.pile(h, false);
-        a.addView(Ui.bouton(h, "Image de la tablette", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> h.choisirImage(this::lire)));
-        a.addView(Ui.bouton(h, duPack != null ? "Remettre celle du pack" : "Remettre l'original", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> {
+        a.addView(Ui.bouton(h, Mots.de(R.string.image_tablette), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> h.choisirImage(this::lire)));
+        a.addView(Ui.bouton(h, duPack != null ? Mots.de(R.string.remettre_pack) : Mots.de(R.string.remettre_original), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> {
             choisie = null; remise = true; champ.setText(defaut); apercu.setImageBitmap(this.origine); note.setText(""); entourer(null);
         }), Ui.lp(h, Ui.W, Ui.W, 12, 0));
         android.widget.HorizontalScrollView s = new android.widget.HorizontalScrollView(h);
@@ -114,7 +114,7 @@ final class Apparence extends ScrollView {
         p.addView(note, Ui.lp(h, Ui.W, Ui.W, 0, 26));
         corps = Ui.pile(h, true);
         p.addView(corps, Ui.lp(h, Ui.M, Ui.W, 0, 0));
-        if (duPack != null && origine != null) vignette(section(corps, "Icône de l'appli"), origine, "Icône de l'appli");
+        if (duPack != null && origine != null) vignette(section(corps, Mots.de(R.string.icone_appli)), origine, Mots.de(R.string.icone_appli));
         packs();
         web();
         addView(p);
@@ -169,12 +169,12 @@ final class Apparence extends ScrollView {
 
     /** Une plateforme connue ou une adresse déjà gardée est cherchée d'office ; le reste attend un toucher. */
     private void web() {
-        web = section(corps, "Sur le web");
+        web = section(corps, Mots.de(R.string.sur_le_web));
         etat = Ui.texte(home, "", 17, Ui.DOUX, 1);
         corps.addView(etat, Ui.lp(home, Ui.W, Ui.W, 0, 0));
-        corps.addView(Ui.bouton(home, "Chercher sur un site", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> demander()), Ui.lp(home, Ui.W, Ui.W, 0, 14));
+        corps.addView(Ui.bouton(home, Mots.de(R.string.chercher_site), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> demander()), Ui.lp(home, Ui.W, Ui.W, 0, 14));
         String a = adresse();
-        if (a.isEmpty()) etat.setText("Écris l'adresse du site de cette appli pour voir ses icônes."); else chercher(a);
+        if (a.isEmpty()) etat.setText(Mots.de(R.string.chercher_site_aide)); else chercher(a);
     }
 
     private String adresse() { return Prive.de(home).reglages().getString("adresse." + paquet, IconeSite.adresse(Plat.duPaquet(paquet))); }
@@ -188,15 +188,15 @@ final class Apparence extends ScrollView {
     private void demander() {
         EditText e = new EditText(home);
         String a = adresse();
-        e.setSingleLine(); e.setHint("Adresse du site"); e.setText(a.isEmpty() ? supposee() : a.replaceFirst("(?i)^https?://", "")); e.setSelectAllOnFocus(true);
+        e.setSingleLine(); e.setHint(Mots.de(R.string.adresse_site)); e.setText(a.isEmpty() ? supposee() : a.replaceFirst("(?i)^https?://", "")); e.setSelectAllOnFocus(true);
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         android.widget.FrameLayout f = new android.widget.FrameLayout(home);
         f.setPadding(Ui.dp(home, 20), Ui.dp(home, 8), Ui.dp(home, 20), 0);
         f.addView(e);
-        Ui.valider(new android.app.AlertDialog.Builder(home).setTitle("Chercher sur un site").setView(f)
-            .setMessage("Écris l'adresse du service, par exemple reddit.com.")
-            .setPositiveButton("Chercher", (d, w) -> { String s = e.getText().toString().trim(); if (!s.isEmpty()) chercher(s); })
-            .setNegativeButton("Annuler", null).create(), e, EditorInfo.IME_ACTION_SEARCH);
+        Ui.valider(new android.app.AlertDialog.Builder(home).setTitle(Mots.de(R.string.chercher_site)).setView(f)
+            .setMessage(Mots.de(R.string.chercher_site_texte))
+            .setPositiveButton(Mots.de(R.string.chercher), (d, w) -> { String s = e.getText().toString().trim(); if (!s.isEmpty()) chercher(s); })
+            .setNegativeButton(Mots.de(R.string.annuler), null).create(), e, EditorInfo.IME_ACTION_SEARCH);
     }
 
     /** Une recherche plus récente remplace celle-ci. L'adresse qui a donné des icônes est gardée pour la prochaine fois. */
@@ -205,14 +205,14 @@ final class Apparence extends ScrollView {
         int n = ++recherche;
         for (int i = 0; i < web.getChildCount(); i++) vignettes.remove(web.getChildAt(i));
         web.removeAllViews();
-        etat.setText("Recherche…");
+        etat.setText(Mots.de(R.string.recherche_en_cours));
         new Thread(() -> {
             List<Bitmap> l = habiller(IconeSite.toutes(adresse));
             home.runOnUiThread(() -> {
                 if (n != recherche) return;
                 if (!l.isEmpty()) Prive.de(home).reglages().edit().putString("adresse." + paquet, adresse).apply();
-                for (Bitmap b : l) vignette(web, b, "Icône du site");
-                etat.setText(l.isEmpty() ? "Aucune icône trouvée sur " + adresse.substring(8) + ". Vérifie le Wi-Fi ou essaie une autre adresse." : "Trouvées sur " + adresse.substring(8));
+                for (Bitmap b : l) vignette(web, b, Mots.de(R.string.icone_site));
+                etat.setText(l.isEmpty() ? Mots.de(R.string.icones_aucune, adresse.substring(8)) : Mots.de(R.string.icones_trouvees, adresse.substring(8)));
             });
         }).start();
     }
@@ -245,7 +245,7 @@ final class Apparence extends ScrollView {
                 }));
             } catch (IOException | RuntimeException e) { Log.w("Accueil", "icône : " + e.getMessage()); }
             Bitmap r = b;
-            home.runOnUiThread(() -> { if (r != null) { montrer(r); entourer(null); } else note.setText("Cette image ne s'ouvre pas. Choisis-en une autre."); });
+            home.runOnUiThread(() -> { if (r != null) { montrer(r); entourer(null); } else note.setText(Mots.de(R.string.image_illisible)); });
         }).start();
     }
 
@@ -269,7 +269,7 @@ final class Apparence extends ScrollView {
         if (choisie != null) {
             f.getParentFile().mkdirs();
             try (FileOutputStream o = new FileOutputStream(f)) { choisie.compress(Bitmap.CompressFormat.PNG, 100, o); }
-            catch (IOException x) { f.delete(); note.setText("L'icône n'a pas pu être enregistrée."); return; }
+            catch (IOException x) { f.delete(); note.setText(Mots.de(R.string.icone_non_enregistree)); return; }
         } else if (remise) f.delete();
         clavier();
         home.apparenceChangee();
