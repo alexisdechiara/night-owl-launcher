@@ -50,6 +50,12 @@ public final class Ecran extends AccessibilityService {
     private static String annonce = "", fenetre = "", donnee = "";
     /** Vrai si le nom vient d'une fiche, faux s'il vient d'un bouton de l'accueil de Netflix. */
     private static boolean deFiche;
+    /** Vrai si le nom vient de la tuile touchée sur l'accueil du launcher. */
+    private static boolean deTuile;
+    /** Le film ouvert depuis le launcher, et quand : son lecteur doit suivre de près. */
+    private static Titre lance;
+    private static long lanceA;
+    private static final long LANCEMENT = 30_000;
     /** Quand le lecteur de Netflix s'est ouvert, 0 s'il est fermé. */
     private static long ouvert;
     private final Handler h = new Handler(Looper.getMainLooper());
@@ -88,7 +94,27 @@ public final class Ecran extends AccessibilityService {
         return annonce;
     }
 
-    private static void annoncer(String serie, boolean fiche) { annonce = serie; deFiche = fiche; donnee = ""; }
+    private static void annoncer(String serie, boolean fiche) { annonce = serie; deFiche = fiche; deTuile = false; donnee = ""; }
+
+    /** Une tuile du launcher vient d'ouvrir ce titre : son nom est déjà connu, l'écran n'a pas besoin de le dire. Null si l'appli s'ouvre sans titre. */
+    static void lancer(Titre t) {
+        boolean sur = t != null && !Series.inconnue(t);
+        lance = sur && !t.serie ? t : null; lanceA = SystemClock.elapsedRealtime();
+        if (!sur || !t.serie || !t.plat.equals("netflix")) return;
+        ouvert = 0;
+        annoncer(t.titre(), true);
+        deTuile = true;
+    }
+
+    /** Un film dont la plateforme ne transmet rien, comme sur Prime Video : son lecteur s'ouvre juste après la tuile. */
+    private void film(String paquet) {
+        Plat p = Plat.duPaquet(paquet);
+        Titre t = lance;
+        lance = null;
+        if (t == null || p == null || !p.cle.equals(t.plat) || SystemClock.elapsedRealtime() - lanceA > LANCEMENT || cachee(paquet)) return;
+        lu = new Lu(p.cle, "", t.titre());
+        Suivi.maintenant();
+    }
 
     /** Netflix brouille le nom de ses activités (« o.mRK ») : Android dit alors si c'en est une. */
     private boolean activite(String paquet, String classe) {
@@ -105,6 +131,7 @@ public final class Ecran extends AccessibilityService {
             boolean oui = estLecteur(classe);
             if (!oui || !paquet.equals(lecteur)) { discret = false; oublier(); }
             lecteur = oui ? paquet : "";
+            if (oui && !paquet.equals(NETFLIX)) film(paquet);
             if (paquet.equals(NETFLIX)) {
                 fenetre = e.getText().isEmpty() ? "" : String.valueOf(e.getText().get(0)).trim();
                 if (oui && ouvert == 0) { ouvert = SystemClock.elapsedRealtime(); h.postDelayed(Suivi::maintenant, CHARGEMENT + 1000); }
@@ -158,7 +185,9 @@ public final class Ecran extends AccessibilityService {
                 if (!deFiche || !texte(n).equals(annonce)) annoncer(texte(n), true);
                 return;
             }
-            accueil |= REGARDER.matcher(description(n)).matches();
+            // Ouverte par une tuile, une fiche ne s'annonce pas toujours, et son bouton peut aussi dire « Regarder ».
+            Matcher m = REGARDER.matcher(description(n));
+            accueil |= m.matches() && (!deTuile || m.group(2) != null);
         }
         // Revenu à l'accueil de Netflix : la dernière fiche ne dit plus rien de ce qui sera lancé.
         if (accueil && deFiche) annoncer("", false);

@@ -82,7 +82,7 @@ public final class Suivi extends NotificationListenerService {
                 String nom = Ecran.serie(t.id);
                 if (!nom.isEmpty()) Series.nommer(prive, t, nom, b, Suivi::maintenant);
             }
-            String brut = Series.episode(b) || lu == null && !parEpisode(trouve, b) ? b : a;
+            String brut = b.isEmpty() || Series.episode(b) || lu == null && !parEpisode(trouve, b) ? b : a;
             String numero = prive.numero(t, brut, Series.corriger(t, brut, Suivi::maintenant));
             // Noté une deuxième fois si la série vient d'être nommée, ou son numéro corrigé.
             if ((t.id + numero).equals(dernierNote)) { prive.avancer(t, position, duree); continue; }
