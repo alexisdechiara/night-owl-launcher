@@ -1513,7 +1513,7 @@ public final class Home extends Activity {
             e.addView(Perso.ligneInterrupteur(this, nom(x), oui, o -> { if (o) sans.remove(s); else sans.add(s); reglerDiscord(reglages.edit().putStringSet("discordSans", sans)); }), q);
             c.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 4));
         }
-        texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
+        texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Discord montre aussi si tu es sur tablette ou sur smartphone. Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
     }
 
     private void texteDiscord(LinearLayout c, String s) { c.addView(Ui.texte(this, s, 16, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 12)); }

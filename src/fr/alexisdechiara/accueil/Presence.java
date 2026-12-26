@@ -2,11 +2,13 @@ package fr.alexisdechiara.accueil;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.PlaybackState;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
@@ -41,10 +43,30 @@ final class Presence {
         return !r.getStringSet("discordSans", Collections.emptySet()).contains(paquet) && !r.getStringSet("discretes", Collections.emptySet()).contains(paquet);
     }
 
-    static String texte(String s) {
+    static String texte(String s) { return texte(s, LONGUEUR); }
+
+    private static String texte(String s, int max) {
         s = s.trim();
         if (s.codePointCount(0, s.length()) < 2) return "";
-        return s.codePointCount(0, s.length()) <= LONGUEUR ? s : s.substring(0, s.offsetByCodePoints(0, LONGUEUR - 1)) + "…";
+        return s.codePointCount(0, s.length()) <= max ? s : s.substring(0, s.offsetByCodePoints(0, max - 1)) + "…";
+    }
+
+    /** L'appli vraiment utilisée : « Twitch via Xtra », « YouTube ReVanced ». Les plateformes à une seule appli gardent leur nom. */
+    static String nom(Context c, Plat p, String paquet) {
+        if (p.paquets.length < 2) return p.nom;
+        String s;
+        try { s = c.getPackageManager().getApplicationInfo(paquet, 0).loadLabel(c.getPackageManager()).toString().trim(); }
+        catch (PackageManager.NameNotFoundException e) { return p.nom; }
+        if (s.isEmpty() || s.equals(paquet)) return p.nom;
+        return s.toLowerCase(Locale.ROOT).contains(p.nom.toLowerCase(Locale.ROOT)) ? s : p.nom + " via " + s;
+    }
+
+    /** La seconde ligne finit toujours par l'appareil, même si le texte d'avant doit être coupé. */
+    static String ligne(Context c, String s) {
+        boolean tablette = c.getResources().getConfiguration().smallestScreenWidthDp >= 600;
+        String fin = tablette ? "ur tablette" : "ur smartphone";
+        s = texte(s, LONGUEUR - fin.length() - 4);
+        return s.isEmpty() ? "S" + fin : s + " · s" + fin;
     }
 
     /** Appelé par Suivi avec les lectures d'Android. */
@@ -82,13 +104,14 @@ final class Presence {
     private static Lecture lecture(Suivi s, Prive prive, Plat p, String paquet, MediaMetadata d, long t) {
         String a = d == null ? "" : Suivi.texte(d, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
         String b = d == null ? "" : Suivi.texte(d, MediaMetadata.METADATA_KEY_ALBUM, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
-        Lecture nue = new Lecture(paquet, p.nom, "", "", "", t);
+        String nom = nom(s, p, paquet);
+        Lecture nue = new Lecture(paquet, nom, "", ligne(s, ""), "", t);
         if (a.isEmpty() || !prive.reglages().getBoolean("discordTitre", true)) return nue;
-        if (!p.suivi) return new Lecture(paquet, p.nom, a, b, "", t);
+        if (!p.suivi) return new Lecture(paquet, nom, a, ligne(s, b), "", t);
         Titre x = s.trouver(p, a, b);
         if (prive.exclu(x.id)) return nue;
         boolean parEpisode = Suivi.parEpisode(x, b);
         String image = x.id.matches("tt\\d+") ? "https://images.metahub.space/poster/medium/" + x.id + "/img" : "";
-        return new Lecture(paquet, p.nom, x.titre(), parEpisode ? a : b, image, t);
+        return new Lecture(paquet, nom, x.titre(), ligne(s, parEpisode ? a : b), image, t);
     }
 }
