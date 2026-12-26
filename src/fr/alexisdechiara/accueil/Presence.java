@@ -139,7 +139,7 @@ final class Presence {
         Titre x = s.trouver(p, a, b, Suivi.image(d));
         if (prive.exclu(x.id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         // Série pas encore nommée : l'épisode est tout ce qu'on sait, et le chercher donnerait l'affiche d'autre chose.
-        if (Series.episode(b) && !x.serie || Series.inconnue(x)) return new Affichage.Brute(paquet, p.cle, nom, a, Series.numero(b), "");
+        if (Series.sansNom(a, b) && (Suivi.image(d) == null || !x.serie) || Series.inconnue(x)) return new Affichage.Brute(paquet, p.cle, nom, a, Series.numero(b), "");
         String id = x.id;
         SharedPreferences r = prive.reglages();
         // Le nom n'est cherché en ligne que si son affiche doit partir sur Discord.

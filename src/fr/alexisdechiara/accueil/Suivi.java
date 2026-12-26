@@ -71,7 +71,7 @@ public final class Suivi extends NotificationListenerService {
             if (lu != null) { a = lu.episode; b = lu.serie; }
             Bitmap image = image(d);
             // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
-            if (a.isEmpty() || Series.episode(b) && image == null) continue;
+            if (a.isEmpty() || Series.sansNom(a, b) && image == null) continue;
             Titre t = trouver(p, a, b, image);
             // Le nom lu à l'écran arrive après le titre transmis : ce n'est pas une nouvelle lecture pour autant.
             String lecture = p.cle + (transmis.isEmpty() ? a + b : transmis + info(d));
@@ -98,15 +98,16 @@ public final class Suivi extends NotificationListenerService {
     }
 
     Titre trouver(Plat p, String a, String b, Bitmap image) {
-        if (Series.episode(b)) {
-            String e = Series.empreinte(image);
+        boolean serie = Series.episode(b);
+        if (serie) {
+            String e = Series.sansNom(a, b) ? Series.empreinte(image) : "";
             if (!e.isEmpty()) return Prive.de(this).serie(p, e);
             b = "";
         }
         for (Titre t : Prive.de(this).vus) if (t.plat.equals(p.cle) && correspond(t, a, b)) return t;
         for (Titre t : Catalogue.de(this).de(p)) if (correspond(t, a, b)) return t;
         Titre t = new Titre();
-        t.plat = p.cle; t.nom = b.isEmpty() ? a : b; t.id = local(p, t.nom);
+        t.plat = p.cle; t.nom = b.isEmpty() ? a : b; t.serie = serie; t.id = local(p, t.nom);
         return t;
     }
 
@@ -120,7 +121,7 @@ public final class Suivi extends NotificationListenerService {
         return n.equals(x) || n.equals(y) || !f.isEmpty() && (f.equals(x) || f.equals(y));
     }
 
-    static String normal(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
+    static String normal(String s) { return Affiches.normal(s); }
 
     static String texte(MediaMetadata d, String... cles) {
         for (String k : cles) { CharSequence s = d.getText(k); if (s != null && s.length() > 0) return s.toString().trim(); }
