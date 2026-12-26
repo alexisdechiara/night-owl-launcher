@@ -1821,7 +1821,7 @@ public final class Home extends Activity {
         portraitAmi.setContentDescription(a == null ? "Un ami Discord" : a.nom + ", " + Ami.mot(Discord.statut(a)) + " sur Discord");
     }
 
-    /** À côté de l'heure : trois photos qui se chevauchent et le nombre d'amis connectés. Rien s'il n'y a personne. */
+    /** À côté de l'heure : trois photos et le nombre d'amis connectés. Rien s'il n'y a personne. */
     private void garnirPile() {
         pileAmis.removeAllViews();
         List<Ami> l = new ArrayList<>();
@@ -1831,7 +1831,7 @@ public final class Home extends Activity {
         for (int i = 0; i < Math.min(3, l.size()); i++) {
             Ami.Portrait v = new Ami.Portrait(this, 32, Ui.FOND);
             v.montrer(l.get(i), l.get(i).statut);
-            pileAmis.addView(v, Ui.lp(this, 32, 32, i == 0 ? 0 : -8, 0));
+            pileAmis.addView(v, Ui.lp(this, 32, 32, i == 0 ? 0 : 6, 0));
         }
         String s = l.size() + (l.size() == 1 ? " connecté" : " connectés");
         pileAmis.addView(Ui.texte(this, s, 17, Ui.ENCRE, 2), Ui.lp(this, Ui.W, Ui.W, 10, 0));

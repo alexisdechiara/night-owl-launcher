@@ -73,7 +73,7 @@ final class Ami {
             Ui.arrondir(photo, taille / 2);
             addView(photo, Ui.fp(Ui.M, Ui.M, 0));
             badge = new Badge(c, bord);
-            int b = Ui.dp(c, taille * .4f);
+            int b = Ui.dp(c, taille * .34f);
             addView(badge, Ui.fp(b, b, Gravity.BOTTOM | Gravity.END));
             montrer(null, INCONNU);
         }
