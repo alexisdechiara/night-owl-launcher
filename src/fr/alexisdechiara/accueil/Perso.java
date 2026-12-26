@@ -372,9 +372,9 @@ final class Perso extends FrameLayout {
             choix(p, colonne ? "Taille des applis" : "Taille choisie", new String[] {"Petite", "Moyenne", "Grande", "Très grande"}, new String[] {"tuile0", "tuile1", "tuile2", "tuile3"}, r.getInt("tuile", 1), i -> r.edit().putInt("tuile", i));
         choix(p, "Forme des logos", new String[] {"Arrondis", "Ronds", "Carrés"}, new String[] {"forme0", "forme1", "forme2"}, r.getInt("forme", 0), i -> r.edit().putInt("forme", i));
         List<String> cles = new ArrayList<>(), noms = new ArrayList<>();
-        for (Plat x : home.ordre()) if (x.installe(c) != null && !home.discrete(x)) { cles.add(x.cle); noms.add(home.nom(x)); }
+        for (Plat x : home.plateformes()) { cles.add(x.cle); noms.add(home.nom(x)); }
         aide(p, "Touche un nom pour changer le nom ou l'icône.");
-        liste(p, cles, noms, "ordre", "masquees", k -> home.habiller(Plat.de(k).installe(c), Plat.de(k).nom));
+        liste(p, cles, noms, "ordre", k -> home.habiller(Plat.de(k).installe(c), Plat.de(k).nom), Collections.emptySet(), "Retirer", k -> home.retirer(Plat.de(k), () -> { home.rebatir(); remplir(); }));
         plateformes(p);
     }
 
@@ -384,7 +384,11 @@ final class Perso extends FrameLayout {
         LinkedHashMap<String, String> m = home.nomsRangees();
         List<String> cles = new ArrayList<>(m.keySet()), noms = new ArrayList<>(m.values());
         aide(p, "Touche un nom pour le changer.");
-        liste(p, cles, noms, "ordreRangees", "rangeesMasquees", k -> renommer(k, m.get(k)));
+        Set<String> sans = new HashSet<>(r.getStringSet("rangeesMasquees", Collections.emptySet()));
+        liste(p, cles, noms, "ordreRangees", k -> renommer(k, m.get(k)), sans, "Masquer", k -> {
+            if (!sans.remove(k)) sans.add(k);
+            changer(r.edit().putStringSet("rangeesMasquees", sans));
+        });
     }
 
     private void sectionHaut(LinearLayout p) {
@@ -469,10 +473,11 @@ final class Perso extends FrameLayout {
             });
         });
         service(p, null, "Suivi des lectures", suivi ? "Voit le titre en cours dans tes applis" : "Ne voit que les films lancés d'ici", suivi ? "Activé" : "Activer", suivi, v -> home.expliquerSuivi());
-        List<Plat> absentes = new ArrayList<>();
+        List<Plat> absentes = new ArrayList<>(), ici = home.plateformes();
+        Set<String> retirees = Plat.retirees(r);
         for (Plat x : home.ordre()) {
-            if (home.discrete(x)) continue;
-            if (x.installe(c) == null) { if (!x.ajoutee()) absentes.add(x); continue; }
+            if (x.installe(c) == null && !x.ajoutee() && !retirees.contains(x.cle)) absentes.add(x);
+            if (!ici.contains(x)) continue;
             int n = k.de(x).size(), d = 0;
             for (Titre t : k.de(x)) if (!t.lien.isEmpty()) d++;
             String s = x.catalogue == null ? "Installée, ouverture simple"
@@ -658,20 +663,14 @@ final class Perso extends FrameLayout {
     /** Les applis de la barre du bas : les ranger, en retirer, en ajouter. */
     private boolean toutesPlateformes;
 
-    /** Ajouter une appli quelconque à la rangée des plateformes, ou retirer celles qu'on a ajoutées. */
+    /** Ajouter une appli quelconque à la rangée des plateformes, ou remettre une de celles qu'on a retirées. */
     private void plateformes(LinearLayout p) {
-        List<Plat> miennes = new ArrayList<>();
-        java.util.Set<String> prises = new java.util.HashSet<>(), masquees = r.getStringSet("masquees", java.util.Collections.emptySet());
-        for (Plat x : home.ordre()) {
-            String s = x.installe(home);
-            if (x.ajoutee() && s != null && !home.discrete(x)) miennes.add(x);
-            if (s != null && !masquees.contains(x.cle)) prises.add(s);
-        }
-        if (!miennes.isEmpty()) {
-            aide(p, "Ajoutées par toi. Touche une appli ou une web app pour la retirer.");
-            android.widget.GridLayout g = boutons(p);
-            for (Plat x : miennes) bouton(g, image(x.installe(home)), home.nom(x), true, false, () -> { home.retirerPlateforme(x); home.rebatir(); remplir(); });
-        }
+        Set<String> prises = new HashSet<>();
+        for (Plat x : home.plateformes()) prises.add(x.installe(home));
+        LinkedHashMap<String, String> libres = home.applis();
+        // Une web app masquée avec une version précédente n'est pas dans la liste des applis.
+        for (Plat x : home.ordre()) { String s = x.installe(home); if (s != null && Site.est(s)) libres.put(s, home.nom(x)); }
+        libres.keySet().removeAll(prises);
         LinearLayout deux = Ui.pile(home, false);
         deux.addView(Ui.bouton(home, toutesPlateformes ? "Fermer la liste" : "Ajouter une plateforme", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutesPlateformes = !toutesPlateformes; remplir(); }));
         deux.addView(Ui.bouton(home, "Ajouter une web app", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> home.ajouterSite()), Ui.lp(home, Ui.W, Ui.W, 12, 0));
@@ -679,7 +678,7 @@ final class Perso extends FrameLayout {
         if (!toutesPlateformes) return;
         aide(p, "Une appli ajoutée ici s'ouvre d'un toucher. Si elle ne fait pas partie des catalogues, elle n'aura ni tendances, ni recommandations, ni « Reprendre ».");
         android.widget.GridLayout t = boutons(p);
-        home.applis().forEach((s, n) -> { if (!prises.contains(s)) bouton(t, image(s), n, false, false, () -> { home.ajouterPlateforme(s); home.rebatir(); remplir(); }); });
+        libres.forEach((s, n) -> bouton(t, image(s), n, false, false, () -> { home.ajouterPlateforme(s); home.dire(n + " est sur l'accueil."); home.rebatir(); remplir(); }));
     }
 
     private static final String[] IDEES = {
@@ -867,8 +866,7 @@ final class Perso extends FrameLayout {
     }
 
     /** Ordre et visibilité : on attrape la poignée pour déplacer ; TalkBack garde « Monter » et « Descendre ». */
-    private void liste(LinearLayout p, List<String> cles, List<String> noms, String ordre, String masquees, java.util.function.Consumer<String> toucher) {
-        Set<String> sans = new HashSet<>(r.getStringSet(masquees, Collections.emptySet()));
+    private void liste(LinearLayout p, List<String> cles, List<String> noms, String ordre, java.util.function.Consumer<String> toucher, Set<String> sans, String verbe, java.util.function.Consumer<String> basculer) {
         LinearLayout b = Ui.pile(home, true);
         for (int i = 0; i < cles.size(); i++) {
             String cle = cles.get(i), nom = noms.get(i);
@@ -884,11 +882,8 @@ final class Perso extends FrameLayout {
             l.setOnLongClickListener(v -> attraper(l, b, ordre));
             l.addView(poignee(nom, l, b, cles, x, ordre), 0, Ui.lp(home, 48, 48, 0, 0));
             ((LinearLayout.LayoutParams) t.getLayoutParams()).leftMargin = Ui.dp(home, 8);
-            TextView o = Ui.bouton(home, cache ? "Montrer" : "Masquer", cache ? Ui.SOLEIL : Ui.SURFACE, cache ? Ui.FOND : Ui.ENCRE, 48, 16, v -> {
-                if (cache) sans.remove(cle); else sans.add(cle);
-                changer(r.edit().putStringSet(masquees, sans));
-            });
-            o.setPadding(0, 0, 0, 0); o.setContentDescription((cache ? "Montrer " : "Masquer ") + nom);
+            TextView o = Ui.bouton(home, cache ? "Montrer" : verbe, cache ? Ui.SOLEIL : Ui.SURFACE, cache ? Ui.FOND : Ui.ENCRE, 48, 16, v -> basculer.accept(cle));
+            o.setPadding(0, 0, 0, 0); o.setContentDescription((cache ? "Montrer " : verbe + " ") + nom);
             l.addView(o, Ui.lp(home, 100, Ui.W, 10, 0));
             b.addView(l, Ui.lp(home, Ui.M, Ui.W, 0, i == 0 ? 0 : 8));
         }

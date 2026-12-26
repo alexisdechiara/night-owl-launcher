@@ -19,7 +19,8 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - Tes chaînes Twitch, celles en direct d'abord, avec leur image. Il suffit d'écrire leur nom. Elles s'ouvrent dans l'appli choisie par défaut dans Android, Twitch ou Xtra.
 - « Reprendre », « Ma liste » et « Pour toi ». Les suggestions sont calculées sur la tablette.
 - L'ouverture directe du film ou de la série quand la plateforme le permet, sinon sa recherche ou simplement l'appli.
-- Molotov, Free TV, Twitch, YouTube, Kick et Jellyfin ont une tuile, sans rangée de tendances.
+- Twitch, YouTube, Kick et Jellyfin ont une tuile, sans rangée de tendances. Molotov et Free TV aussi, mais seulement si tu les ajoutes.
+- Chaque appli de streaming peut être retirée de l'accueil, puis remise, sans la désinstaller.
 - N'importe quelle autre appli peut devenir une plateforme. Hors des catalogues, elle s'ouvre simplement, sans recommandations.
 - Une web app aussi : installe un site depuis ton navigateur avec « Ajouter à l'écran d'accueil », et il rejoint tes plateformes avec son icône. S'il est conçu pour ça (PWA), il s'ouvre en plein écran, comme une appli. Avec Firefox, tes extensions, dont uBlock Origin, y fonctionnent.
 - L'onglet « Services » propose les services pas encore installés et ouvre leur fiche dans ton magasin d'applis.
