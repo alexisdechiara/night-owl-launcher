@@ -498,8 +498,11 @@ public final class Home extends Activity {
         String v = voulue();
         if (v.equals("derniere")) poser(visibles(prive.vus).get(0), v);
         else if (!v.isEmpty()) decor(v);
-        else if (choisi == null || !scene.isEmpty() || force && !tousVisibles(l, choisi)) choisir(premier(l));
-        else choisir(choisi);
+        else {
+            // Le titre montré a pu changer de nom, d'épisode ou disparaître depuis : Suivi le reconnaît parfois après coup. Un titre touché ou cherché reste tant qu'il n'est pas retiré.
+            Titre x = choisi == null || !scene.isEmpty() ? null : retrouver(l, choisi);
+            choisir(x != null ? x : choisi == null || !scene.isEmpty() || force || !choisiMain ? premier(l) : choisi);
+        }
         if (!force && s.toString().equals(signature)) return;
         signature = s.toString();
         rangees.removeAllViews();
@@ -511,9 +514,10 @@ public final class Home extends Activity {
         rangees.post(this::charger);
     }
 
-    private static boolean tousVisibles(List<List<Titre>> l, Titre t) {
-        for (List<Titre> x : l) for (Titre y : x) if (y.id.equals(t.id) && y.plat.equals(t.plat)) return true;
-        return false;
+    private static Titre retrouver(List<List<Titre>> l, Titre t) {
+        for (List<Titre> x : l) if (x.contains(t)) return t;
+        for (List<Titre> x : l) for (Titre y : x) if (y.id.equals(t.id) && y.plat.equals(t.plat)) return y;
+        return null;
     }
 
     private static Titre premier(List<List<Titre>> l) { for (List<Titre> x : l) if (!x.isEmpty() && !x.get(0).id.startsWith("twitch:")) return x.get(0); return null; }
@@ -1394,7 +1398,7 @@ public final class Home extends Activity {
         refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
     }
 
-    /** Une option en plus, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
+    /** Une amélioration, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
     private void reconnaissance(LinearLayout p) {
         List<String> noms = new ArrayList<>();
         for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
@@ -1843,6 +1847,11 @@ public final class Home extends Activity {
         int temps = Affichage.temps(reglages);
         Presence.Lecture l = Affichage.composer(this, reglages, b, t, 0);
         boolean affiche = l.image.equals(b.affiche);
+        // Le temps de la vraie lecture quand il y en a une, sinon un exemple.
+        Presence.Lecture vraie = Presence.courante();
+        boolean minutee = vraie != null && vraie.debut > 0 && vraie.paquet.equals(b.paquet) && (temps != Affichage.BARRE || vraie.fin > vraie.debut);
+        long total = minutee && vraie.fin > vraie.debut ? vraie.fin - vraie.debut : 3_000_000, ecoule = minutee ? Math.max(0, t - vraie.debut) : 754_000;
+        if (temps == Affichage.BARRE) ecoule = Math.min(ecoule, total);
         LinearLayout c = Ui.pile(this, true);
         c.setBackground(Ui.forme(this, 0xFF242429, 16));
         int m = Ui.dp(this, 16);
@@ -1874,18 +1883,18 @@ public final class Home extends Activity {
         d.addView(ligneApercu(l.nom, 17, 0xFFFFFFFF, 3));
         if (!l.details.isEmpty()) d.addView(ligneApercu(l.details, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
         if (!l.etat.isEmpty()) d.addView(ligneApercu(l.etat, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
-        if (temps == Affichage.ECOULE) d.addView(ligneApercu("12:34", 14, 0xFF7BC98F, 1), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        if (temps == Affichage.ECOULE) d.addView(ligneApercu(temps(ecoule), 14, 0xFF7BC98F, 1), Ui.lp(this, Ui.M, Ui.W, 0, 6));
         if (temps == Affichage.BARRE) {
             LinearLayout z = Ui.pile(this, false);
             z.setGravity(Gravity.CENTER_VERTICAL);
-            z.addView(Ui.texte(this, "12:34", 13, 0xFFC7C8CE, 1));
+            z.addView(Ui.texte(this, temps(ecoule), 13, 0xFFC7C8CE, 1));
             View fait = new View(this), reste = new View(this);
             fait.setBackground(Ui.forme(this, 0xFFFFFFFF, 2)); reste.setBackground(Ui.forme(this, 0xFF50515A, 2));
-            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), 1); q.leftMargin = Ui.dp(this, 8);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), ecoule); q.leftMargin = Ui.dp(this, 8);
             z.addView(fait, q);
-            q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), 3); q.rightMargin = Ui.dp(this, 8);
+            q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), total - ecoule); q.rightMargin = Ui.dp(this, 8);
             z.addView(reste, q);
-            z.addView(Ui.texte(this, "50:00", 13, 0xFFC7C8CE, 1));
+            z.addView(Ui.texte(this, temps(total), 13, 0xFFC7C8CE, 1));
             d.addView(z, Ui.lp(this, Ui.M, Ui.W, 0, 8));
         }
         LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
@@ -1893,6 +1902,11 @@ public final class Home extends Activity {
         r.addView(d, q);
         c.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 12));
         return c;
+    }
+
+    private static String temps(long ms) {
+        long s = ms / 1000;
+        return s < 3600 ? String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60) : String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60);
     }
 
     private TextView ligneApercu(String s, float taille, int couleur, int genre) {
