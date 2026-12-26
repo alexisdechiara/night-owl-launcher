@@ -29,6 +29,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - Discord Rich Presence, éteint au départ : tes amis voient l'appli que tu utilises et l'appareil (« Twitch via Xtra sur tablette », par exemple), un badge de tablette ou de smartphone et, si tu veux, le titre, son affiche et la progression. Sans affiche, le logo de la plateforme prend sa place. L'accès rapide prend le logo de l'appli montrée, sinon celui de Discord, et ouvre les réglages.
 - L'affichage se personnalise avec un aperçu : la plateforme ou la vidéo en titre, le texte de chaque ligne, le logo ou l'affiche, le badge et le temps.
 - Tu choisis les applis à montrer. Les applis discrètes, les titres exclus et le mode privé ne sont jamais montrés.
+- Tes amis connectés, si tu l'actives : une liste avec leur photo et leur statut, et un bouton rapide pour l'ami de ton choix. C'est un affichage, sans message ni appel. Discord te montre en ligne tant que l'accueil est affiché. Il ne donne pas l'activité de tes amis (leur jeu, leur musique) aux autres applis.
 
 **Ranger ses applis**
 
@@ -52,7 +53,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 
 - Quatre dispositions, neuf jeux de couleurs dont celui d'Android, trois tailles de texte.
 - Une couleur principale qui suit le thème, le jour de la semaine (sept couleurs à choisir) ou la grande image.
-- Les accès rapides en haut de l'écran : seize boutons au choix, rangés en les faisant glisser.
+- Les accès rapides en haut de l'écran : dix-huit boutons au choix, rangés en les faisant glisser.
 - Les applis épinglées dans la barre du bas.
 - L'ordre, le nom et la présence de chaque rangée, la forme et la taille des logos, les textes affichés.
 - Un état des services : appli installée, catalogue reçu, suivi actif.
@@ -132,6 +133,7 @@ Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 | Twitch (`static-cdn.jtvnw.net`) | Le nom des chaînes que tu as ajoutées | Toutes les deux minutes, accueil affiché. Jamais en mode privé |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Les coordonnées de la ville choisie, ou le nom que tu cherches | Horloge de jour, toutes les 30 minutes. La météo peut être éteinte |
 | Discord (`discord.com` et ses serveurs) | Ton accord, puis l'appli que tu utilises, le type d'appareil (tablette ou smartphone), le titre et la progression si tu le permets, et l'adresse des images. Discord les télécharge lui-même chez PreMiD (`cdn.rcd.gg`), GitHub ou Metahub. Tu apparais aussi en ligne | Seulement si tu connectes ton compte, pendant une vidéo et dix minutes après une pause |
+| Discord, pour tes amis (`discord.com`, `cdn.discordapp.com`) | Ton accès, et l'adresse des photos montrées. Discord renvoie la liste de tes amis et leur statut, gardés en mémoire seulement. L'identifiant de l'ami choisi reste dans les réglages. Tu apparais aussi en ligne | Seulement si tu actives « Voir mes amis », accueil affiché et une minute après. Jamais en mode privé |
 | Le site d'une web app que tu ajoutes | L'adresse que tu as tapée | Une fois, pour trouver son icône |
 
 La ville de départ est Paris : change-la dans « Personnaliser », onglet « Au lit ». L'appli ne demande pas ta position.
