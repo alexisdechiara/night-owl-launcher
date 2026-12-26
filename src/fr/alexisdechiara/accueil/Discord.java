@@ -112,13 +112,13 @@ final class Discord {
         // N'importe quelle appli peut ouvrir ce lien : sans l'état attendu, il est ignoré et la demande en cours reste valable.
         if (etat.isEmpty() || !etat.equals(u.getQueryParameter("state"))) return;
         r.edit().remove("discordSecret").remove("discordEtat").apply();
-        if (code == null) { suite.accept("Connexion à Discord annulée."); return; }
+        if (code == null) { suite.accept(Mots.de(R.string.discord_annule)); return; }
         Context a = c.getApplicationContext();
         FIL.execute(() -> {
             String erreur = null;
             try { garder(a, demander("token", "grant_type", "authorization_code", "client_id", application(a), "code", code, "redirect_uri", retour(a), "code_verifier", secret)); }
-            catch (Refus e) { Log.w("Accueil", "Discord : " + e.getMessage()); erreur = "Discord a refusé la connexion (" + e.getMessage() + ")."; }
-            catch (Exception e) { Log.w("Accueil", "Discord", e); erreur = "Discord est injoignable. Vérifie le Wi-Fi."; }
+            catch (Refus e) { Log.w("Accueil", "Discord : " + e.getMessage()); erreur = Mots.de(R.string.discord_refus, e.getMessage()); }
+            catch (Exception e) { Log.w("Accueil", "Discord", e); erreur = Mots.de(R.string.discord_injoignable); }
             String x = erreur;
             UI.post(() -> suite.accept(x));
         });

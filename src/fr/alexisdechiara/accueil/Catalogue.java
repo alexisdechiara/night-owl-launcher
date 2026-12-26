@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Tendances par plateforme (catalogue public), puis titres français et liens directs (Wikidata). */
+/** Tendances par plateforme (catalogue public), puis titres dans la langue affichée et liens directs (Wikidata). */
 final class Catalogue {
     private static final String FRANCE = "https://5cfe2edf73d5-omnicatalogs.baby-beamup.club/";
     private static final String BASE = "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/";
@@ -38,6 +38,8 @@ final class Catalogue {
     private volatile Map<String, List<Titre>> parPlat = new HashMap<>();
     private JSONObject wiki = new JSONObject();
     private final Context contexte;
+    /** Celle des noms et des descriptions gardés ici. */
+    private final String langue = Mots.langue();
     /** Dernière réception et dernier essai de chaque plateforme. */
     private final Map<String, Long> dates = new java.util.concurrent.ConcurrentHashMap<>(), essais = new HashMap<>();
     private long dernierWiki;
@@ -45,7 +47,7 @@ final class Catalogue {
     final Set<String> echecs = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     static synchronized Catalogue de(Context c) {
-        if (seul == null) seul = new Catalogue(c.getApplicationContext());
+        if (seul == null || !seul.langue.equals(Mots.langue())) seul = new Catalogue(c.getApplicationContext());
         return seul;
     }
 
@@ -55,19 +57,26 @@ final class Catalogue {
         fiches = new AtomicFile(new File(c.getFilesDir(), "fiches.json"));
         try {
             if (fiches.getBaseFile().exists()) wiki = new JSONObject(new String(fiches.readFully(), StandardCharsets.UTF_8));
+            // Une autre langue a été choisie : les noms sont à redemander, les liens et les durées restent bons.
+            if (!wiki.optString("langue", "fr").equals(langue)) for (java.util.Iterator<String> i = wiki.keys(); i.hasNext(); ) {
+                JSONObject f = wiki.optJSONObject(i.next());
+                if (f != null) { f.remove("l"); f.remove("d"); f.remove("v"); }
+            }
+            wiki.put("langue", langue);
             if (fichier.getBaseFile().exists()) {
                 JSONObject o = new JSONObject(new String(fichier.readFully(), StandardCharsets.UTF_8));
+                boolean meme = o.optString("langue", "fr").equals(langue);
                 Map<String, List<Titre>> m = new HashMap<>();
                 for (Plat p : Plat.TOUTES) {
                     JSONArray a = o.optJSONArray(p.cle);
                     if (a == null) continue;
                     List<Titre> l = new ArrayList<>();
-                    for (int i = 0; i < a.length(); i++) l.add(Titre.de(a.getJSONObject(i)));
+                    for (int i = 0; i < a.length(); i++) { Titre t = Titre.de(a.getJSONObject(i)); if (!meme) t.nomFr = t.desc = ""; l.add(t); }
                     m.put(p.cle, l);
                 }
                 parPlat = m;
                 JSONObject d = o.optJSONObject("dates");
-                if (o.optInt("version") == 5) for (String k : m.keySet()) dates.put(k, d == null ? o.optLong("date") : d.optLong(k));
+                if (meme && o.optInt("version") == 5) for (String k : m.keySet()) dates.put(k, d == null ? o.optLong("date") : d.optLong(k));
             }
         } catch (Exception e) { Log.w("Accueil", "cache illisible", e); }
     }
@@ -110,7 +119,7 @@ final class Catalogue {
             long t = System.currentTimeMillis();
             if (!toutes && (t - dates.getOrDefault(p.cle, 0L) < FRAIS || t - essais.getOrDefault(p.cle, 0L) < 5 * 60_000L)) continue;
             try {
-                boolean fr = true;
+                boolean fr = langue.equals("fr");
                 JSONArray f, s;
                 try { f = france(p, "movie"); s = france(p, "series"); if (f.length() + s.length() == 0) throw new IOException("vide"); }
                 catch (IOException | org.json.JSONException e) {
@@ -134,6 +143,7 @@ final class Catalogue {
         return bien;
     }
 
+    /** Les tendances sont celles de la France dans toutes les langues : les liens et les plateformes sont prévus pour elle. */
     private static JSONArray france(Plat p, String type) throws IOException, org.json.JSONException {
         return new JSONObject(lire(FRANCE + "FR_fr_" + p.catalogue + "/catalog/" + type + "/FR_fr_jw_tnd_" + p.catalogue + ".json", null)).getJSONArray("metas");
     }
@@ -180,7 +190,7 @@ final class Catalogue {
         return (m.group(1) == null ? 0 : 60 * Integer.parseInt(m.group(1))) + (m.group(2) == null ? 0 : Integer.parseInt(m.group(2)));
     }
 
-    /** Un titre récent n'a pas tout de suite son nom français ni son lien : on revérifie chaque semaine. */
+    /** Un titre récent n'a pas tout de suite son nom traduit ni son lien : on revérifie chaque semaine. */
     private static boolean aChercher(JSONObject f) {
         if (f == null) return true;
         boolean complet = f.has("l") && (f.has("n") || f.has("df") || f.has("ds") || f.has("p") || f.has("c"));
@@ -195,8 +205,16 @@ final class Catalogue {
         dernierWiki = System.currentTimeMillis();
         StringBuilder v = new StringBuilder();
         for (String i : ids) v.append('"').append(i).append("\" ");
-        String q = "SELECT ?imdb ?l ?d ?n ?df ?ds ?p ?c WHERE { VALUES ?imdb { " + v + "} ?i wdt:P345 ?imdb ."
-            + " OPTIONAL { ?i rdfs:label ?l FILTER(LANG(?l)=\"fr\") } OPTIONAL { ?i schema:description ?d FILTER(LANG(?d)=\"fr\") }"
+        // La première langue qui a une réponse l'emporte.
+        List<String> langues = Mots.wikidata(), noms = new ArrayList<>(), textes = new ArrayList<>();
+        StringBuilder choix = new StringBuilder();
+        for (int i = 0; i < langues.size(); i++) {
+            noms.add("?l" + i); textes.add("?d" + i);
+            choix.append(" OPTIONAL { ?i rdfs:label ?l").append(i).append(" FILTER(LANG(?l").append(i).append(")=\"").append(langues.get(i)).append("\") }")
+                .append(" OPTIONAL { ?i schema:description ?d").append(i).append(" FILTER(LANG(?d").append(i).append(")=\"").append(langues.get(i)).append("\") }");
+        }
+        String q = "SELECT ?imdb (COALESCE(" + String.join(", ", noms) + ") AS ?l) (COALESCE(" + String.join(", ", textes) + ") AS ?d) ?n ?df ?ds ?p ?c WHERE { VALUES ?imdb { " + v + "} ?i wdt:P345 ?imdb ."
+            + choix
             + " OPTIONAL { ?i wdt:P1874 ?n } OPTIONAL { ?i wdt:P7595 ?df } OPTIONAL { ?i wdt:P7596 ?ds }"
             + " OPTIONAL { ?i wdt:P8055 ?p } OPTIONAL { ?i wdt:P11330 ?c } }";
         try {
@@ -234,7 +252,7 @@ final class Catalogue {
 
     private void enregistrer() {
         try {
-            JSONObject o = new JSONObject().put("version", 5).put("dates", new JSONObject(dates));
+            JSONObject o = new JSONObject().put("version", 5).put("langue", langue).put("dates", new JSONObject(dates));
             for (Map.Entry<String, List<Titre>> e : parPlat.entrySet()) {
                 JSONArray a = new JSONArray();
                 for (Titre t : e.getValue()) a.put(t.json());

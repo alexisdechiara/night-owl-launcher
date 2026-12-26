@@ -10,12 +10,10 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import org.json.JSONObject;
 
 /** L'horloge façon Nest Hub. Elle ne montre que des tendances, jamais ce qui a été regardé. */
@@ -63,7 +61,7 @@ final class Horloge extends FrameLayout {
         LinearLayout bloc = Ui.pile(c, true);
         heure = Ui.texte(c, "", nuit ? 280 : 188, encre, 0);
         heure.setLetterSpacing(-.035f); heure.setMaxLines(1);
-        heure.setText(new SimpleDateFormat("HH:mm", Locale.FRANCE).format(new Date()));
+        heure.setText(Mots.grandeHeure());
         date = Ui.texte(c, "", 26, encre, 2);
         bloc.addView(heure, Ui.lp(c, Ui.W, Ui.W, 0, 0));
         bloc.addView(date, Ui.lp(c, Ui.W, Ui.W, 6, 8));
@@ -94,7 +92,7 @@ final class Horloge extends FrameLayout {
         titre = Ui.texte(c, "", 24, 0xFF13283A, 0);
         titre.setMaxLines(2); titre.setEllipsize(android.text.TextUtils.TruncateAt.END);
         source = Ui.texte(c, "", 16, 0xFF40525F, 1);
-        t.addView(Ui.texte(c, "Une idée pour ce soir", 16, 0xFF40525F, 2));
+        t.addView(Ui.texte(c, Mots.de(R.string.idee_soir), 16, 0xFF40525F, 2));
         t.addView(titre, Ui.lp(c, Ui.W, Ui.W, 0, 5));
         t.addView(source, Ui.lp(c, Ui.W, Ui.W, 0, 5));
         carte.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
@@ -108,10 +106,8 @@ final class Horloge extends FrameLayout {
 
     private void actualiser() {
         if (nuit != estNuit()) construire();
-        Date n = new Date();
-        heure.setText(new SimpleDateFormat("HH:mm", Locale.FRANCE).format(n));
-        String d = new SimpleDateFormat("EEEE d MMMM", Locale.FRANCE).format(n);
-        d = Character.toUpperCase(d.charAt(0)) + d.substring(1);
+        heure.setText(Mots.grandeHeure());
+        String d = Mots.date(new Date());
         date.setText(nuit || meteo.isEmpty() ? d : d + "   " + meteo);
         if (!nuit && !idees.isEmpty() && tours++ % 5 == 0) {
             idee = idees.get(tours / 5 % idees.size());
@@ -129,21 +125,21 @@ final class Horloge extends FrameLayout {
         try {
             android.content.SharedPreferences r = Prive.de(c).reglages();
             JSONObject o = new JSONObject(Catalogue.lire("https://api.open-meteo.com/v1/forecast?latitude=" + r.getString("ville.lat", "48.86") + "&longitude=" + r.getString("ville.lon", "2.35") + "&current=temperature_2m,weather_code", null)).getJSONObject("current");
-            meteo = Math.round(o.getDouble("temperature_2m")) + "° à " + r.getString("ville", "Paris") + ", " + ciel(o.getInt("weather_code"));
+            meteo = Mots.de(R.string.meteo_ville, Math.round(o.getDouble("temperature_2m")), r.getString("ville", "Paris"), ciel(o.getInt("weather_code")));
             h.post(() -> { if (isAttachedToWindow()) { tours = Math.max(tours, 1); actualiser(); } });
         } catch (Exception e) { Log.w("Accueil", "météo : " + e.getMessage()); }
     }
 
     private static String ciel(int n) {
-        if (n == 0) return "ciel clair";
-        if (n <= 2) return "quelques nuages";
-        if (n == 3) return "couvert";
-        if (n <= 48) return "brouillard";
-        if (n <= 57) return "bruine";
-        if (n <= 67) return "pluie";
-        if (n <= 77) return "neige";
-        if (n <= 82) return "averses";
-        if (n <= 86) return "averses de neige";
-        return "orage";
+        if (n == 0) return Mots.de(R.string.ciel_clair);
+        if (n <= 2) return Mots.de(R.string.ciel_nuages);
+        if (n == 3) return Mots.de(R.string.ciel_couvert);
+        if (n <= 48) return Mots.de(R.string.ciel_brouillard);
+        if (n <= 57) return Mots.de(R.string.ciel_bruine);
+        if (n <= 67) return Mots.de(R.string.ciel_pluie);
+        if (n <= 77) return Mots.de(R.string.ciel_neige);
+        if (n <= 82) return Mots.de(R.string.ciel_averses);
+        if (n <= 86) return Mots.de(R.string.ciel_averses_neige);
+        return Mots.de(R.string.ciel_orage);
     }
 }

@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="langue">ru</string>
+    <string name="annuler">Отмена</string>
+    <string name="enregistrer">Сохранить</string>
+    <string name="retirer">Убрать</string>
+    <string name="ajouter">Добавить</string>
+    <string name="ouvrir">Открыть</string>
+    <string name="fermer">Закрыть</string>
+    <string name="chercher">Найти</string>
+    <string name="plus_tard">Позже</string>
+    <string name="ouvrir_reglage">Открыть настройку</string>
+    <string name="personnaliser">Настройка</string>
+    <string name="masquer">Скрыть</string>
+    <string name="montrer">Показать</string>
+    <string name="activer">Включить</string>
+    <string name="active">Включено</string>
+    <string name="arreter">Остановить</string>
+    <string name="lancer">Запустить</string>
+    <string name="effacer">Стереть</string>
+    <string name="changer">Изменить</string>
+    <string name="definir">Выбрать</string>
+    <string name="installer">Установить</string>
+    <string name="actualiser">Обновить</string>
+    <string name="termine">Готово</string>
+    <string name="appareil_tablette">на планшете</string>
+    <string name="appareil_smartphone">на телефоне</string>
+    <string name="en_ligne">В сети</string>
+    <string name="inactif">Не активен</string>
+    <string name="ne_pas_deranger">Не беспокоить</string>
+    <string name="en_direct">В эфире</string>
+    <string name="en_direct_badge">В ЭФИРЕ</string>
+    <string name="statut_inconnu">Статус неизвестен</string>
+    <string name="via">%1$s через %2$s</string>
+    <string name="valeur_de">%1$s: %2$s</string>
+    <string name="hors_ligne">Не в сети</string>
+    <string name="nom_et_icone">Название и значок</string>
+    <string name="apparence_aide">Введите нужное название, например Reddit, затем выберите один из предложенных значков или изображение с планшета.</string>
+    <string name="icone_choisie">Выбранный значок</string>
+    <string name="nom_affiche">Отображаемое название</string>
+    <string name="image_tablette">Изображение с планшета</string>
+    <string name="remettre_pack">Вернуть значок из набора</string>
+    <string name="remettre_original">Вернуть исходный</string>
+    <string name="icone_appli">Значок приложения</string>
+    <string name="sur_le_web">В интернете</string>
+    <string name="chercher_site">Искать на сайте</string>
+    <string name="chercher_site_aide">Введите адрес сайта этого приложения, чтобы увидеть его значки.</string>
+    <string name="adresse_site">Адрес сайта</string>
+    <string name="chercher_site_texte">Введите адрес сервиса, например reddit.com.</string>
+    <string name="recherche_en_cours">Поиск…</string>
+    <string name="icone_site">Значок сайта</string>
+    <string name="icones_aucune">На %1$s значков не найдено. Проверьте Wi-Fi или попробуйте другой адрес.</string>
+    <string name="icones_trouvees">Найдено на %1$s</string>
+    <string name="image_illisible">Не удалось открыть это изображение. Выберите другое.</string>
+    <string name="icone_non_enregistree">Не удалось сохранить значок.</string>
+    <string-array name="sons">
+        <item>Дождь</item>
+        <item>Волны</item>
+        <item>Ветер</item>
+        <item>Костёр</item>
+        <item>Коричневый шум</item>
+        <item>Розовый шум</item>
+        <item>Белый шум</item>
+        <item>Вентилятор</item>
+    </string-array>
+    <string name="mode_detente">Режим отдыха</string>
+    <string name="detente_en_cours">Играет фоновый звук.</string>
+    <string name="discord_annule">Подключение к Discord отменено.</string>
+    <string name="discord_refus">Discord отклонил подключение (%1$s).</string>
+    <string name="discord_injoignable">Discord недоступен. Проверьте Wi-Fi.</string>
+    <string name="icone_navigateur">Значок из браузера</string>
+    <string name="nom">Название</string>
+    <string name="epingle_titre">Добавить это веб-приложение?</string>
+    <string name="epingle_texte">Оно появится среди ваших платформ на главном экране и будет открываться одним касанием, без трендов и рекомендаций.</string>
+    <string name="epingle_echec">Не удалось добавить. Начните заново из браузера.</string>
+    <string name="discord_connecte">Аккаунт Discord подключён.</string>
+    <string name="toutes_applis">Все приложения</string>
+    <string name="reprendre">Продолжить просмотр</string>
+    <string name="ma_liste">Мой список</string>
+    <string name="mes_chaines">Мои каналы Twitch</string>
+    <string name="pour_toi">Для вас</string>
+    <string name="tendances">Популярное на %1$s</string>
+    <string name="titres_arrivent">Подборки загружаются. Если ничего не появится, проверьте Wi-Fi.</string>
+    <string name="aucune_rangee">Нет рядов для показа. Вернуть их можно в разделе «Настройка».</string>
+    <string name="chaine_aide">Введите название или вставьте ссылку</string>
+    <string name="chaine_ajouter">Добавить канал</string>
+    <string name="mettre_en_premier">Поставить первым</string>
+    <string name="chaine_retirer">Убрать из моих каналов</string>
+    <string name="chaines_titre">Добавить каналы Twitch</string>
+    <string name="chaines_texte">Введите название или вставьте ссылку. Чтобы добавить несколько, разделите их пробелом или запятой.</string>
+    <string name="chaines_aucune">Новых каналов не распознано.</string>
+    <string name="serie">Сериал</string>
+    <string name="film">Фильм</string>
+    <string name="derniere_lecture">Последний просмотр, %1$s</string>
+    <string name="reprendre_sur">Продолжить на %1$s</string>
+    <string name="regarder_sur">Смотреть на %1$s</string>
+    <string name="dans_ma_liste">В моём списке</string>
+    <string name="liste_ajouter">Добавить в мой список</string>
+    <string name="liste_retirer">Убрать из моего списка</string>
+    <string-array name="lundiz_noms">
+        <item>Гостиная</item>
+        <item>Червячки</item>
+        <item>Экспедиция</item>
+        <item>Студия</item>
+        <item>Гольф</item>
+        <item>Вершина</item>
+        <item>Особняк</item>
+        <item>Звонок</item>
+    </string-array>
+    <string-array name="fonds_noms">
+        <item>Набережная</item>
+        <item>Старый город</item>
+        <item>Порт</item>
+        <item>Париж</item>
+        <item>Токио</item>
+        <item>Нью-Йорк</item>
+        <item>Горы</item>
+        <item>Лес</item>
+        <item>Воздушные шары</item>
+        <item>Сатурн</item>
+        <item>На Луне</item>
+        <item>Галактика</item>
+        <item>Морские глубины</item>
+        <item>Северное сияние</item>
+        <item>Фонарики</item>
+    </string-array>
+    <string name="pas_de_grande_image">В макете «Сначала приложения» нет большого изображения.</string>
+    <string name="lundiz_titre">Сегодня Lundiz!</string>
+    <string name="lundiz_texte">Сегодня вечером стримеры играют вместе.\nПосмотрите, кто в эфире среди ваших подписок.</string>
+    <string name="mes_suivis">Мои подписки на Twitch</string>
+    <string name="revoir_films">Вернуться к фильмам</string>
+    <string name="bonne_nuit">Доброй ночи</string>
+    <string name="bonjour">Здравствуйте</string>
+    <string name="bonsoir">Добрый вечер</string>
+    <string name="tu_regardais">Вы смотрели «%1$s».</string>
+    <string name="non_installe">%1$s: приложение не установлено.</string>
+    <string name="duree_min">%1$d мин</string>
+    <string name="duree_h">%1$d ч</string>
+    <string name="duree_h_min">%1$d ч %2$02d</string>
+    <string name="genre_action">Боевик</string>
+    <string name="genre_aventure">Приключения</string>
+    <string name="genre_animation">Анимация</string>
+    <string name="genre_biographie">Биография</string>
+    <string name="genre_comedie">Комедия</string>
+    <string name="genre_policier">Криминал</string>
+    <string name="genre_documentaire">Документальный</string>
+    <string name="genre_drame">Драма</string>
+    <string name="genre_famille">Семейный</string>
+    <string name="genre_fantastique">Фэнтези</string>
+    <string name="genre_histoire">История</string>
+    <string name="genre_horreur">Ужасы</string>
+    <string name="genre_musique">Музыка</string>
+    <string name="genre_comedie_musicale">Мюзикл</string>
+    <string name="genre_mystere">Детектив</string>
+    <string name="genre_romance">Мелодрама</string>
+    <string name="genre_science_fiction">Фантастика</string>
+    <string name="genre_sport">Спорт</string>
+    <string name="genre_thriller">Триллер</string>
+    <string name="genre_guerre">Военный</string>
+    <string name="genre_western">Вестерн</string>
+    <string name="genre_telerealite">Реалити-шоу</string>
+    <string name="genre_court_metrage">Короткометражка</string>
+    <string name="ouvert_recemment">открыто недавно</string>
+    <string name="ouvert_hier">открыто вчера</string>
+    <plurals name="ouvert_jours">
+        <item quantity="one">открыто %1$d день назад</item>
+        <item quantity="few">открыто %1$d дня назад</item>
+        <item quantity="many">открыто %1$d дней назад</item>
+        <item quantity="other">открыто %1$d дня назад</item>
+    </plurals>
+    <string name="lien_introuvable">Прямая ссылка не найдена. Найдите «%1$s» в %2$s.</string>
+    <string name="batterie_pourcent">%1$d %%</string>
+    <string name="batterie_charge">%1$d %%, заряжается</string>
+    <string name="pause_a">Пауза в %1$s</string>
+    <string name="images_aucune_appli">Нет приложения, которое может открыть ваши изображения.</string>
+    <string name="ne_s_ouvre_plus">%1$s больше не открывается. Уберите и добавьте снова из браузера.</string>
+    <string name="lache_retirer">Отпустите здесь, чтобы убрать %1$s</string>
+    <string name="retirer_question">Убрать %1$s?</string>
+    <string name="retirer_web_texte">Чтобы вернуть, нужно будет снова добавить из браузера.</string>
+    <string name="est_retire">%1$s убрано. Вернуть можно в разделе «Настройка».</string>
+    <string name="web_defaut">Сначала выберите этот главный экран по умолчанию: только ему Android предлагает веб-приложения.</string>
+    <string name="web_ajouter">Веб-приложение</string>
+    <string name="web_texte">1. Введите адрес и нажмите «Открыть».\n2. В меню браузера выберите «Добавить на главный экран» или «Установить», иногда это в разделе «Ещё».\n3. Вернитесь сюда и подтвердите.\n\nВ Firefox ваши расширения работают и в этих веб-приложениях, например блокировщик рекламы uBlock Origin.</string>
+    <string name="aucun_navigateur">Браузер не найден.</string>
+    <string name="aucun_magasin">Магазин приложений не найден.</string>
+    <string name="changer_nom_icone">Изменить название или значок</string>
+    <string name="deplacer_gauche">Сдвинуть влево</string>
+    <string name="deplacer_droite">Сдвинуть вправо</string>
+    <string name="retirer_accueil">Убрать с главного экрана</string>
+    <string name="barre_android">Настроить панель Android</string>
+    <string name="barre_android_texte">Откроется главный экран Android. Удерживайте приложение и перетащите его на нижнюю панель или уберите оттуда. Вернитесь кнопкой «Главный экран».\n\nДобавьте в таком порядке:\n%1$s</string>
+    <string name="barre_android_echec">Главный экран Android нельзя открыть отсюда.</string>
+    <string name="lache_retirer_barre">Отпустите здесь, чтобы убрать %1$s с панели</string>
+    <string name="detente">Отдых</string>
+    <string name="minuteur">Таймер</string>
+    <string name="minuteur_sommeil">Таймер сна</string>
+    <string name="titres_reprendre">История просмотра</string>
+    <string name="titres_actives">История просмотра, включена</string>
+    <string name="titres_desactives">История просмотра, выключена</string>
+    <string name="nocturne">Ночной режим</string>
+    <string name="nocturne_active">Ночной режим, включён</string>
+    <string name="nocturne_desactive">Ночной режим, выключен</string>
+    <string name="muet">Без звука</string>
+    <string name="son_remettre">Включить звук</string>
+    <string name="son_couper">Выключить звук</string>
+    <string name="volume">Громкость</string>
+    <string name="luminosite">Яркость</string>
+    <string name="luminosite_reglages">Настройки яркости</string>
+    <string name="wifi_reglages">Настройки Wi-Fi</string>
+    <string name="bluetooth_reglages">Настройки Bluetooth</string>
+    <string name="horloge">Часы</string>
+    <string name="horloge_grande">Большие часы</string>
+    <string name="suivis_twitch">Подписки Twitch</string>
+    <string name="film_hasard">Случайный фильм</string>
+    <string name="film_hasard_proposer">Предложить случайный фильм</string>
+    <string name="catalogues_pas_recus">Каталоги ещё не получены.</string>
+    <string name="presence_montre">Discord Rich Presence, показывает %1$s</string>
+    <string name="amis_discord">Друзья в Discord</string>
+    <string name="amis_connectes_acces">Друзья в Discord, кто в сети</string>
+    <string name="pile">Фото друзей</string>
+    <string name="pile_long">Фото друзей в Discord, кто в сети</string>
+    <string name="ami_discord">Друг в Discord</string>
+    <string name="ami_discord_statut">Друг в Discord и его статус</string>
+    <string name="tiroir">Список приложений</string>
+    <string name="parametres_android">Настройки Android</string>
+    <string name="parametres_android_long">Настройки Android</string>
+    <string name="personnaliser_accueil">Настроить главный экран</string>
+    <string name="titres_couper_question">Выключить историю просмотра?</string>
+    <string name="titres_couper_texte">«Продолжить просмотр», «Мой список», «Для вас» и ваши каналы Twitch исчезнут с главного экрана, а просмотры больше не будут записываться.\n\nНичего не удаляется: нажмите на перечёркнутый глаз, затем «Записывать просмотры», чтобы всё вернуть.</string>
+    <string name="desactiver">Выключить</string>
+    <string name="rien_note">Ничего не записывается.</string>
+    <string name="de_nouveau_notes">Просмотры снова записываются.</string>
+    <string name="ecran_lire_texte">В открывшемся списке нажмите «%1$s» и включите службу. Android описывает это как широкий доступ, потому что более узкого не предлагает. %2$s Сохраняются только сериал и серия, а при выключенной истории просмотра не читается ничего.</string>
+    <string name="ecran_lire_netflix">Netflix читается вне видеоплеера, потому что в плеере этого названия нет. Остальные читаются только в плеере.</string>
+    <string name="ecran_lire_lecteur">Читается только их видеоплеер.</string>
+    <string name="beta">Бета</string>
+    <string name="titres_aide">Главный экран запоминает, что вы смотрите, чтобы быстрее продолжить. Некоторые названия могут отсутствовать или распознаваться неверно.</string>
+    <string name="titres_coupes">Ничего не записывается, а «Продолжить просмотр», «Мой список» и «Для вас» скрыты. Ваши записи сохранены.</string>
+    <string name="titres_notes">Просмотры записываются на планшете в зашифрованном виде. По названиям также ищутся изображения в интернете.</string>
+    <string name="suivi_absent">Не хватает разрешения: без него записываются только фильмы, запущенные с главного экрана.</string>
+    <string name="autoriser">Разрешить</string>
+    <string name="code_titre">Нужна блокировка экрана</string>
+    <string name="code_texte">Задайте код для планшета. Он также защитит скрытые приложения.</string>
+    <string name="code_choisir">Задать код</string>
+    <string name="applis_discretes">Скрытые приложения</string>
+    <string name="accueil_defaut_ok">Теперь это ваш главный экран по умолчанию.</string>
+    <string name="lache_epingler">Отпустите здесь, чтобы закрепить %1$s на панели</string>
+    <string name="est_epingle">%1$s теперь на нижней панели.</string>
+    <string name="rechercher_applis">Поиск приложений</string>
+    <string name="lundiz_debloque">Lundiz разблокирован. Ищите в разделе «Настройка», «Большое изображение».</string>
+    <string name="lundiz_cache">Lundiz снова скрыт.</string>
+    <string name="effacer_question">Стереть всё?</string>
+    <string name="effacer_texte">«Продолжить просмотр», «Мой список» и исключённые названия будут удалены с планшета. Отменить это нельзя.</string>
+    <string name="tout_effacer">Стереть всё</string>
+    <string name="presence_aide">Покажите друзьям в Discord, что вы смотрите.</string>
+    <string name="indisponible">Недоступно</string>
+    <string name="discord_sans_module">Эта версия приложения собрана без модуля Discord. В файле README проекта описано, как его добавить.</string>
+    <string name="compte">Аккаунт</string>
+    <string name="discord_accord">Discord откроется в браузере и попросит согласия. Главный экран не видит ваш пароль. Он хранит на планшете в зашифрованном виде доступ, ограниченный вашей активностью и списком друзей. Друзья читаются, только если вы об этом попросите.</string>
+    <string name="connecter_compte">Подключить аккаунт</string>
+    <string name="discord_rien">Аккаунт подключён. Ничего не показывается.</string>
+    <string name="discord_rien_prive">Аккаунт подключён. Пока история просмотра выключена, ничего не показывается.</string>
+    <string name="discord_attente">Аккаунт подключён. Запустите видео, чтобы его показать.</string>
+    <string name="en_ce_moment">Сейчас: %1$s.</string>
+    <string name="montrer_regarde">Показывать, что я смотрю</string>
+    <string name="montrer_titre">Показывать и название</string>
+    <string name="deconnecter">Отключить</string>
+    <string name="amis">Друзья</string>
+    <string name="amis_voir_aide">Смотрите, кто в сети, не открывая Discord.</string>
+    <string name="amis_voir">Показывать друзей</string>
+    <string name="autorisation">Разрешение</string>
+    <string name="suivi_pourquoi">Чтобы знать, какое приложение играет видео, нужно включить отслеживание воспроизведения.</string>
+    <string name="suivi_activer">Включить отслеживание</string>
+    <string name="applis_montrees">Показываемые приложения</string>
+    <string name="aucune_streaming">Стриминговые приложения не установлены.</string>
+    <string name="applis_montrees_aide">Скрытые приложения и названия, исключённые из «Продолжить просмотр», никогда не показываются. После паузы видео отображается ещё десять минут.</string>
+    <string name="navigateur">Браузер</string>
+    <string name="videos_de">Видео в %1$s</string>
+    <string name="navigateur_aide">Показывает все видео и звуки из этого браузера, включая веб-приложения, без выбора сайта. Заголовок приватной вкладки никогда не показывается. Сайт указывается, если он есть в заголовке страницы.</string>
+    <string name="affichage">Вид</string>
+    <string name="exemple_episode">S1 E3 · Прошлое и настоящее</string>
+    <string name="apercu_exemple">Предпросмотр с примером. Запустите видео, чтобы увидеть настоящий.</string>
+    <string name="apercu_en_cours">Предпросмотр того, что вы сейчас смотрите.</string>
+    <string name="en_titre">В заголовке</string>
+    <string name="la_plateforme">Платформа</string>
+    <string name="la_video">Видео</string>
+    <string name="titre">Название</string>
+    <string name="ligne_1">Строка 1</string>
+    <string name="ligne_2">Строка 2</string>
+    <string name="vide">Пусто</string>
+    <string name="modifier">Изменить «%1$s»: %2$s</string>
+    <string name="grande_image">Большое изображение</string>
+    <string name="affiche">Постер</string>
+    <string name="logo">Логотип</string>
+    <string name="affiche_aide">Если постер неизвестен, как на Twitch или YouTube, вместо него ставится логотип. Чтобы найти постер, название ищется в Wikidata и Cinemeta.</string>
+    <string name="badge">Значок</string>
+    <string name="appareil">Устройство</string>
+    <string name="aucun">Нет</string>
+    <string name="temps">Время</string>
+    <string name="progression">Ход</string>
+    <string name="ecoule">Прошло</string>
+    <string name="sous_ton_nom">Под вашим именем в списках</string>
+    <string name="affichage_origine">Исходный вид</string>
+    <string name="regarde">Смотрит %1$s</string>
+    <string name="appli">Прил.</string>
+    <string name="episode">Серия</string>
+    <string name="inserer">Вставить: %1$s</string>
+    <string name="modele_aide">Напишите текст и вставьте то, что меняется само. %1$s — это серия, а на Twitch и YouTube канал.</string>
+    <string name="d_origine">Исходный</string>
+    <string name="sur_discord">%1$s, %2$s в Discord</string>
+    <plurals name="connectes">
+        <item quantity="one">%1$d в сети</item>
+        <item quantity="few">%1$d в сети</item>
+        <item quantity="many">%1$d в сети</item>
+        <item quantity="other">%1$d в сети</item>
+    </plurals>
+    <string name="amis_nombre">Друзья в Discord, %1$s</string>
+    <string name="discord_abord">Сначала подключите аккаунт Discord.</string>
+    <string name="discord_reglages">Открыть настройки Discord</string>
+    <string name="amis_masques">Скрыты, пока история просмотра выключена.</string>
+    <string name="discord_connexion">Подключение к Discord…</string>
+    <string name="personne">Никого нет в сети.</string>
+    <string name="personne_titre">Никого нет в сети</string>
+    <string name="amis_tous">Все друзья</string>
+    <string name="amis_connectes">В сети</string>
+    <string name="ami_garder">Нажмите на друга, чтобы его фото и статус были в быстром доступе.</string>
+    <string name="afficher_autres">Показать остальных (%1$d)</string>
+    <string name="reglage">Настройка</string>
+    <string name="amis_photos">Стопка фото в быстром доступе</string>
+    <string name="amis_confidentialite">Discord показывает вас в сети, пока открыт главный экран, и ещё минуту после. Список остаётся в памяти. На планшет записывается только идентификатор выбранного друга.</string>
+    <string name="dans_acces">%1$s, в быстром доступе</string>
+    <string name="acces_retirer">%1$s, %2$s. Убрать из быстрого доступа</string>
+    <string name="acces_mettre">%1$s, %2$s. Добавить в быстрый доступ</string>
+    <string name="son">Звук</string>
+    <string name="volume_son">Громкость звука</string>
+    <string name="volume_valeur">Громкость: %1$d %%</string>
+    <string name="continuer_video">Продолжать во время видео</string>
+    <string name="arret_auto">Автоматическая остановка</string>
+    <string name="jamais">Никогда</string>
+    <string name="son_continue">Звук играет, пока вы его не остановите.</string>
+    <string name="arret_a">Плавно остановится в %1$s.</string>
+    <string name="acouphene">Шум в ушах</string>
+    <string name="frequence_retirer">Убрать мою частоту из звука</string>
+    <string name="frequence_acouphene">Частота шума в ушах</string>
+    <string name="frequence">Частота: %1$s Гц</string>
+    <string name="revenir_ambiance">Вернуться к фоновому звуку</string>
+    <string name="ecouter_note">Послушать тон</string>
+    <string name="note_aide">Слушайте тон и двигайте ползунок, пока он не станет похож на ваш шум в ушах.</string>
+    <string name="acouphene_avertissement">Мягкий звук может мешать меньше, чем тишина, но это не лечение. Держите громкость низкой. Если шум появился недавно, слышен только с одной стороны или сопровождается ухудшением слуха, скорее обратитесь к врачу.</string>
+    <string name="plus_de_sons">Больше звуков</string>
+    <string name="noice_aide">Noice — свободное приложение со множеством записанных фоновых звуков, которые можно смешивать.</string>
+    <string name="noice_ouvrir">Открыть Noice</string>
+    <string name="noice_voir">Посмотреть Noice на F-Droid</string>
+    <string name="suivi_titre">Отслеживать, что играет</string>
+    <string name="suivi_texte">Android просит доступ к уведомлениям, он шире, чем нужно. Главный экран читает только то, что играет в этих приложениях: %1$s. Tor, браузер и другие приложения игнорируются, а в приватном режиме ничего не записывается. Если включить Discord Rich Presence, читается также то, что играет на других ваших платформах, например Twitch, и в Firefox, если вы его выберете, чтобы показать это в Discord.</string>
+    <string name="barre_retirer">Убрать с нижней панели</string>
+    <string name="barre_epingler">Закрепить на нижней панели</string>
+    <string name="discrete_non">Больше не скрывать</string>
+    <string name="discrete_oui">Скрыть (откроется по коду)</string>
+    <string name="infos_appli">Сведения и удаление</string>
+    <string name="reprendre_retirer">Убрать из «Продолжить просмотр»</string>
+    <string name="ne_plus_noter">Больше никогда не записывать это</string>
+    <string name="serie_nommer">Назвать сериал</string>
+    <string name="serie_a_nommer">Сериал без названия</string>
+    <string name="serie_question">Какой это сериал?</string>
+    <string name="serie_texte">%1$s передаёт только серию. Введите название один раз: потом сериал будет узнаваться по изображению.</string>
+    <string name="serie_texte_episode">%1$s передаёт только серию (%2$s). Введите название один раз: потом сериал будет узнаваться по изображению.</string>
+    <string name="serie_hors_ligne">Без подключения искать нельзя. Можно оставить введённое название.</string>
+    <string name="serie_garder">Оставить «%1$s», не выбирая</string>
+    <string name="serie_choisir">Выберите нужное название</string>
+    <string name="dernier_episode">Последняя серия?</string>
+    <string name="tu_t_endors">Засыпаете?</string>
+    <string name="il_est">Сейчас %1$s.</string>
+    <string name="choisis_quand">Выберите, когда остановить видео.</string>
+    <string name="continuer_sur">Продолжить на %1$s</string>
+    <string name="j_arrete">На сегодня хватит</string>
+    <string name="mettre_en_pause">Поставить видео на паузу</string>
+    <string name="choisir_heure">Выбрать время</string>
+    <string name="dans">Через %1$s</string>
+    <string name="pas_de_pause">Без паузы</string>
+    <string name="pas_de_minuteur">Таймер не запущен.</string>
+    <string name="pause_puis">Пауза в %1$s, затем экран погаснет сам.</string>
+    <string name="idee_soir">Идея на вечер</string>
+    <string name="meteo_ville">%2$s: %1$d°, %3$s</string>
+    <string name="ciel_clair">ясно</string>
+    <string name="ciel_nuages">небольшая облачность</string>
+    <string name="ciel_couvert">пасмурно</string>
+    <string name="ciel_brouillard">туман</string>
+    <string name="ciel_bruine">морось</string>
+    <string name="ciel_pluie">дождь</string>
+    <string name="ciel_neige">снег</string>
+    <string name="ciel_averses">ливни</string>
+    <string name="ciel_averses_neige">снегопад</string>
+    <string name="ciel_orage">гроза</string>
+    <string name="encore_question">Вы ещё смотрите?</string>
+    <string name="encore_oui">Да, продолжить</string>
+    <string name="encore_non">Выключить экран</string>
+    <string name="encore_compte">Без ответа: пауза и сон через %1$d с.\nКоснитесь экрана в любом месте, чтобы продолжить.</string>
+    <string name="video_en_pause">Видео ставится на паузу.</string>
+    <string-array name="onglets">
+        <item>Внешний вид</item>
+        <item>Большое изображение</item>
+        <item>Быстрый доступ</item>
+        <item>Приложения и ряды</item>
+        <item>В постели</item>
+        <item>Сервисы</item>
+    </string-array>
+    <string-array name="onglets_courts">
+        <item>Стиль</item>
+        <item>Фон</item>
+        <item>Доступ</item>
+        <item>Прилож.</item>
+        <item>Сон</item>
+        <item>Сервисы</item>
+    </string-array>
+    <string-array name="onglets_details">
+        <item>Макет, цвета, тексты</item>
+        <item>Фильмы, небо, иллюстрации</item>
+        <item>Кнопки сверху и нижняя панель</item>
+        <item>Порядок, названия, значки и размеры</item>
+        <item>Ночной режим, сон, часы</item>
+        <item>Подключения и приватность</item>
+    </string-array>
+    <string name="panneau_cote">Вернуться к боковой панели</string>
+    <string name="panneau_plein">Открыть настройки на весь экран</string>
+    <string name="onglet">Вкладка «%1$s»</string>
+    <string name="couleur">Цвет %1$s</string>
+    <string name="couleur_du_jour">Цвет дня: %1$s</string>
+    <string name="couleur_origine">Исходный цвет</string>
+    <string name="disposition">Макет</string>
+    <string name="disposition_nom">Макет «%1$s»</string>
+    <string name="dispo_affiche">Большой постер</string>
+    <string name="dispo_compacte">Компактный</string>
+    <string name="dispo_colonne">Колонка</string>
+    <string name="dispo_applis">Сначала приложения</string>
+    <string name="style">Стиль</string>
+    <string name="hero_fondue">Слитный</string>
+    <string name="hero_carte">Карточка</string>
+    <string name="hero_film">Рекомендация</string>
+    <string name="hero_derniere">Последний просмотр</string>
+    <string name="hero_illustration">Иллюстрация</string>
+    <string name="hero_tourne">Менять каждую минуту</string>
+    <string name="hero_suivi">Главный экран знает о фильмах, запущенных отсюда. Для запущенных в приложениях нужно включить отслеживание.</string>
+    <string name="lundiz_soiree">Вечер Lundiz</string>
+    <string name="lundiz_afficher">Показывать в понедельник вечером</string>
+    <string name="a_partir_de">Начиная с</string>
+    <string name="illustration">Иллюстрация</string>
+    <string name="illustration_nom">Иллюстрация «%1$s»</string>
+    <string name="au_hasard">Случайно</string>
+    <string name="lundiz_hasard">Каждый понедельник новая. Нажмите на кости ещё раз, чтобы выбрать другую.</string>
+    <string name="voir_apercu">Предпросмотр</string>
+    <string name="couleur_principale">Основной цвет</string>
+    <string name="couleur_suit">Цвет зависит от</string>
+    <string name="suit_theme">Темы</string>
+    <string name="suit_jour">Дня недели</string>
+    <string name="suit_image">Изображения</string>
+    <string name="couleur_jour_aide">Нажмите на день, чтобы изменить его цвет.</string>
+    <string name="theme">Тема</string>
+    <string name="theme_bleu">Синяя ночь</string>
+    <string name="theme_noir">Чёрная</string>
+    <string name="theme_prune">Слива</string>
+    <string name="theme_foret">Лес</string>
+    <string name="theme_braise">Угли</string>
+    <string name="theme_bougie">Свеча</string>
+    <string name="theme_lavande">Лаванда</string>
+    <string name="theme_ardoise">Сланец</string>
+    <string name="couleurs">Цвета «%1$s»</string>
+    <string name="taille_texte">Размер текста</string>
+    <string name="normale">Обычный</string>
+    <string name="petite">Маленький</string>
+    <string name="moyenne">Средний</string>
+    <string name="grande">Большой</string>
+    <string name="tres_grande">Очень большой</string>
+    <string name="textes_afficher">Какие тексты показывать</string>
+    <string name="noms_applis">Названия приложений</string>
+    <string name="noms_titres">Названия фильмов и сериалов</string>
+    <string name="tags">Метки: жанр, серия</string>
+    <string name="logos_titres">Логотип платформы на изображениях</string>
+    <string name="noms_rangees">Названия рядов</string>
+    <string name="au_lit">В постели</string>
+    <string name="nocturne_aide">Ночной режим Android делает теплее весь экран, включая видео. Расписание и интенсивность настраиваются в Android.</string>
+    <string name="nocturne_regler">Настроить ночной режим</string>
+    <string name="pixel_c_aide">На Pixel C он работает, только если в параметрах разработчика включено «Отключить аппаратное наложение». Android забывает это при каждой перезагрузке.</string>
+    <string name="options_developpeurs">Параметры разработчика</string>
+    <string name="nuit_commence">Ночь начинается в</string>
+    <string name="heure_ronde">%1$d:00</string>
+    <string name="minuit">Полночь</string>
+    <string name="soiree_proposer">Ночью предлагать остановиться после серии</string>
+    <string name="encore_demander">Спрашивать, смотрю ли я ещё</string>
+    <string name="demander_a">Спросить в</string>
+    <string name="redemander">Если отвечу «да», спросить снова</string>
+    <string name="non">Нет</string>
+    <string name="apres">Через %1$s</string>
+    <string name="encore_aide">Нет ответа в течение минуты: пауза и сон.</string>
+    <string name="encore_autorisation">Нет разрешения Android, чтобы показать вопрос и погасить экран.</string>
+    <string name="essayer">Проверить сейчас</string>
+    <string name="donner_autorisation">Дать разрешение</string>
+    <string name="service_demarre">Служба запускается, попробуйте через мгновение.</string>
+    <string name="paysage_garder">Держать главный экран горизонтально, даже лёжа</string>
+    <string name="films_series">Фильмы и сериалы</string>
+    <string name="toucher_film">Нажатие на фильм</string>
+    <string name="voir_fiche">Открыть описание</string>
+    <string name="le_lancer">Запустить</string>
+    <string name="format">Формат</string>
+    <string name="paysage">Горизонтальный</string>
+    <string name="taille">Размер</string>
+    <string name="applis_streaming">Стриминговые приложения</string>
+    <string name="taille_applis">Размер приложений</string>
+    <string name="taille_adaptee">По ширине экрана</string>
+    <string name="taille_fixe">Постоянный</string>
+    <string name="taille_choisie">Выбранный размер</string>
+    <string name="forme_logos">Форма логотипов</string>
+    <string name="arrondis">Скруглённые</string>
+    <string name="ronds">Круглые</string>
+    <string name="carres">Квадратные</string>
+    <string name="applis_aide">Нажмите на название, чтобы изменить название или значок.</string>
+    <string name="pack">Набор значков</string>
+    <string name="pack_nom">Набор значков: %1$s</string>
+    <string name="pack_aucun">Наборы не установлены. Установите набор, совместимый с Nova или ADW, из магазина приложений, и он появится здесь.</string>
+    <string name="icones_origine">Исходные значки</string>
+    <string name="pack_aide">Приложение, которого нет в наборе, сохраняет свой значок. Значок, выбранный вручную, всегда важнее.</string>
+    <string name="rangees">Ряды</string>
+    <string name="rangees_aide">Нажмите на название, чтобы изменить его.</string>
+    <string name="haut_ecran">Вверху экрана</string>
+    <string name="heure">Время</string>
+    <string name="batterie">Батарея</string>
+    <string name="date">Дата</string>
+    <string name="bas_ecran">Внизу экрана</string>
+    <string name="barre_montrer">Панель закреплённых приложений</string>
+    <string name="barre_cacher">Скрывать при прокрутке фильмов вниз</string>
+    <string name="barre_acces">Разместить на ней быстрый доступ</string>
+    <string name="meteo">Погода</string>
+    <string name="ville">Город: %1$s</string>
+    <string name="accueil_vie_privee">Главный экран и приватность</string>
+    <string name="accueil_defaut">Главный экран по умолчанию</string>
+    <string name="accueil_defaut_oui">Это приложение — ваш главный экран</string>
+    <string name="accueil_defaut_non">Android пока открывает старый главный экран</string>
+    <string name="historique">История</string>
+    <string name="historique_detail">«Продолжить просмотр», «Мой список» и исключённые названия</string>
+    <string name="discretes_detail">Запрашивает код планшета</string>
+    <string name="sources">Названия: OmniCatalogs, Streaming Catalogs, Cinemeta и Wikidata. Погода: Open-Meteo. Поиск логотипов: App Store.</string>
+    <string name="reinitialiser">Вернуть исходный главный экран</string>
+    <string name="reinitialiser_question">Вернуть исходный главный экран?</string>
+    <string name="reinitialiser_texte">Все параметры этой панели и приложения нижней панели вернутся к начальным значениям. История и список сохранятся.</string>
+    <string name="revenir">Вернуть</string>
+    <string name="encore_autoriser">Разрешить ночную проверку</string>
+    <string name="encore_autoriser_texte">В открывшемся списке нажмите «%1$s» и включите службу. Android описывает это как широкий доступ. Главный экран использует его, только чтобы показать вопрос поверх видео и погасить экран. Читать экран он не просит.</string>
+    <string name="services_connexions">Сервисы и подключения</string>
+    <string name="services_aide">Нажмите на сервис, чтобы открыть его и войти. Android скрывает аккаунты других приложений: нажмите «Аккаунт», чтобы отметить, вошли ли вы.</string>
+    <string name="catalogues">Каталоги фильмов</string>
+    <string name="catalogues_en_cours">Обновляются</string>
+    <string name="catalogues_jamais">Ещё не получены</string>
+    <string name="catalogues_recus">Получены: %1$s</string>
+    <string name="catalogues_a_jour">Каталоги обновлены.</string>
+    <string name="catalogues_injoignables">Каталоги недоступны. Проверьте Wi-Fi.</string>
+    <string name="suivi_lectures">Отслеживание воспроизведения</string>
+    <string name="suivi_oui">Видит, что играет в ваших приложениях</string>
+    <string name="suivi_non">Видит только фильмы, запущенные отсюда</string>
+    <string name="installee_simple">Установлено, просто открывается</string>
+    <string name="installee_injoignable">Установлено, каталог недоступен</string>
+    <string name="installee_attente">Установлено, каталог ещё не получен</string>
+    <plurals name="installee_titres">
+        <item quantity="one">Установлено, %1$d название</item>
+        <item quantity="few">Установлено, %1$d названия</item>
+        <item quantity="many">Установлено, %1$d названий</item>
+        <item quantity="other">Установлено, %1$d названия</item>
+    </plurals>
+    <string name="avec_lien">%1$s, с прямой ссылкой: %2$d</string>
+    <string name="connecte">Вход выполнен</string>
+    <string name="compte_question">Аккаунт?</string>
+    <string name="services_autres">Другие сервисы для установки</string>
+    <string name="services_autres_aide">«Установить» открывает страницу в магазине приложений. После установки приложение само появится на главном экране.</string>
+    <string name="sans_recommandations">%1$s, без рекомендаций</string>
+    <string name="avec_recommandations">%1$s, с рекомендациями</string>
+    <string name="ouvrir_nom">Открыть %1$s, %2$s</string>
+    <string name="rangee_nom">Название ряда</string>
+    <string name="nom_origine">Исходное название</string>
+    <string name="acces_affiches">Показанные кнопки быстрого доступа</string>
+    <string name="acces_aide">Удерживайте кнопку и перетащите, чтобы изменить порядок. Нажмите, чтобы убрать.</string>
+    <string name="acces_reste">Эта кнопка остаётся: она открывает эти настройки.</string>
+    <string name="a_ajouter">Можно добавить</string>
+    <string name="liste_fermer">Закрыть список</string>
+    <string name="plateforme_ajouter">Добавить платформу</string>
+    <string name="plateforme_aide">Добавленное здесь приложение открывается одним касанием. Если его нет в каталогах, не будет ни трендов, ни рекомендаций, ни «Продолжить просмотр».</string>
+    <string name="sur_accueil">%1$s теперь на главном экране.</string>
+    <string name="idee_arte">Бесплатно, фильмы и документалистика</string>
+    <string name="idee_m6">Бесплатно с аккаунтом, эфир и записи</string>
+    <string name="idee_pluto">Бесплатно с рекламой</string>
+    <string name="idee_kick">Бесплатно, трансляции стримеров</string>
+    <string name="idee_plex">Бесплатно с рекламой, а также ваши видео</string>
+    <string name="idee_jellyfin">Бесплатно, ваши видео с вашего сервера</string>
+    <string name="idee_rakuten">Прокат и бесплатные фильмы</string>
+    <string name="idee_abonnement">Подписка</string>
+    <string name="idee_mubi">Подписка, авторское кино</string>
+    <string name="pas_installee">Не установлено</string>
+    <string name="applis_epinglees">Закреплённые приложения</string>
+    <string name="epingles_aide">Удерживайте приложение и перетащите, чтобы изменить порядок. Нажмите, чтобы убрать.</string>
+    <string name="applis_ajouter">Добавить приложения</string>
+    <string name="barre_android_aide">В других приложениях показывается панель Android. У неё свой список, который Android оставляет только своему главному экрану.</string>
+    <string name="le_ciel">Небо</string>
+    <string name="fond_hasard">Каждый день новая иллюстрация. Нажмите на кости ещё раз, чтобы выбрать другую.</string>
+    <string-array name="fonds_themes">
+        <item>У моря</item>
+        <item>Города</item>
+        <item>Природа</item>
+        <item>Космос</item>
+        <item>Мечты</item>
+    </string-array>
+    <string name="lumiere">Освещение</string>
+    <string name="selon_soleil">По солнцу</string>
+    <string name="jour">День</string>
+    <string name="nuit_moment">Ночь</string>
+    <string name="fond_anime">Анимировать иллюстрации</string>
+    <string name="ville_nom">Название города</string>
+    <string name="ville_titre">Город для погоды</string>
+    <string name="ville_aucune">Город «%1$s» не найден.</string>
+    <string name="recherche_echec">Поиск не удался. Проверьте Wi-Fi.</string>
+    <string name="deplacer">Переместить %1$s</string>
+    <string name="monter_action">Выше</string>
+    <string name="descendre_action">Ниже</string>
+    <string name="veille">Вечерние часы</string>
+    <string name="suivi">Night Owl: сейчас играет</string>
+    <string name="nuit">Night Owl: ночная проверка</string>
+    <string name="nuit_texte">Ночью спрашивает, смотрите ли вы ещё. Если за минуту нет ответа, ставит видео на паузу и гасит экран планшета. Не читает то, что на экране.</string>
+    <string name="ecran">Night Owl: названия сериалов</string>
+    <string name="ecran_texte">Читает название сериала и серию в Netflix (главная и страницы описания) и в видеоплеере Crunchyroll и Prime Video для истории просмотра и Discord. Другие приложения не читаются, а при выключенной истории просмотра не читается ничего.</string>
+    <string name="titres_noter">Записывать просмотры</string>
+    <string name="ecran_titre">Улучшенное распознавание сериалов</string>
+    <string name="historique_vide">Пока пусто. Здесь появится то, что вы смотрите.</string>
+    <string name="historique_tout">Показать все (%1$d)</string>
+    <string name="reduire">Свернуть</string>
+    <string name="historique_effacer">Очистить историю</string>
+    <string name="historique_effacer_question">Очистить историю?</string>
+    <string name="historique_effacer_texte">Записи из «Продолжить просмотр» будут удалены с планшета. «Мой список» и ваши исправления останутся. Это нельзя отменить.</string>
+    <string name="corrige_par_toi">исправлено вами</string>
+    <string name="arrete_a">Остановлено на %1$s</string>
+    <string name="arrete_sur">Остановлено на %1$s из %2$s</string>
+    <string name="modifier_court">Изменить</string>
+    <string name="modifier_titre">Изменить: %1$s</string>
+    <string name="aujourdhui_a">сегодня в %1$s</string>
+    <string name="hier_a">вчера в %1$s</string>
+    <string name="le_a">%1$s в %2$s</string>
+    <string name="nom_donner">Указать название</string>
+    <string name="nom_changer">Изменить название</string>
+    <string name="nom_changer_texte">Исправление будет применяться каждый раз, когда это название появится снова.</string>
+    <string name="image_changer">Изменить изображение</string>
+    <string name="image_changer_texte">Найдите название, изображение которого вам нужно. Само название не изменится.</string>
+    <string name="image_choisir">Выберите изображение</string>
+    <string name="episode_changer">Изменить сезон или серию</string>
+    <string name="episode_changer_texte">Если изменить номер, остальные серии этого сезона сдвинутся так же.</string>
+    <string name="saison">Сезон</string>
+    <string name="episode_titre">Название серии</string>
+    <string name="corrections_oublier">Забыть мои исправления</string>
+    <string name="corrections_oubliees">Это название снова будет распознаваться автоматически.</string>
+    <string name="historique_retirer">Убрать из истории</string>
+    <string name="infos_modifier">Изменить данные</string>
+    <string name="recherche_hors_ligne">Без подключения искать нельзя.</string>
+    <string name="aucun_titre">Ничего не найдено.</string>
+    <string name="choix_film">%1$s, фильм</string>
+    <plurals name="ecran_aide">
+        <item quantity="one">%1$s не всегда передаёт название сериала. Эта функция читает его с экрана, чтобы находить больше названий и изображений. Без неё история тоже работает, и каждое название можно исправить вручную.</item>
+        <item quantity="few">%1$s не всегда передают название сериала. Эта функция читает его с экрана, чтобы находить больше названий и изображений. Без неё история тоже работает, и каждое название можно исправить вручную.</item>
+        <item quantity="many">%1$s не всегда передают название сериала. Эта функция читает его с экрана, чтобы находить больше названий и изображений. Без неё история тоже работает, и каждое название можно исправить вручную.</item>
+        <item quantity="other">%1$s не всегда передают название сериала. Эта функция читает его с экрана, чтобы находить больше названий и изображений. Без неё история тоже работает, и каждое название можно исправить вручную.</item>
+    </plurals>
+    <string name="ecran_amelioration">Улучшение</string>
+    <string name="ecran_switch">Улучшенное распознавание сериалов (бета)</string>
+</resources>

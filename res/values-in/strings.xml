@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="langue">id</string>
+    <string name="annuler">Batal</string>
+    <string name="enregistrer">Simpan</string>
+    <string name="retirer">Hapus</string>
+    <string name="ajouter">Tambah</string>
+    <string name="ouvrir">Buka</string>
+    <string name="fermer">Tutup</string>
+    <string name="chercher">Cari</string>
+    <string name="plus_tard">Nanti</string>
+    <string name="ouvrir_reglage">Buka setelan</string>
+    <string name="personnaliser">Sesuaikan</string>
+    <string name="masquer">Sembunyikan</string>
+    <string name="montrer">Tampilkan</string>
+    <string name="activer">Aktifkan</string>
+    <string name="active">Aktif</string>
+    <string name="arreter">Hentikan</string>
+    <string name="lancer">Mulai</string>
+    <string name="effacer">Hapus</string>
+    <string name="changer">Ubah</string>
+    <string name="definir">Tetapkan</string>
+    <string name="installer">Instal</string>
+    <string name="actualiser">Perbarui</string>
+    <string name="termine">Selesai</string>
+    <string name="appareil_tablette">di tablet</string>
+    <string name="appareil_smartphone">di ponsel</string>
+    <string name="en_ligne">Online</string>
+    <string name="inactif">Tidak aktif</string>
+    <string name="ne_pas_deranger">Jangan ganggu</string>
+    <string name="en_direct">Live</string>
+    <string name="en_direct_badge">LIVE</string>
+    <string name="statut_inconnu">Status tidak diketahui</string>
+    <string name="via">%1$s lewat %2$s</string>
+    <string name="valeur_de">%1$s: %2$s</string>
+    <string name="hors_ligne">Offline</string>
+    <string name="nom_et_icone">Nama dan ikon</string>
+    <string name="apparence_aide">Ketik nama yang kamu inginkan, misalnya Reddit, lalu ketuk salah satu ikon yang disarankan atau pakai gambar dari tablet.</string>
+    <string name="icone_choisie">Ikon terpilih</string>
+    <string name="nom_affiche">Nama yang ditampilkan</string>
+    <string name="image_tablette">Gambar dari tablet</string>
+    <string name="remettre_pack">Kembali ke ikon paket</string>
+    <string name="remettre_original">Kembali ke ikon asli</string>
+    <string name="icone_appli">Ikon aplikasi</string>
+    <string name="sur_le_web">Di web</string>
+    <string name="chercher_site">Cari di situs</string>
+    <string name="chercher_site_aide">Ketik alamat situs aplikasi ini untuk melihat ikonnya.</string>
+    <string name="adresse_site">Alamat situs</string>
+    <string name="chercher_site_texte">Ketik alamat layanan, misalnya reddit.com.</string>
+    <string name="recherche_en_cours">Mencari…</string>
+    <string name="icone_site">Ikon situs</string>
+    <string name="icones_aucune">Tidak ada ikon ditemukan di %1$s. Periksa Wi-Fi atau coba alamat lain.</string>
+    <string name="icones_trouvees">Ditemukan di %1$s</string>
+    <string name="image_illisible">Gambar ini tidak bisa dibuka. Pilih yang lain.</string>
+    <string name="icone_non_enregistree">Ikon tidak bisa disimpan.</string>
+    <string-array name="sons">
+        <item>Hujan</item>
+        <item>Ombak</item>
+        <item>Angin</item>
+        <item>Api unggun</item>
+        <item>Derau cokelat</item>
+        <item>Derau merah muda</item>
+        <item>Derau putih</item>
+        <item>Kipas angin</item>
+    </string-array>
+    <string name="mode_detente">Mode santai</string>
+    <string name="detente_en_cours">Suara latar sedang diputar.</string>
+    <string name="discord_annule">Koneksi ke Discord dibatalkan.</string>
+    <string name="discord_refus">Discord menolak koneksi (%1$s).</string>
+    <string name="discord_injoignable">Discord tidak bisa dijangkau. Periksa Wi-Fi.</string>
+    <string name="icone_navigateur">Ikon browser</string>
+    <string name="nom">Nama</string>
+    <string name="epingle_titre">Tambahkan aplikasi web ini?</string>
+    <string name="epingle_texte">Aplikasi ini akan bergabung dengan platformmu di layar utama dan terbuka dengan satu ketukan, tanpa tren atau rekomendasi.</string>
+    <string name="epingle_echec">Gagal menambahkan. Ulangi dari browser.</string>
+    <string name="discord_connecte">Akun Discord terhubung.</string>
+    <string name="toutes_applis">Semua aplikasi</string>
+    <string name="reprendre">Lanjut menonton</string>
+    <string name="ma_liste">Daftarku</string>
+    <string name="mes_chaines">Channel Twitch-ku</string>
+    <string name="pour_toi">Untukmu</string>
+    <string name="tendances">Tren di %1$s</string>
+    <string name="titres_arrivent">Judul sedang dimuat. Periksa Wi-Fi jika tidak ada yang muncul.</string>
+    <string name="aucune_rangee">Tidak ada baris untuk ditampilkan. Kamu bisa menampilkannya lagi di Sesuaikan.</string>
+    <string name="chaine_aide">Ketik namanya atau tempel tautannya</string>
+    <string name="chaine_ajouter">Tambah channel</string>
+    <string name="mettre_en_premier">Taruh paling depan</string>
+    <string name="chaine_retirer">Hapus dari channel-ku</string>
+    <string name="chaines_titre">Tambah channel Twitch</string>
+    <string name="chaines_texte">Ketik nama atau tempel tautan. Untuk menambah beberapa, pisahkan dengan spasi atau koma.</string>
+    <string name="chaines_aucune">Tidak ada channel baru yang dikenali.</string>
+    <string name="serie">Serial</string>
+    <string name="film">Film</string>
+    <string name="derniere_lecture">Terakhir ditonton, %1$s</string>
+    <string name="reprendre_sur">Lanjutkan di %1$s</string>
+    <string name="regarder_sur">Tonton di %1$s</string>
+    <string name="dans_ma_liste">Ada di daftarku</string>
+    <string name="liste_ajouter">Tambah ke daftarku</string>
+    <string name="liste_retirer">Hapus dari daftarku</string>
+    <string-array name="lundiz_noms">
+        <item>Ruang tamu</item>
+        <item>Cacing</item>
+        <item>Ekspedisi</item>
+        <item>Studio</item>
+        <item>Golf</item>
+        <item>Puncak</item>
+        <item>Rumah besar</item>
+        <item>Panggilan</item>
+    </string-array>
+    <string-array name="fonds_noms">
+        <item>Tepi pantai</item>
+        <item>Kota tua</item>
+        <item>Pelabuhan</item>
+        <item>Paris</item>
+        <item>Tokyo</item>
+        <item>New York</item>
+        <item>Pegunungan</item>
+        <item>Hutan</item>
+        <item>Balon udara</item>
+        <item>Saturnus</item>
+        <item>Di Bulan</item>
+        <item>Galaksi</item>
+        <item>Laut dalam</item>
+        <item>Aurora</item>
+        <item>Lentera</item>
+    </string-array>
+    <string name="pas_de_grande_image">Tata letak “Aplikasi dulu” tidak punya gambar besar.</string>
+    <string name="lundiz_titre">Saatnya Lundiz!</string>
+    <string name="lundiz_texte">Para streamer bermain bersama malam ini.\nLihat siapa yang sedang live di antara channel yang kamu ikuti.</string>
+    <string name="mes_suivis">Channel yang kuikuti di Twitch</string>
+    <string name="revoir_films">Kembali ke film</string>
+    <string name="bonne_nuit">Selamat malam</string>
+    <string name="bonjour">Halo</string>
+    <string name="bonsoir">Selamat malam</string>
+    <string name="tu_regardais">Kamu tadi menonton %1$s.</string>
+    <string name="non_installe">%1$s belum terinstal.</string>
+    <string name="duree_min">%1$d mnt</string>
+    <string name="duree_h">%1$d jam</string>
+    <string name="duree_h_min">%1$d j %2$02d</string>
+    <string name="genre_action">Aksi</string>
+    <string name="genre_aventure">Petualangan</string>
+    <string name="genre_animation">Animasi</string>
+    <string name="genre_biographie">Biografi</string>
+    <string name="genre_comedie">Komedi</string>
+    <string name="genre_policier">Kriminal</string>
+    <string name="genre_documentaire">Dokumenter</string>
+    <string name="genre_drame">Drama</string>
+    <string name="genre_famille">Keluarga</string>
+    <string name="genre_fantastique">Fantasi</string>
+    <string name="genre_histoire">Sejarah</string>
+    <string name="genre_horreur">Horor</string>
+    <string name="genre_musique">Musik</string>
+    <string name="genre_comedie_musicale">Musikal</string>
+    <string name="genre_mystere">Misteri</string>
+    <string name="genre_romance">Romantis</string>
+    <string name="genre_science_fiction">Fiksi ilmiah</string>
+    <string name="genre_sport">Olahraga</string>
+    <string name="genre_thriller">Thriller</string>
+    <string name="genre_guerre">Perang</string>
+    <string name="genre_western">Western</string>
+    <string name="genre_telerealite">Reality show</string>
+    <string name="genre_court_metrage">Film pendek</string>
+    <string name="ouvert_recemment">baru saja dibuka</string>
+    <string name="ouvert_hier">dibuka kemarin</string>
+    <plurals name="ouvert_jours">
+        <item quantity="other">dibuka %1$d hari lalu</item>
+    </plurals>
+    <string name="lien_introuvable">Tautan langsung tidak ditemukan. Cari “%1$s” di %2$s.</string>
+    <string name="batterie_pourcent">%1$d%%</string>
+    <string name="batterie_charge">%1$d%%, mengisi daya</string>
+    <string name="pause_a">Jeda pukul %1$s</string>
+    <string name="images_aucune_appli">Tidak ada aplikasi yang bisa membuka gambarmu.</string>
+    <string name="ne_s_ouvre_plus">%1$s tidak bisa dibuka lagi. Hapus, lalu tambahkan lagi dari browser.</string>
+    <string name="lache_retirer">Lepas di sini untuk menghapus %1$s</string>
+    <string name="retirer_question">Hapus %1$s?</string>
+    <string name="retirer_web_texte">Untuk mengembalikannya, kamu harus menambahkannya lagi dari browser.</string>
+    <string name="est_retire">%1$s dihapus. Kamu bisa mengembalikannya di Sesuaikan.</string>
+    <string name="web_defaut">Jadikan dulu ini layar utama default: Android hanya menawarkan aplikasi web ke layar utama default.</string>
+    <string name="web_ajouter">Tambah aplikasi web</string>
+    <string name="web_texte">1. Ketik alamatnya, lalu ketuk Buka.\n2. Di menu browser, pilih “Tambahkan ke layar utama” atau “Instal”, kadang ada di bawah “Lainnya”.\n3. Kembali ke sini dan konfirmasi.\n\nDi Firefox, ekstensimu juga berfungsi di aplikasi web ini, seperti pemblokir iklan uBlock Origin.</string>
+    <string name="aucun_navigateur">Tidak ada browser ditemukan.</string>
+    <string name="aucun_magasin">Tidak ada toko aplikasi ditemukan.</string>
+    <string name="changer_nom_icone">Ubah nama atau ikon</string>
+    <string name="deplacer_gauche">Geser ke kiri</string>
+    <string name="deplacer_droite">Geser ke kanan</string>
+    <string name="retirer_accueil">Hapus dari layar utama</string>
+    <string name="barre_android">Atur bilah Android</string>
+    <string name="barre_android_texte">Layar utama Android akan terbuka. Tahan sebuah aplikasi lalu taruh di bilah bawahnya, atau keluarkan satu. Kembali dengan tombol Layar Utama.\n\nTaruh aplikasi ini, sesuai urutan:\n%1$s</string>
+    <string name="barre_android_echec">Layar utama Android tidak bisa dibuka dari sini.</string>
+    <string name="lache_retirer_barre">Lepas di sini untuk menghapus %1$s dari bilah</string>
+    <string name="detente">Santai</string>
+    <string name="minuteur">Timer</string>
+    <string name="minuteur_sommeil">Timer tidur</string>
+    <string name="titres_reprendre">Riwayat tontonan</string>
+    <string name="titres_actives">Riwayat tontonan, aktif</string>
+    <string name="titres_desactives">Riwayat tontonan, nonaktif</string>
+    <string name="nocturne">Cahaya Malam</string>
+    <string name="nocturne_active">Cahaya Malam, aktif</string>
+    <string name="nocturne_desactive">Cahaya Malam, nonaktif</string>
+    <string name="muet">Bisukan</string>
+    <string name="son_remettre">Nyalakan lagi suara</string>
+    <string name="son_couper">Matikan suara</string>
+    <string name="volume">Volume</string>
+    <string name="luminosite">Kecerahan</string>
+    <string name="luminosite_reglages">Setelan kecerahan</string>
+    <string name="wifi_reglages">Setelan Wi-Fi</string>
+    <string name="bluetooth_reglages">Setelan Bluetooth</string>
+    <string name="horloge">Jam</string>
+    <string name="horloge_grande">Jam besar</string>
+    <string name="suivis_twitch">Diikuti di Twitch</string>
+    <string name="film_hasard">Film acak</string>
+    <string name="film_hasard_proposer">Sarankan film acak</string>
+    <string name="catalogues_pas_recus">Katalog belum diterima.</string>
+    <string name="presence_montre">Discord Rich Presence, menampilkan %1$s</string>
+    <string name="amis_discord">Teman Discord</string>
+    <string name="amis_connectes_acces">Teman Discord yang online</string>
+    <string name="pile">Foto teman</string>
+    <string name="pile_long">Foto teman Discord yang online</string>
+    <string name="ami_discord">Seorang teman Discord</string>
+    <string name="ami_discord_statut">Seorang teman Discord dan statusnya</string>
+    <string name="tiroir">Panel aplikasi</string>
+    <string name="parametres_android">Setelan Android</string>
+    <string name="parametres_android_long">Setelan Android</string>
+    <string name="personnaliser_accueil">Sesuaikan layar utama</string>
+    <string name="titres_couper_question">Nonaktifkan riwayat tontonan?</string>
+    <string name="titres_couper_texte">“Lanjut menonton”, “Daftarku”, “Untukmu” dan channel Twitch-mu hilang dari layar utama, dan yang kamu tonton tidak dicatat lagi.\n\nTidak ada yang dihapus: ketuk ikon mata yang dicoret, lalu “Catat yang kutonton”, untuk mengembalikan semuanya.</string>
+    <string name="desactiver">Nonaktifkan</string>
+    <string name="rien_note">Tidak ada yang dicatat.</string>
+    <string name="de_nouveau_notes">Judul dicatat lagi.</string>
+    <string name="ecran_lire_texte">Di daftar yang terbuka, ketuk “%1$s”, lalu aktifkan. Android menyebutnya akses luas, karena tidak menawarkan yang lebih sempit. %2$s Hanya serial dan episode yang disimpan, dan tidak ada yang dibaca saat riwayat tontonan nonaktif.</string>
+    <string name="ecran_lire_netflix">Netflix dibaca di luar pemutar video, karena pemutarnya tidak menampilkan nama ini. Yang lain hanya dibaca di pemutarnya.</string>
+    <string name="ecran_lire_lecteur">Hanya pemutar videonya yang dibaca.</string>
+    <string name="beta">Beta</string>
+    <string name="titres_aide">Layar utama mencatat yang kamu tonton agar lebih cepat dilanjutkan. Beberapa judul mungkin tidak ada atau salah dikenali.</string>
+    <string name="titres_coupes">Tidak ada yang dicatat, dan “Lanjut menonton”, “Daftarku” dan “Untukmu” disembunyikan. Judulmu masih ada.</string>
+    <string name="titres_notes">Judulmu dicatat di tablet dan dienkripsi. Namanya juga dipakai untuk mencari gambarnya secara online.</string>
+    <string name="suivi_absent">Ada izin yang belum diberikan: tanpa izin itu, hanya film yang dimulai dari layar utama yang dicatat.</string>
+    <string name="autoriser">Izinkan</string>
+    <string name="code_titre">Perlu kunci layar</string>
+    <string name="code_texte">Pilih kode untuk tablet. Kode ini juga akan melindungi aplikasi rahasia.</string>
+    <string name="code_choisir">Pilih kode</string>
+    <string name="applis_discretes">Aplikasi rahasia</string>
+    <string name="accueil_defaut_ok">Ini sudah menjadi layar utama default-mu.</string>
+    <string name="lache_epingler">Lepas di sini untuk menyematkan %1$s ke bilah</string>
+    <string name="est_epingle">%1$s ada di bilah bawah.</string>
+    <string name="rechercher_applis">Cari aplikasi</string>
+    <string name="lundiz_debloque">Lundiz terbuka. Temukan di Sesuaikan, Gambar besar.</string>
+    <string name="lundiz_cache">Lundiz disembunyikan lagi.</string>
+    <string name="effacer_question">Hapus semuanya?</string>
+    <string name="effacer_texte">“Lanjut menonton”, “Daftarku” dan judul yang dikecualikan akan dihapus dari tablet. Ini tidak bisa dibatalkan.</string>
+    <string name="tout_effacer">Hapus semuanya</string>
+    <string name="presence_aide">Tunjukkan ke teman Discord-mu apa yang kamu tonton.</string>
+    <string name="indisponible">Tidak tersedia</string>
+    <string name="discord_sans_module">Versi aplikasi ini dibuat tanpa modul Discord. File README proyek menjelaskan cara menambahkannya.</string>
+    <string name="compte">Akun</string>
+    <string name="discord_accord">Discord terbuka di browser dan meminta persetujuanmu. Layar utama tidak melihat kata sandimu. Aplikasi hanya menyimpan akses terbatas ke status aktivitas dan daftar temanmu, terenkripsi di tablet. Daftar temanmu hanya dibaca jika kamu memintanya.</string>
+    <string name="connecter_compte">Hubungkan akunku</string>
+    <string name="discord_rien">Akun terhubung. Tidak ada yang ditampilkan.</string>
+    <string name="discord_rien_prive">Akun terhubung. Tidak ada yang ditampilkan selama riwayat tontonan nonaktif.</string>
+    <string name="discord_attente">Akun terhubung. Putar video untuk menampilkannya.</string>
+    <string name="en_ce_moment">Saat ini: %1$s.</string>
+    <string name="montrer_regarde">Tampilkan yang kutonton</string>
+    <string name="montrer_titre">Tampilkan juga judulnya</string>
+    <string name="deconnecter">Putuskan</string>
+    <string name="amis">Teman</string>
+    <string name="amis_voir_aide">Lihat siapa yang online tanpa membuka Discord.</string>
+    <string name="amis_voir">Lihat temanku</string>
+    <string name="autorisation">Izin</string>
+    <string name="suivi_pourquoi">Untuk mengetahui aplikasi mana yang memutar video, pelacakan pemutaran harus diaktifkan.</string>
+    <string name="suivi_activer">Aktifkan pelacakan</string>
+    <string name="applis_montrees">Aplikasi yang ditampilkan</string>
+    <string name="aucune_streaming">Tidak ada aplikasi streaming terinstal.</string>
+    <string name="applis_montrees_aide">Aplikasi rahasia dan judul yang dikecualikan dari “Lanjut menonton” tidak pernah ditampilkan. Setelah dijeda, video tetap ditampilkan selama sepuluh menit.</string>
+    <string name="navigateur">Browser</string>
+    <string name="videos_de">Video di %1$s</string>
+    <string name="navigateur_aide">Menampilkan semua video dan suara yang diputar di browser ini, termasuk aplikasi web, tanpa memilih situs. Judul tab pribadi tidak pernah ditampilkan. Nama situs disebut jika ada di judul halaman.</string>
+    <string name="affichage">Tampilan</string>
+    <string name="exemple_episode">S1 E3 · Masa lalu dan masa kini</string>
+    <string name="apercu_exemple">Pratinjau dengan contoh. Putar video untuk melihat yang asli.</string>
+    <string name="apercu_en_cours">Pratinjau dari yang sedang kamu tonton.</string>
+    <string name="en_titre">Sebagai judul</string>
+    <string name="la_plateforme">Platform</string>
+    <string name="la_video">Video</string>
+    <string name="titre">Judul</string>
+    <string name="ligne_1">Baris 1</string>
+    <string name="ligne_2">Baris 2</string>
+    <string name="vide">Kosong</string>
+    <string name="modifier">Ubah %1$s: %2$s</string>
+    <string name="grande_image">Gambar besar</string>
+    <string name="affiche">Poster</string>
+    <string name="logo">Logo</string>
+    <string name="affiche_aide">Jika poster tidak diketahui, seperti di Twitch atau YouTube, logo menggantikannya. Untuk menemukannya, judul dicari di Wikidata dan Cinemeta.</string>
+    <string name="badge">Lencana</string>
+    <string name="appareil">Perangkat</string>
+    <string name="aucun">Tidak ada</string>
+    <string name="temps">Waktu</string>
+    <string name="progression">Progres</string>
+    <string name="ecoule">Berjalan</string>
+    <string name="sous_ton_nom">Di bawah namamu, dalam daftar</string>
+    <string name="affichage_origine">Tampilan asli</string>
+    <string name="regarde">Menonton %1$s</string>
+    <string name="appli">Aplikasi</string>
+    <string name="episode">Episode</string>
+    <string name="inserer">Sisipkan %1$s</string>
+    <string name="modele_aide">Tulis teksmu dan sisipkan bagian yang berubah sendiri. %1$s adalah episode, atau channel di Twitch dan YouTube.</string>
+    <string name="d_origine">Asli</string>
+    <string name="sur_discord">%1$s, %2$s di Discord</string>
+    <plurals name="connectes">
+        <item quantity="other">%1$d online</item>
+    </plurals>
+    <string name="amis_nombre">Teman Discord, %1$s</string>
+    <string name="discord_abord">Hubungkan dulu akun Discord-mu.</string>
+    <string name="discord_reglages">Buka setelan Discord</string>
+    <string name="amis_masques">Disembunyikan selama riwayat tontonan nonaktif.</string>
+    <string name="discord_connexion">Menghubungkan ke Discord…</string>
+    <string name="personne">Tidak ada yang online.</string>
+    <string name="personne_titre">Tidak ada yang online</string>
+    <string name="amis_tous">Semua temanku</string>
+    <string name="amis_connectes">Online</string>
+    <string name="ami_garder">Ketuk seorang teman untuk menyimpan foto dan statusnya di akses cepat.</string>
+    <string name="afficher_autres">Tampilkan %1$d lainnya</string>
+    <string name="reglage">Setelan</string>
+    <string name="amis_photos">Foto bertumpuk di akses cepat</string>
+    <string name="amis_confidentialite">Discord menampilkanmu online selama layar utama terbuka, dan satu menit sesudahnya. Daftar tetap di memori. Tidak ada yang ditulis ke tablet selain ID teman yang dipilih.</string>
+    <string name="dans_acces">%1$s, di akses cepat</string>
+    <string name="acces_retirer">%1$s, %2$s. Hapus dari akses cepat</string>
+    <string name="acces_mettre">%1$s, %2$s. Taruh di akses cepat</string>
+    <string name="son">Suara</string>
+    <string name="volume_son">Volume suara</string>
+    <string name="volume_valeur">Volume: %1$d%%</string>
+    <string name="continuer_video">Lanjutkan saat video diputar</string>
+    <string name="arret_auto">Berhenti otomatis</string>
+    <string name="jamais">Jangan</string>
+    <string name="son_continue">Suara terus diputar sampai kamu menghentikannya.</string>
+    <string name="arret_a">Berhenti perlahan pukul %1$s.</string>
+    <string name="acouphene">Tinitus</string>
+    <string name="frequence_retirer">Hapus frekuensiku dari suara</string>
+    <string name="frequence_acouphene">Frekuensi tinitus</string>
+    <string name="frequence">Frekuensi: %1$s Hz</string>
+    <string name="revenir_ambiance">Kembali ke suara latar</string>
+    <string name="ecouter_note">Dengarkan nada</string>
+    <string name="note_aide">Dengarkan nada dan geser penggeser sampai mirip dengan tinitusmu.</string>
+    <string name="acouphene_avertissement">Suara lembut bisa lebih nyaman daripada hening, tetapi ini bukan pengobatan. Jaga volume tetap rendah. Jika tinitus baru muncul, hanya di satu sisi atau disertai penurunan pendengaran, segera temui dokter.</string>
+    <string name="plus_de_sons">Suara lainnya</string>
+    <string name="noice_aide">Noice adalah aplikasi sumber terbuka dengan banyak rekaman suara latar untuk dicampur.</string>
+    <string name="noice_ouvrir">Buka Noice</string>
+    <string name="noice_voir">Lihat Noice di F-Droid</string>
+    <string name="suivi_titre">Lacak yang sedang diputar</string>
+    <string name="suivi_texte">Android meminta akses ke notifikasi, lebih luas dari yang diperlukan. Layar utama hanya membaca yang sedang diputar di aplikasi ini: %1$s. Tor, browser dan aplikasi lain diabaikan, dan tidak ada yang dicatat dalam mode pribadi. Jika kamu mengaktifkan Discord Rich Presence, yang diputar di platform lainmu, seperti Twitch, dan di Firefox jika kamu memilihnya, juga dibaca untuk ditampilkan di Discord.</string>
+    <string name="barre_retirer">Hapus dari bilah bawah</string>
+    <string name="barre_epingler">Sematkan ke bilah bawah</string>
+    <string name="discrete_non">Jangan rahasiakan lagi</string>
+    <string name="discrete_oui">Rahasiakan (tersembunyi, minta kode)</string>
+    <string name="infos_appli">Info dan uninstal</string>
+    <string name="reprendre_retirer">Hapus dari Lanjut menonton</string>
+    <string name="ne_plus_noter">Jangan pernah catat judul ini lagi</string>
+    <string name="serie_nommer">Beri nama serial</string>
+    <string name="serie_a_nommer">Serial tanpa nama</string>
+    <string name="serie_question">Serial apa ini?</string>
+    <string name="serie_texte">%1$s hanya memberikan episode. Ketik namanya sekali: serial akan dikenali dari gambarnya.</string>
+    <string name="serie_texte_episode">%1$s hanya memberikan episode (%2$s). Ketik namanya sekali: serial akan dikenali dari gambarnya.</string>
+    <string name="serie_hors_ligne">Tidak bisa mencari tanpa koneksi. Kamu bisa memakai nama yang diketik.</string>
+    <string name="serie_garder">Pakai “%1$s” tanpa memilih judul</string>
+    <string name="serie_choisir">Pilih judul yang benar</string>
+    <string name="dernier_episode">Satu episode lagi?</string>
+    <string name="tu_t_endors">Mulai mengantuk?</string>
+    <string name="il_est">Sekarang pukul %1$s.</string>
+    <string name="choisis_quand">Pilih kapan video dijeda.</string>
+    <string name="continuer_sur">Lanjutkan di %1$s</string>
+    <string name="j_arrete">Cukup untuk malam ini</string>
+    <string name="mettre_en_pause">Jeda video</string>
+    <string name="choisir_heure">Pilih waktu</string>
+    <string name="dans">Dalam %1$s</string>
+    <string name="pas_de_pause">Tanpa jeda</string>
+    <string name="pas_de_minuteur">Tidak ada timer berjalan.</string>
+    <string name="pause_puis">Jeda pukul %1$s, lalu layar mati sendiri.</string>
+    <string name="idee_soir">Ide untuk malam ini</string>
+    <string name="meteo_ville">%1$d° di %2$s, %3$s</string>
+    <string name="ciel_clair">cerah</string>
+    <string name="ciel_nuages">sedikit berawan</string>
+    <string name="ciel_couvert">mendung</string>
+    <string name="ciel_brouillard">kabut</string>
+    <string name="ciel_bruine">gerimis</string>
+    <string name="ciel_pluie">hujan</string>
+    <string name="ciel_neige">salju</string>
+    <string name="ciel_averses">hujan sesaat</string>
+    <string name="ciel_averses_neige">hujan salju sesaat</string>
+    <string name="ciel_orage">badai petir</string>
+    <string name="encore_question">Masih menonton?</string>
+    <string name="encore_oui">Ya, lanjutkan</string>
+    <string name="encore_non">Tidurkan tablet</string>
+    <string name="encore_compte">Tanpa jawaban, video dijeda dan layar mati dalam %1$d dtk.\nKetuk di mana saja untuk melanjutkan.</string>
+    <string name="video_en_pause">Video sedang dijeda.</string>
+    <string-array name="onglets">
+        <item>Penampilan</item>
+        <item>Gambar besar</item>
+        <item>Akses cepat</item>
+        <item>Aplikasi dan baris</item>
+        <item>Di tempat tidur</item>
+        <item>Layanan</item>
+    </string-array>
+    <string-array name="onglets_courts">
+        <item>Gaya</item>
+        <item>Gambar</item>
+        <item>Akses</item>
+        <item>Aplikasi</item>
+        <item>Tidur</item>
+        <item>Layanan</item>
+    </string-array>
+    <string-array name="onglets_details">
+        <item>Tata letak, warna, teks</item>
+        <item>Film, langit, ilustrasi</item>
+        <item>Tombol atas dan bilah bawah</item>
+        <item>Urutan, nama, ikon dan ukuran</item>
+        <item>Cahaya Malam, tidur, jam</item>
+        <item>Koneksi dan privasi</item>
+    </string-array>
+    <string name="panneau_cote">Kembali ke panel samping</string>
+    <string name="panneau_plein">Buka setelan layar penuh</string>
+    <string name="onglet">Tab %1$s</string>
+    <string name="couleur">Warna %1$s</string>
+    <string name="couleur_du_jour">Warna hari %1$s</string>
+    <string name="couleur_origine">Warna asli</string>
+    <string name="disposition">Tata letak</string>
+    <string name="disposition_nom">Tata letak %1$s</string>
+    <string name="dispo_affiche">Poster besar</string>
+    <string name="dispo_compacte">Ringkas</string>
+    <string name="dispo_colonne">Kolom</string>
+    <string name="dispo_applis">Aplikasi dulu</string>
+    <string name="style">Gaya</string>
+    <string name="hero_fondue">Menyatu</string>
+    <string name="hero_carte">Kartu</string>
+    <string name="hero_film">Film rekomendasi</string>
+    <string name="hero_derniere">Tontonan terakhirku</string>
+    <string name="hero_illustration">Ilustrasi</string>
+    <string name="hero_tourne">Ganti setiap menit</string>
+    <string name="hero_suivi">Layar utama mengetahui film yang dimulai dari sini. Untuk yang dimulai di aplikasi, pelacakan harus diaktifkan.</string>
+    <string name="lundiz_soiree">Malam Lundiz</string>
+    <string name="lundiz_afficher">Tampilkan Senin malam</string>
+    <string name="a_partir_de">Mulai pukul</string>
+    <string name="illustration">Ilustrasi</string>
+    <string name="illustration_nom">Ilustrasi %1$s</string>
+    <string name="au_hasard">Acak</string>
+    <string name="lundiz_hasard">Berbeda setiap Senin. Ketuk dadu lagi untuk mengundi yang lain.</string>
+    <string name="voir_apercu">Lihat pratinjau</string>
+    <string name="couleur_principale">Warna utama</string>
+    <string name="couleur_suit">Warna mengikuti</string>
+    <string name="suit_theme">Tema</string>
+    <string name="suit_jour">Hari</string>
+    <string name="suit_image">Gambar besar</string>
+    <string name="couleur_jour_aide">Ketuk hari untuk mengubah warnanya.</string>
+    <string name="theme">Tema</string>
+    <string name="theme_bleu">Biru malam</string>
+    <string name="theme_noir">Hitam</string>
+    <string name="theme_prune">Plum</string>
+    <string name="theme_foret">Hutan</string>
+    <string name="theme_braise">Bara</string>
+    <string name="theme_bougie">Lilin</string>
+    <string name="theme_lavande">Lavendel</string>
+    <string name="theme_ardoise">Batu tulis</string>
+    <string name="couleurs">Warna %1$s</string>
+    <string name="taille_texte">Ukuran teks</string>
+    <string name="normale">Normal</string>
+    <string name="petite">Kecil</string>
+    <string name="moyenne">Sedang</string>
+    <string name="grande">Besar</string>
+    <string name="tres_grande">Sangat besar</string>
+    <string name="textes_afficher">Teks yang ditampilkan</string>
+    <string name="noms_applis">Nama aplikasi</string>
+    <string name="noms_titres">Judul film dan serial</string>
+    <string name="tags">Tag: genre, episode</string>
+    <string name="logos_titres">Logo platform di gambar</string>
+    <string name="noms_rangees">Nama baris</string>
+    <string name="au_lit">Di tempat tidur</string>
+    <string name="nocturne_aide">Cahaya Malam Android menghangatkan warna seluruh layar, termasuk video. Jadwal dan kekuatannya diatur di Android.</string>
+    <string name="nocturne_regler">Atur Cahaya Malam</string>
+    <string name="pixel_c_aide">Di Pixel C, fitur ini hanya berfungsi jika “Nonaktifkan lapisan HW” aktif di opsi developer. Android melupakannya setiap dimulai ulang.</string>
+    <string name="options_developpeurs">Opsi developer</string>
+    <string name="nuit_commence">Malam dimulai pukul</string>
+    <string name="heure_ronde">%1$02d.00</string>
+    <string name="minuit">Tengah malam</string>
+    <string name="soiree_proposer">Tawarkan berhenti setelah satu episode, malam hari</string>
+    <string name="encore_demander">Tanyakan apakah aku masih menonton</string>
+    <string name="demander_a">Tanyakan pukul</string>
+    <string name="redemander">Jika kujawab ya, tanya lagi</string>
+    <string name="non">Tidak</string>
+    <string name="apres">%1$s kemudian</string>
+    <string name="encore_aide">Tanpa jawaban dalam satu menit: jeda dan layar mati.</string>
+    <string name="encore_autorisation">Izin Android untuk menampilkan pertanyaan dan mematikan layar belum diberikan.</string>
+    <string name="essayer">Coba sekarang</string>
+    <string name="donner_autorisation">Beri izin</string>
+    <string name="service_demarre">Layanan sedang dimulai, coba lagi sebentar.</string>
+    <string name="paysage_garder">Pertahankan layar utama dalam posisi lanskap, meski berbaring</string>
+    <string name="films_series">Film dan serial</string>
+    <string name="toucher_film">Mengetuk film</string>
+    <string name="voir_fiche">Lihat detailnya</string>
+    <string name="le_lancer">Putar</string>
+    <string name="format">Format</string>
+    <string name="paysage">Lanskap</string>
+    <string name="taille">Ukuran</string>
+    <string name="applis_streaming">Aplikasi streaming</string>
+    <string name="taille_applis">Ukuran aplikasi</string>
+    <string name="taille_adaptee">Sesuai lebar layar</string>
+    <string name="taille_fixe">Ukuran tetap</string>
+    <string name="taille_choisie">Ukuran pilihan</string>
+    <string name="forme_logos">Bentuk logo</string>
+    <string name="arrondis">Membulat</string>
+    <string name="ronds">Bulat</string>
+    <string name="carres">Persegi</string>
+    <string name="applis_aide">Ketuk nama untuk mengubah nama atau ikon.</string>
+    <string name="pack">Paket ikon</string>
+    <string name="pack_nom">Paket ikon: %1$s</string>
+    <string name="pack_aucun">Belum ada paket terinstal. Instal paket yang kompatibel dengan Nova atau ADW dari toko aplikasimu, dan paket itu akan muncul di sini.</string>
+    <string name="icones_origine">Ikon asli</string>
+    <string name="pack_aide">Aplikasi yang tidak dikenal paket tetap memakai ikonnya. Ikon yang dipilih sendiri selalu diutamakan.</string>
+    <string name="rangees">Baris</string>
+    <string name="rangees_aide">Ketuk nama untuk mengubahnya.</string>
+    <string name="haut_ecran">Di bagian atas layar</string>
+    <string name="heure">Jam</string>
+    <string name="batterie">Baterai</string>
+    <string name="date">Tanggal</string>
+    <string name="bas_ecran">Di bagian bawah layar</string>
+    <string name="barre_montrer">Bilah aplikasi tersemat</string>
+    <string name="barre_cacher">Sembunyikan saat menggulir film ke bawah</string>
+    <string name="barre_acces">Taruh akses cepat di dalamnya</string>
+    <string name="meteo">Cuaca</string>
+    <string name="ville">Kota: %1$s</string>
+    <string name="accueil_vie_privee">Layar utama dan privasi</string>
+    <string name="accueil_defaut">Layar utama default</string>
+    <string name="accueil_defaut_oui">Aplikasi ini adalah layar utamamu</string>
+    <string name="accueil_defaut_non">Android masih membuka layar utama lama</string>
+    <string name="historique">Riwayat</string>
+    <string name="historique_detail">“Lanjut menonton”, “Daftarku” dan judul yang dikecualikan</string>
+    <string name="discretes_detail">Meminta kode tablet</string>
+    <string name="sources">Judul: OmniCatalogs, Streaming Catalogs, Cinemeta dan Wikidata. Cuaca: Open-Meteo. Pencarian logo: App Store.</string>
+    <string name="reinitialiser">Pulihkan layar utama asli</string>
+    <string name="reinitialiser_question">Pulihkan layar utama asli?</string>
+    <string name="reinitialiser_texte">Semua pilihan di panel ini dan aplikasi di bilah bawah kembali ke nilai awal. Riwayat dan daftarmu tetap ada.</string>
+    <string name="revenir">Pulihkan</string>
+    <string name="encore_autoriser">Izinkan pemeriksaan malam</string>
+    <string name="encore_autoriser_texte">Di daftar yang terbuka, ketuk “%1$s”, lalu aktifkan. Android menyebutnya akses luas. Layar utama hanya memakainya untuk menampilkan pertanyaan di atas video dan mematikan layar. Aplikasi tidak meminta untuk membaca layar.</string>
+    <string name="services_connexions">Layanan dan koneksi</string>
+    <string name="services_aide">Ketuk layanan untuk membukanya dan masuk. Android menyembunyikan akun aplikasi lain: ketuk “Akun” untuk mencatat statusmu.</string>
+    <string name="catalogues">Katalog film</string>
+    <string name="catalogues_en_cours">Sedang diperbarui</string>
+    <string name="catalogues_jamais">Belum pernah diterima</string>
+    <string name="catalogues_recus">Diterima %1$s</string>
+    <string name="catalogues_a_jour">Katalog sudah terbaru.</string>
+    <string name="catalogues_injoignables">Katalog tidak bisa dijangkau. Periksa Wi-Fi.</string>
+    <string name="suivi_lectures">Pelacakan pemutaran</string>
+    <string name="suivi_oui">Melihat yang diputar di aplikasimu</string>
+    <string name="suivi_non">Hanya melihat film yang dimulai dari sini</string>
+    <string name="installee_simple">Terinstal, hanya dibuka</string>
+    <string name="installee_injoignable">Terinstal, katalog tidak terjangkau</string>
+    <string name="installee_attente">Terinstal, katalog belum diterima</string>
+    <plurals name="installee_titres">
+        <item quantity="other">Terinstal, %1$d judul</item>
+    </plurals>
+    <string name="avec_lien">%1$s, %2$d dengan tautan langsung</string>
+    <string name="connecte">Sudah masuk</string>
+    <string name="compte_question">Akun?</string>
+    <string name="services_autres">Layanan lain untuk diinstal</string>
+    <string name="services_autres_aide">“Instal” membuka halamannya di toko aplikasimu. Setelah terinstal, aplikasi muncul sendiri di layar utama.</string>
+    <string name="sans_recommandations">%1$s, tanpa rekomendasi</string>
+    <string name="avec_recommandations">%1$s, dengan rekomendasi</string>
+    <string name="ouvrir_nom">Buka %1$s, %2$s</string>
+    <string name="rangee_nom">Nama baris</string>
+    <string name="nom_origine">Nama asli</string>
+    <string name="acces_affiches">Akses cepat yang ditampilkan</string>
+    <string name="acces_aide">Tahan tombol lalu geser untuk mengatur urutannya. Ketuk untuk menghapusnya.</string>
+    <string name="acces_reste">Tombol ini tetap ada, karena membuka setelan ini.</string>
+    <string name="a_ajouter">Bisa ditambahkan</string>
+    <string name="liste_fermer">Tutup daftar</string>
+    <string name="plateforme_ajouter">Tambah platform</string>
+    <string name="plateforme_aide">Aplikasi yang ditambahkan di sini terbuka dengan satu ketukan. Jika tidak ada di katalog, tidak akan ada tren, rekomendasi, atau “Lanjut menonton”.</string>
+    <string name="sur_accueil">%1$s ada di layar utama.</string>
+    <string name="idee_arte">Gratis, film dan dokumenter</string>
+    <string name="idee_m6">Gratis dengan akun, siaran langsung dan tayangan ulang</string>
+    <string name="idee_pluto">Gratis dengan iklan</string>
+    <string name="idee_kick">Gratis, siaran langsung streamer</string>
+    <string name="idee_plex">Gratis dengan iklan, dan videomu sendiri</string>
+    <string name="idee_jellyfin">Gratis, videomu sendiri dari servermu</string>
+    <string name="idee_rakuten">Sewa, dan film gratis</string>
+    <string name="idee_abonnement">Berlangganan</string>
+    <string name="idee_mubi">Berlangganan, film arthouse</string>
+    <string name="pas_installee">Belum terinstal</string>
+    <string name="applis_epinglees">Aplikasi tersemat</string>
+    <string name="epingles_aide">Tahan aplikasi lalu geser untuk mengatur urutannya. Ketuk untuk menghapusnya.</string>
+    <string name="applis_ajouter">Tambah aplikasi</string>
+    <string name="barre_android_aide">Di aplikasi lain, bilah Android yang ditampilkan. Bilah itu punya daftarnya sendiri, yang khusus untuk layar utama Android.</string>
+    <string name="le_ciel">Langit</string>
+    <string name="fond_hasard">Ilustrasi berbeda setiap hari. Ketuk dadu lagi untuk mengundi yang lain.</string>
+    <string-array name="fonds_themes">
+        <item>Tepi laut</item>
+        <item>Kota</item>
+        <item>Alam</item>
+        <item>Luar angkasa</item>
+        <item>Mimpi</item>
+    </string-array>
+    <string name="lumiere">Cahaya</string>
+    <string name="selon_soleil">Mengikuti matahari</string>
+    <string name="jour">Siang</string>
+    <string name="nuit_moment">Malam</string>
+    <string name="fond_anime">Animasikan ilustrasi</string>
+    <string name="ville_nom">Nama kota</string>
+    <string name="ville_titre">Kota untuk cuaca</string>
+    <string name="ville_aucune">Tidak ada kota ditemukan untuk “%1$s”.</string>
+    <string name="recherche_echec">Pencarian gagal. Periksa Wi-Fi.</string>
+    <string name="deplacer">Pindahkan %1$s</string>
+    <string name="monter_action">Naikkan</string>
+    <string name="descendre_action">Turunkan</string>
+    <string name="veille">Jam malam</string>
+    <string name="suivi">Night Owl: sedang diputar</string>
+    <string name="nuit">Night Owl: pemeriksaan malam</string>
+    <string name="nuit_texte">Pada malam hari, menanyakan apakah kamu masih menonton. Tanpa jawaban dalam satu menit, video dijeda dan layar tablet dimatikan. Tidak membaca isi layar.</string>
+    <string name="ecran">Night Owl: nama serial</string>
+    <string name="ecran_texte">Membaca nama serial dan episode di Netflix (beranda dan halaman detail) serta di pemutar video Crunchyroll dan Prime Video, untuk riwayat tontonan dan Discord. Tidak ada aplikasi lain yang dibaca, dan tidak ada yang dibaca saat riwayat tontonan nonaktif.</string>
+    <string name="titres_noter">Catat yang kutonton</string>
+    <string name="ecran_titre">Pengenalan serial yang lebih baik</string>
+    <string name="historique_vide">Belum ada apa-apa. Yang kamu tonton akan muncul di sini.</string>
+    <string name="historique_tout">Lihat semua %1$d judul</string>
+    <string name="reduire">Ciutkan</string>
+    <string name="historique_effacer">Hapus riwayat</string>
+    <string name="historique_effacer_question">Hapus riwayat?</string>
+    <string name="historique_effacer_texte">Judul di “Lanjut menonton” akan dihapus dari tablet. “Daftarku” dan koreksimu tetap ada. Ini tidak bisa dibatalkan.</string>
+    <string name="corrige_par_toi">dikoreksi olehmu</string>
+    <string name="arrete_a">Berhenti di %1$s</string>
+    <string name="arrete_sur">Berhenti di %1$s dari %2$s</string>
+    <string name="modifier_court">Ubah</string>
+    <string name="modifier_titre">Ubah %1$s</string>
+    <string name="aujourdhui_a">hari ini pukul %1$s</string>
+    <string name="hier_a">kemarin pukul %1$s</string>
+    <string name="le_a">%1$s pukul %2$s</string>
+    <string name="nom_donner">Beri nama</string>
+    <string name="nom_changer">Ganti nama</string>
+    <string name="nom_changer_texte">Koreksimu akan dipakai setiap kali judul ini muncul lagi.</string>
+    <string name="image_changer">Ganti gambar</string>
+    <string name="image_changer_texte">Cari judul yang gambarnya kamu inginkan. Namanya tidak berubah.</string>
+    <string name="image_choisir">Pilih gambar</string>
+    <string name="episode_changer">Ganti musim atau episode</string>
+    <string name="episode_changer_texte">Jika nomornya diubah, episode lain di musim ini akan ikut bergeser dengan cara yang sama.</string>
+    <string name="saison">Musim</string>
+    <string name="episode_titre">Judul episode</string>
+    <string name="corrections_oublier">Lupakan koreksiku</string>
+    <string name="corrections_oubliees">Judul ini akan dikenali otomatis lagi.</string>
+    <string name="historique_retirer">Hapus dari riwayat</string>
+    <string name="infos_modifier">Ubah info</string>
+    <string name="recherche_hors_ligne">Tidak bisa mencari tanpa koneksi.</string>
+    <string name="aucun_titre">Judul tidak ditemukan.</string>
+    <string name="choix_film">%1$s, film</string>
+    <plurals name="ecran_aide">
+        <item quantity="other">%1$s tidak selalu memberikan nama serial. Peningkatan ini membacanya di layar untuk menemukan lebih banyak nama dan gambar. Tanpa ini, riwayat tetap berfungsi dan kamu bisa mengoreksi setiap judul sendiri.</item>
+    </plurals>
+    <string name="ecran_amelioration">Peningkatan</string>
+    <string name="ecran_switch">Pengenalan serial yang lebih baik (beta)</string>
+</resources>

@@ -7,6 +7,23 @@ import android.content.SharedPreferences;
 final class Affichage {
     static final String[] CLES = {"discordNom", "discordDetails", "discordEtat"};
     /** Les modèles tout prêts : la plateforme en titre, ou la vidéo en titre. */
+    private static final String[] REPERES = {"{appli}", "{appareil}", "{titre}", "{info}"};
+    private static final int[] NOMS = {R.string.appli, R.string.appareil, R.string.titre, R.string.episode};
+
+    private static String nomme(int i) { return "{" + Mots.de(NOMS[i]).toLowerCase(Mots.locale()) + "}"; }
+
+    /** A template with its placeholders in the app's language. Settings always keep the original ones, so changing language breaks nothing. */
+    static String lisible(String modele) {
+        for (int i = 0; i < REPERES.length; i++) modele = modele.replace(REPERES[i], nomme(i));
+        return modele;
+    }
+
+    /** The template to save, from what was typed. */
+    static String brut(String lu) {
+        for (int i = 0; i < REPERES.length; i++) lu = lu.replace(nomme(i), REPERES[i]);
+        return lu;
+    }
+
     static final String[][] STYLES = {{"{appli} {appareil}", "{titre}", "{info}"}, {"{titre} {appareil}", "{info}", "{appli}"}};
     static final int AFFICHE = 0, LOGO = 1;
     static final int APPAREIL = 0, PLATEFORME = 1, AUCUN = 2;
@@ -14,6 +31,7 @@ final class Affichage {
 
     /** L'adresse vise un commit précis : ces images restent en ligne quand le dépôt change. C'est Discord qui les télécharge, pas la tablette. */
     private static final String IMAGES = "https://raw.githubusercontent.com/alexisdechiara/night-owl-launcher/c9ec361c106dc431407d4d90dcdf20438d6b7bea/presence/";
+    private static final String NAVIGATEUR = "https://raw.githubusercontent.com/alexisdechiara/night-owl-launcher/7260b8dbcee07cf17e0a1438d6cb5d3f369f090a/presence/navigateur.png";
     private static final String PREMID = "https://cdn.rcd.gg/PreMiD/websites/";
 
     /** Ce que l'on sait de la lecture, avant mise en forme. */
@@ -25,7 +43,7 @@ final class Affichage {
     }
 
     static boolean tablette(Context c) { return c.getResources().getConfiguration().smallestScreenWidthDp >= 600; }
-    static String appareil(Context c) { return tablette(c) ? "sur tablette" : "sur smartphone"; }
+    static String appareil(Context c) { return tablette(c) ? Mots.de(R.string.appareil_tablette) : Mots.de(R.string.appareil_smartphone); }
 
     static String modele(SharedPreferences r, int ligne) { return r.getString(CLES[ligne], STYLES[0][ligne]); }
 
@@ -56,7 +74,7 @@ final class Affichage {
         int badge = badge(r);
         if (badge == PLATEFORME && !affiche) badge = APPAREIL;
         String petit = badge == AUCUN ? "" : badge == PLATEFORME ? logo(b.cle) : IMAGES + (tablette(c) ? "tablette" : "smartphone") + ".png";
-        String mot = badge == AUCUN ? "" : badge == PLATEFORME ? b.appli : appareil.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + appareil.substring(1);
+        String mot = badge == AUCUN ? "" : badge == PLATEFORME ? b.appli : Mots.majuscule(appareil);
         return new Presence.Lecture(b.paquet, l[0], l[1], l[2], affiche ? b.affiche : logo(b.cle), petit, mot, r.getInt("discordStatut", 0), debut, fin);
     }
 
@@ -92,6 +110,7 @@ final class Affichage {
             case "kick": return PREMID + "K/Kick/assets/logo.png";
             case "jellyfin": return PREMID + "J/Jellyfin/assets/logo.png";
             case "tf1": case "m6": case "arte": case "francetv": case "molotov": case "freetv": case "rakuten": return IMAGES + cle + ".png";
+            case "navigateur": return NAVIGATEUR;
             default: return IMAGES + "nightowl.png";
         }
     }

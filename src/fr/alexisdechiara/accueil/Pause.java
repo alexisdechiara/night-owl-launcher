@@ -13,8 +13,8 @@ import android.os.Looper;
 /** Quelques secondes au premier plan à la fin du minuteur : Android 15 ne laisse pas prendre le son autrement. */
 public final class Pause extends Service {
     @Override public int onStartCommand(Intent i, int f, int id) {
-        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("minuteur", "Minuteur de sommeil", NotificationManager.IMPORTANCE_LOW));
-        startForeground(8, new Notification.Builder(this, "minuteur").setSmallIcon(R.drawable.ic_lune).setContentTitle("Bonne nuit").setContentText("La vidéo est mise en pause.").build(),
+        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("minuteur", Mots.de(R.string.minuteur_sommeil), NotificationManager.IMPORTANCE_LOW));
+        startForeground(8, new Notification.Builder(this, "minuteur").setSmallIcon(R.drawable.ic_lune).setContentTitle(Mots.de(R.string.bonne_nuit)).setContentText(Mots.de(R.string.video_en_pause)).build(),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
         Minuteur.pause(this);
         new Handler(Looper.getMainLooper()).postDelayed(this::stopSelf, 3000);

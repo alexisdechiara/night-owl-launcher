@@ -12,7 +12,6 @@ import java.nio.charset.StandardCharsets;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 
 /** Un ami Discord : son nom, sa photo et son statut. Gardé en mémoire seulement, jamais écrit sur la tablette. */
@@ -34,12 +33,12 @@ final class Ami {
 
     static String mot(int statut) {
         switch (statut) {
-            case EN_LIGNE: return "En ligne";
-            case INACTIF: return "Inactif";
-            case OCCUPE: return "Ne pas déranger";
-            case DIFFUSE: return "En direct";
-            case INCONNU: return "Statut inconnu";
-            default: return "Hors ligne";
+            case EN_LIGNE: return Mots.de(R.string.en_ligne);
+            case INACTIF: return Mots.de(R.string.inactif);
+            case OCCUPE: return Mots.de(R.string.ne_pas_deranger);
+            case DIFFUSE: return Mots.de(R.string.en_direct);
+            case INCONNU: return Mots.de(R.string.statut_inconnu);
+            default: return Mots.de(R.string.hors_ligne);
         }
     }
 
@@ -52,7 +51,7 @@ final class Ami {
             String[] c = s.split("\t", 6);
             if (c.length == 6) l.add(new Ami(c[0], Integer.parseInt(c[1]), c[2], c[3], c[4], c[5]));
         }
-        Collator ordre = Collator.getInstance(Locale.FRANCE);
+        Collator ordre = Collator.getInstance(Mots.locale());
         l.sort((x, y) -> x.rang() != y.rang() ? x.rang() - y.rang() : ordre.compare(x.nom, y.nom));
         return l;
     }

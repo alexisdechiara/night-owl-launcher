@@ -79,11 +79,11 @@ public final class Detente extends Service {
 
     @Override public int onStartCommand(Intent i, int f, int id) {
         if (i != null && ARRET.equals(i.getAction())) { arreter(this); return START_NOT_STICKY; }
-        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CANAL, "Mode détente", NotificationManager.IMPORTANCE_LOW));
+        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CANAL, Mots.de(R.string.mode_detente), NotificationManager.IMPORTANCE_LOW));
         PendingIntent stop = PendingIntent.getService(this, 3, new Intent(this, Detente.class).setAction(ARRET), PendingIntent.FLAG_IMMUTABLE);
         PendingIntent ouvrir = PendingIntent.getActivity(this, 4, new Intent(this, Home.class), PendingIntent.FLAG_IMMUTABLE);
-        Notification n = new Notification.Builder(this, CANAL).setSmallIcon(R.drawable.ic_detente).setContentTitle("Mode détente").setContentText("Un son d'ambiance est en cours.")
-            .setContentIntent(ouvrir).setOngoing(true).addAction(new Notification.Action.Builder(null, "Arrêter", stop).build()).build();
+        Notification n = new Notification.Builder(this, CANAL).setSmallIcon(R.drawable.ic_detente).setContentTitle(Mots.de(R.string.mode_detente)).setContentText(Mots.de(R.string.detente_en_cours))
+            .setContentIntent(ouvrir).setOngoing(true).addAction(new Notification.Action.Builder(null, Mots.de(R.string.arreter), stop).build()).build();
         startForeground(7, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
         if (ici == null) registerReceiver(debranche, new android.content.IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
         ici = this;

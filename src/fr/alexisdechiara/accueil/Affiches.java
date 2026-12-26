@@ -65,10 +65,19 @@ final class Affiches {
         return "";
     }
 
-    /** Le nom exact, en français ou en anglais. Entre homonymes, le plus connu : celui qui a le plus de pages Wikipédia. */
+    /** La langue affichée, l'anglais, et le français du catalogue. */
+    private static java.util.Set<String> langues() {
+        java.util.Set<String> l = new java.util.LinkedHashSet<>(Mots.wikidata());
+        l.add("en"); l.add("fr");
+        return l;
+    }
+
+    /** Le nom exact, dans l'une de ces langues. Entre homonymes, le plus connu : celui qui a le plus de pages Wikipédia. */
     private static String wikidata(String nom) throws Exception {
         String s = nom.replace("\\", "\\\\").replace("\"", "\\\"").replaceAll("[\\r\\n]+", " ");
-        String q = "SELECT ?imdb ?n WHERE { VALUES ?t { \"" + s + "\"@fr \"" + s + "\"@en } ?i rdfs:label ?t ; wdt:P345 ?imdb ; wikibase:sitelinks ?n ."
+        StringBuilder l = new StringBuilder();
+        for (String x : langues()) l.append('"').append(s).append("\"@").append(x).append(' ');
+        String q = "SELECT ?imdb ?n WHERE { VALUES ?t { " + l + "} ?i rdfs:label ?t ; wdt:P345 ?imdb ; wikibase:sitelinks ?n ."
             + " FILTER(STRSTARTS(?imdb, \"tt\")) } ORDER BY DESC(?n) LIMIT 1";
         try { JSONArray b = demander(q); return b.length() == 0 ? "" : valeur(b.getJSONObject(0), "imdb"); }
         catch (java.io.IOException e) { return ""; } // Cinemeta peut encore répondre
@@ -90,7 +99,7 @@ final class Affiches {
             }
         }
         if (ids.isEmpty()) return "";
-        JSONArray b = demander("SELECT ?imdb ?l WHERE { VALUES ?imdb { \"" + String.join("\" \"", ids) + "\" } ?i wdt:P345 ?imdb ; rdfs:label|skos:altLabel ?l . FILTER(LANG(?l) IN (\"fr\", \"en\")) }");
+        JSONArray b = demander("SELECT ?imdb ?l WHERE { VALUES ?imdb { \"" + String.join("\" \"", ids) + "\" } ?i wdt:P345 ?imdb ; rdfs:label|skos:altLabel ?l . FILTER(LANG(?l) IN (\"" + String.join("\", \"", langues()) + "\")) }");
         for (String id : ids) for (int i = 0; i < b.length(); i++) if (id.equals(valeur(b.getJSONObject(i), "imdb")) && meme(nom, valeur(b.getJSONObject(i), "l"))) return id;
         return "";
     }

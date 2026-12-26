@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="langue">es</string>
+    <string name="annuler">Cancelar</string>
+    <string name="enregistrer">Guardar</string>
+    <string name="retirer">Quitar</string>
+    <string name="ajouter">Añadir</string>
+    <string name="ouvrir">Abrir</string>
+    <string name="fermer">Cerrar</string>
+    <string name="chercher">Buscar</string>
+    <string name="plus_tard">Más tarde</string>
+    <string name="ouvrir_reglage">Abrir el ajuste</string>
+    <string name="personnaliser">Personalizar</string>
+    <string name="masquer">Ocultar</string>
+    <string name="montrer">Mostrar</string>
+    <string name="activer">Activar</string>
+    <string name="active">Activado</string>
+    <string name="arreter">Detener</string>
+    <string name="lancer">Iniciar</string>
+    <string name="effacer">Borrar</string>
+    <string name="changer">Cambiar</string>
+    <string name="definir">Definir</string>
+    <string name="installer">Instalar</string>
+    <string name="actualiser">Actualizar</string>
+    <string name="termine">Listo</string>
+    <string name="appareil_tablette">en tablet</string>
+    <string name="appareil_smartphone">en el móvil</string>
+    <string name="en_ligne">En línea</string>
+    <string name="inactif">Ausente</string>
+    <string name="ne_pas_deranger">No molestar</string>
+    <string name="en_direct">En directo</string>
+    <string name="en_direct_badge">EN DIRECTO</string>
+    <string name="statut_inconnu">Estado desconocido</string>
+    <string name="via">%1$s con %2$s</string>
+    <string name="valeur_de">%1$s: %2$s</string>
+    <string name="hors_ligne">Desconectado</string>
+    <string name="nom_et_icone">Nombre e icono</string>
+    <string name="apparence_aide">Escribe el nombre que quieras, por ejemplo Reddit, y toca uno de los iconos propuestos o usa una imagen de la tablet.</string>
+    <string name="icone_choisie">Icono elegido</string>
+    <string name="nom_affiche">Nombre mostrado</string>
+    <string name="image_tablette">Imagen de la tablet</string>
+    <string name="remettre_pack">Volver al del paquete</string>
+    <string name="remettre_original">Volver al original</string>
+    <string name="icone_appli">Icono de la app</string>
+    <string name="sur_le_web">En la web</string>
+    <string name="chercher_site">Buscar en un sitio</string>
+    <string name="chercher_site_aide">Escribe la dirección del sitio de esta app para ver sus iconos.</string>
+    <string name="adresse_site">Dirección del sitio</string>
+    <string name="chercher_site_texte">Escribe la dirección del servicio, por ejemplo reddit.com.</string>
+    <string name="recherche_en_cours">Buscando…</string>
+    <string name="icone_site">Icono del sitio</string>
+    <string name="icones_aucune">No se encontró ningún icono en %1$s. Comprueba el Wi-Fi o prueba otra dirección.</string>
+    <string name="icones_trouvees">Encontrados en %1$s</string>
+    <string name="image_illisible">Esta imagen no se puede abrir. Elige otra.</string>
+    <string name="icone_non_enregistree">No se pudo guardar el icono.</string>
+    <string-array name="sons">
+        <item>Lluvia</item>
+        <item>Olas</item>
+        <item>Viento</item>
+        <item>Hoguera</item>
+        <item>Ruido marrón</item>
+        <item>Ruido rosa</item>
+        <item>Ruido blanco</item>
+        <item>Ventilador</item>
+    </string-array>
+    <string name="mode_detente">Modo relax</string>
+    <string name="detente_en_cours">Suena un sonido de ambiente.</string>
+    <string name="discord_annule">Conexión con Discord cancelada.</string>
+    <string name="discord_refus">Discord ha rechazado la conexión (%1$s).</string>
+    <string name="discord_injoignable">No se puede acceder a Discord. Comprueba el Wi-Fi.</string>
+    <string name="icone_navigateur">Icono del navegador</string>
+    <string name="nom">Nombre</string>
+    <string name="epingle_titre">¿Añadir esta web app?</string>
+    <string name="epingle_texte">Se unirá a tus plataformas en la pantalla de inicio y se abrirá con un toque, sin tendencias ni recomendaciones.</string>
+    <string name="epingle_echec">No se pudo añadir. Vuelve a empezar desde el navegador.</string>
+    <string name="discord_connecte">Cuenta de Discord conectada.</string>
+    <string name="toutes_applis">Todas las apps</string>
+    <string name="reprendre">Seguir viendo</string>
+    <string name="ma_liste">Mi lista</string>
+    <string name="mes_chaines">Mis canales de Twitch</string>
+    <string name="pour_toi">Para ti</string>
+    <string name="tendances">Tendencias en %1$s</string>
+    <string name="titres_arrivent">Los títulos están llegando. Comprueba el Wi-Fi si no aparece nada.</string>
+    <string name="aucune_rangee">No hay filas que mostrar. Puedes recuperar alguna en Personalizar.</string>
+    <string name="chaine_aide">Escribe su nombre o pega su enlace</string>
+    <string name="chaine_ajouter">Añadir un canal</string>
+    <string name="mettre_en_premier">Poner en primer lugar</string>
+    <string name="chaine_retirer">Quitar de mis canales</string>
+    <string name="chaines_titre">Añadir canales de Twitch</string>
+    <string name="chaines_texte">Escribe un nombre o pega un enlace. Para poner varios, sepáralos con un espacio o una coma.</string>
+    <string name="chaines_aucune">No se reconoció ningún canal nuevo.</string>
+    <string name="serie">Serie</string>
+    <string name="film">Película</string>
+    <string name="derniere_lecture">Visto por última vez, %1$s</string>
+    <string name="reprendre_sur">Seguir en %1$s</string>
+    <string name="regarder_sur">Ver en %1$s</string>
+    <string name="dans_ma_liste">En mi lista</string>
+    <string name="liste_ajouter">Añadir a mi lista</string>
+    <string name="liste_retirer">Quitar de mi lista</string>
+    <string-array name="lundiz_noms">
+        <item>El salón</item>
+        <item>Los gusanos</item>
+        <item>La expedición</item>
+        <item>El plató</item>
+        <item>El golf</item>
+        <item>La cumbre</item>
+        <item>La mansión</item>
+        <item>La llamada</item>
+    </string-array>
+    <string-array name="fonds_noms">
+        <item>El paseo</item>
+        <item>El casco antiguo</item>
+        <item>El puerto</item>
+        <item>París</item>
+        <item>Tokio</item>
+        <item>Nueva York</item>
+        <item>La montaña</item>
+        <item>El bosque</item>
+        <item>Los globos</item>
+        <item>Saturno</item>
+        <item>En la Luna</item>
+        <item>La galaxia</item>
+        <item>Los abismos</item>
+        <item>La aurora</item>
+        <item>Los farolillos</item>
+    </string-array>
+    <string name="pas_de_grande_image">La disposición «Apps primero» no tiene imagen grande.</string>
+    <string name="lundiz_titre">¡Es Lundiz!</string>
+    <string name="lundiz_texte">Los streamers juegan juntos esta noche.\nMira quién está en directo entre los canales que sigues.</string>
+    <string name="mes_suivis">Canales que sigo en Twitch</string>
+    <string name="revoir_films">Volver a las películas</string>
+    <string name="bonne_nuit">Buenas noches</string>
+    <string name="bonjour">Hola</string>
+    <string name="bonsoir">Buenas noches</string>
+    <string name="tu_regardais">Estabas viendo %1$s.</string>
+    <string name="non_installe">%1$s no está instalado.</string>
+    <string name="duree_min">%1$d min</string>
+    <string name="duree_h">%1$d h</string>
+    <string name="duree_h_min">%1$d h %2$02d</string>
+    <string name="genre_action">Acción</string>
+    <string name="genre_aventure">Aventura</string>
+    <string name="genre_animation">Animación</string>
+    <string name="genre_biographie">Biografía</string>
+    <string name="genre_comedie">Comedia</string>
+    <string name="genre_policier">Policíaca</string>
+    <string name="genre_documentaire">Documental</string>
+    <string name="genre_drame">Drama</string>
+    <string name="genre_famille">Familiar</string>
+    <string name="genre_fantastique">Fantasía</string>
+    <string name="genre_histoire">Historia</string>
+    <string name="genre_horreur">Terror</string>
+    <string name="genre_musique">Música</string>
+    <string name="genre_comedie_musicale">Musical</string>
+    <string name="genre_mystere">Misterio</string>
+    <string name="genre_romance">Romance</string>
+    <string name="genre_science_fiction">Ciencia ficción</string>
+    <string name="genre_sport">Deporte</string>
+    <string name="genre_thriller">Suspense</string>
+    <string name="genre_guerre">Bélica</string>
+    <string name="genre_western">Wéstern</string>
+    <string name="genre_telerealite">Telerrealidad</string>
+    <string name="genre_court_metrage">Cortometraje</string>
+    <string name="ouvert_recemment">abierto hace poco</string>
+    <string name="ouvert_hier">abierto ayer</string>
+    <plurals name="ouvert_jours">
+        <item quantity="one">abierto hace %1$d día</item>
+        <item quantity="other">abierto hace %1$d días</item>
+    </plurals>
+    <string name="lien_introuvable">No hay enlace directo. Busca «%1$s» en %2$s.</string>
+    <string name="batterie_pourcent">%1$d %%</string>
+    <string name="batterie_charge">%1$d %%, cargando</string>
+    <string name="pause_a">Pausa a las %1$s</string>
+    <string name="images_aucune_appli">Ninguna app puede abrir tus imágenes.</string>
+    <string name="ne_s_ouvre_plus">%1$s ya no se abre. Quítalo y vuelve a añadirlo desde el navegador.</string>
+    <string name="lache_retirer">Suelta aquí para quitar %1$s</string>
+    <string name="retirer_question">¿Quitar %1$s?</string>
+    <string name="retirer_web_texte">Para recuperarla, tendrás que añadirla otra vez desde el navegador.</string>
+    <string name="est_retire">Se ha quitado %1$s. Puedes recuperarlo en Personalizar.</string>
+    <string name="web_defaut">Elige primero esta pantalla de inicio como predeterminada: Android solo ofrece las web apps a esa.</string>
+    <string name="web_ajouter">Añadir una web app</string>
+    <string name="web_texte">1. Escribe su dirección y toca Abrir.\n2. En el menú del navegador, elige «Añadir a pantalla de inicio» o «Instalar», a veces dentro de «Más».\n3. Vuelve aquí y confirma.\n\nEn Firefox, tus extensiones también funcionan en estas web apps, como el bloqueador de anuncios uBlock Origin.</string>
+    <string name="aucun_navigateur">No se encontró ningún navegador.</string>
+    <string name="aucun_magasin">No se encontró ninguna tienda de apps.</string>
+    <string name="changer_nom_icone">Cambiar el nombre o el icono</string>
+    <string name="deplacer_gauche">Mover a la izquierda</string>
+    <string name="deplacer_droite">Mover a la derecha</string>
+    <string name="retirer_accueil">Quitar de la pantalla de inicio</string>
+    <string name="barre_android">Ajustar la barra de Android</string>
+    <string name="barre_android_texte">Se abrirá la pantalla de inicio de Android. Mantén pulsada una app y suéltala en su barra inferior, o saca una. Vuelve con el botón de inicio.\n\nPon estas, en este orden:\n%1$s</string>
+    <string name="barre_android_echec">La pantalla de inicio de Android no se puede abrir desde aquí.</string>
+    <string name="lache_retirer_barre">Suelta aquí para quitar %1$s de la barra</string>
+    <string name="detente">Relax</string>
+    <string name="minuteur">Temporizador</string>
+    <string name="minuteur_sommeil">Temporizador de sueño</string>
+    <string name="titres_reprendre">Historial de visionado</string>
+    <string name="titres_actives">Historial de visionado, activado</string>
+    <string name="titres_desactives">Historial de visionado, desactivado</string>
+    <string name="nocturne">Luz nocturna</string>
+    <string name="nocturne_active">Luz nocturna, activada</string>
+    <string name="nocturne_desactive">Luz nocturna, desactivada</string>
+    <string name="muet">Silencio</string>
+    <string name="son_remettre">Volver a activar el sonido</string>
+    <string name="son_couper">Silenciar</string>
+    <string name="volume">Volumen</string>
+    <string name="luminosite">Brillo</string>
+    <string name="luminosite_reglages">Ajustes de brillo</string>
+    <string name="wifi_reglages">Ajustes de Wi-Fi</string>
+    <string name="bluetooth_reglages">Ajustes de Bluetooth</string>
+    <string name="horloge">Reloj</string>
+    <string name="horloge_grande">Reloj en grande</string>
+    <string name="suivis_twitch">Seguidos en Twitch</string>
+    <string name="film_hasard">Una película al azar</string>
+    <string name="film_hasard_proposer">Proponer una película al azar</string>
+    <string name="catalogues_pas_recus">Aún no se han recibido los catálogos.</string>
+    <string name="presence_montre">Discord Rich Presence, muestra %1$s</string>
+    <string name="amis_discord">Amigos de Discord</string>
+    <string name="amis_connectes_acces">Amigos de Discord en línea</string>
+    <string name="pile">Fotos de amigos</string>
+    <string name="pile_long">Fotos de los amigos de Discord en línea</string>
+    <string name="ami_discord">Un amigo de Discord</string>
+    <string name="ami_discord_statut">Un amigo de Discord y su estado</string>
+    <string name="tiroir">Cajón de apps</string>
+    <string name="parametres_android">Ajustes de Android</string>
+    <string name="parametres_android_long">Ajustes de Android</string>
+    <string name="personnaliser_accueil">Personalizar la pantalla de inicio</string>
+    <string name="titres_couper_question">¿Desactivar el historial de visionado?</string>
+    <string name="titres_couper_texte">«Seguir viendo», «Mi lista», «Para ti» y tus canales de Twitch desaparecen de la pantalla de inicio, y lo que ves deja de anotarse.\n\nNo se borra nada: toca el ojo tachado y luego «Anotar lo que veo» para recuperarlo todo.</string>
+    <string name="desactiver">Desactivar</string>
+    <string name="rien_note">No se anota nada.</string>
+    <string name="de_nouveau_notes">Los títulos se vuelven a anotar.</string>
+    <string name="ecran_lire_texte">En la lista que se abre, toca «%1$s» y actívalo. Android lo presenta como un acceso amplio porque no ofrece nada más reducido. %2$s Solo se guardan la serie y el episodio, y no se lee nada cuando el historial de visionado está desactivado.</string>
+    <string name="ecran_lire_netflix">Netflix se lee fuera del reproductor de vídeo, porque ahí no muestra ese nombre. Las demás solo se leen en su reproductor.</string>
+    <string name="ecran_lire_lecteur">Solo se lee su reproductor de vídeo.</string>
+    <string name="beta">Beta</string>
+    <string name="titres_aide">La pantalla de inicio anota lo que ves para que lo retomes más rápido. Algunos títulos pueden faltar o reconocerse mal.</string>
+    <string name="titres_coupes">No se anota nada, y «Seguir viendo», «Mi lista» y «Para ti» están ocultos. Tus títulos siguen ahí.</string>
+    <string name="titres_notes">Tus títulos se anotan en la tablet, cifrados. Su nombre también sirve para buscar su imagen en línea.</string>
+    <string name="suivi_absent">Falta un permiso: sin él, solo se anotan las películas iniciadas desde la pantalla de inicio.</string>
+    <string name="autoriser">Permitir</string>
+    <string name="code_titre">Hace falta un bloqueo de pantalla</string>
+    <string name="code_texte">Elige un código para la tablet. También protegerá las apps discretas.</string>
+    <string name="code_choisir">Elegir un código</string>
+    <string name="applis_discretes">Apps discretas</string>
+    <string name="accueil_defaut_ok">Ya es tu pantalla de inicio predeterminada.</string>
+    <string name="lache_epingler">Suelta aquí para fijar %1$s en la barra</string>
+    <string name="est_epingle">%1$s está en la barra inferior.</string>
+    <string name="rechercher_applis">Buscar en las apps</string>
+    <string name="lundiz_debloque">Lundiz desbloqueado. Lo encontrarás en Personalizar, Imagen grande.</string>
+    <string name="lundiz_cache">Lundiz vuelve a estar oculto.</string>
+    <string name="effacer_question">¿Borrar todo?</string>
+    <string name="effacer_texte">«Seguir viendo», «Mi lista» y los títulos excluidos se eliminarán de la tablet. Es definitivo.</string>
+    <string name="tout_effacer">Borrar todo</string>
+    <string name="presence_aide">Muestra a tus amigos de Discord lo que ves.</string>
+    <string name="indisponible">No disponible</string>
+    <string name="discord_sans_module">Esta versión de la app se compiló sin el módulo de Discord. El archivo README del proyecto explica cómo añadirlo.</string>
+    <string name="compte">Cuenta</string>
+    <string name="discord_accord">Discord se abre en tu navegador y te pide tu consentimiento. La pantalla de inicio no ve tu contraseña. Guarda un acceso limitado a tu presencia y a tu lista de amigos, cifrado en la tablet. Solo lee tus amigos si se lo pides.</string>
+    <string name="connecter_compte">Conectar mi cuenta</string>
+    <string name="discord_rien">Cuenta conectada. No se muestra nada.</string>
+    <string name="discord_rien_prive">Cuenta conectada. No se muestra nada mientras el historial de visionado esté desactivado.</string>
+    <string name="discord_attente">Cuenta conectada. Inicia un vídeo para mostrarlo.</string>
+    <string name="en_ce_moment">Ahora mismo: %1$s.</string>
+    <string name="montrer_regarde">Mostrar lo que veo</string>
+    <string name="montrer_titre">Mostrar también el título</string>
+    <string name="deconnecter">Desconectar</string>
+    <string name="amis">Amigos</string>
+    <string name="amis_voir_aide">Mira quién está en línea sin abrir Discord.</string>
+    <string name="amis_voir">Ver a mis amigos</string>
+    <string name="autorisation">Permiso</string>
+    <string name="suivi_pourquoi">Para saber qué app reproduce un vídeo, hay que activar el seguimiento de la reproducción.</string>
+    <string name="suivi_activer">Activar el seguimiento</string>
+    <string name="applis_montrees">Apps mostradas</string>
+    <string name="aucune_streaming">No hay ninguna app de streaming instalada.</string>
+    <string name="applis_montrees_aide">Las apps discretas y los títulos excluidos de «Seguir viendo» nunca se muestran. Tras una pausa, el vídeo sigue mostrándose diez minutos.</string>
+    <string name="navigateur">Navegador</string>
+    <string name="videos_de">Vídeos de %1$s</string>
+    <string name="navigateur_aide">Muestra todos los vídeos y sonidos reproducidos en este navegador, web apps incluidas, sin elegir el sitio. El título de una pestaña privada nunca se muestra. El sitio se nombra cuando lo dice el título de la página.</string>
+    <string name="affichage">Visualización</string>
+    <string name="exemple_episode">T1 E3 · Pasado y presente</string>
+    <string name="apercu_exemple">Vista previa con un ejemplo. Inicia un vídeo para ver la real.</string>
+    <string name="apercu_en_cours">Vista previa de lo que estás viendo ahora.</string>
+    <string name="en_titre">Como título</string>
+    <string name="la_plateforme">La plataforma</string>
+    <string name="la_video">El vídeo</string>
+    <string name="titre">Título</string>
+    <string name="ligne_1">Línea 1</string>
+    <string name="ligne_2">Línea 2</string>
+    <string name="vide">Vacío</string>
+    <string name="modifier">Editar %1$s: %2$s</string>
+    <string name="grande_image">Imagen grande</string>
+    <string name="affiche">Cartel</string>
+    <string name="logo">Logo</string>
+    <string name="affiche_aide">Si no se conoce el cartel, como en Twitch o YouTube, el logo ocupa su lugar. Para encontrarlo, el título se busca en Wikidata y Cinemeta.</string>
+    <string name="badge">Insignia</string>
+    <string name="appareil">Dispositivo</string>
+    <string name="aucun">Nada</string>
+    <string name="temps">Tiempo</string>
+    <string name="progression">Progreso</string>
+    <string name="ecoule">Transcurrido</string>
+    <string name="sous_ton_nom">Bajo tu nombre, en las listas</string>
+    <string name="affichage_origine">Visualización original</string>
+    <string name="regarde">Viendo %1$s</string>
+    <string name="appli">App</string>
+    <string name="episode">Episodio</string>
+    <string name="inserer">Insertar %1$s</string>
+    <string name="modele_aide">Escribe tu texto e inserta lo que cambia solo. %1$s es el episodio, o el canal en Twitch y YouTube.</string>
+    <string name="d_origine">Original</string>
+    <string name="sur_discord">%1$s, %2$s en Discord</string>
+    <plurals name="connectes">
+        <item quantity="one">%1$d en línea</item>
+        <item quantity="other">%1$d en línea</item>
+    </plurals>
+    <string name="amis_nombre">Amigos de Discord, %1$s</string>
+    <string name="discord_abord">Conecta primero tu cuenta de Discord.</string>
+    <string name="discord_reglages">Abrir los ajustes de Discord</string>
+    <string name="amis_masques">Ocultos mientras el historial de visionado esté desactivado.</string>
+    <string name="discord_connexion">Conectando con Discord…</string>
+    <string name="personne">No hay nadie en línea.</string>
+    <string name="personne_titre">No hay nadie en línea</string>
+    <string name="amis_tous">Todos mis amigos</string>
+    <string name="amis_connectes">En línea</string>
+    <string name="ami_garder">Toca a un amigo para tener su foto y su estado en los accesos rápidos.</string>
+    <string name="afficher_autres">Mostrar los otros %1$d</string>
+    <string name="reglage">Ajustes</string>
+    <string name="amis_photos">Fotos apiladas en los accesos rápidos</string>
+    <string name="amis_confidentialite">Discord te muestra en línea mientras se ve la pantalla de inicio, y un minuto después. La lista queda en memoria. No se escribe nada en la tablet salvo el identificador del amigo elegido.</string>
+    <string name="dans_acces">%1$s, en los accesos rápidos</string>
+    <string name="acces_retirer">%1$s, %2$s. Quitar de los accesos rápidos</string>
+    <string name="acces_mettre">%1$s, %2$s. Poner en los accesos rápidos</string>
+    <string name="son">Sonido</string>
+    <string name="volume_son">Volumen del sonido</string>
+    <string name="volume_valeur">Volumen: %1$d %%</string>
+    <string name="continuer_video">Continuar durante un vídeo</string>
+    <string name="arret_auto">Parada automática</string>
+    <string name="jamais">Nunca</string>
+    <string name="son_continue">El sonido continúa hasta que lo detengas.</string>
+    <string name="arret_a">Se apaga poco a poco a las %1$s.</string>
+    <string name="acouphene">Acúfenos</string>
+    <string name="frequence_retirer">Quitar mi frecuencia del sonido</string>
+    <string name="frequence_acouphene">Frecuencia del acúfeno</string>
+    <string name="frequence">Frecuencia: %1$s Hz</string>
+    <string name="revenir_ambiance">Volver al ambiente</string>
+    <string name="ecouter_note">Escuchar la nota</string>
+    <string name="note_aide">Escucha la nota y mueve el control hasta que se parezca a tu acúfeno.</string>
+    <string name="acouphene_avertissement">Un sonido suave puede molestar menos que el silencio, pero no es un tratamiento. Mantén el volumen bajo. Si el acúfeno es reciente, de un solo lado o con pérdida de audición, consulta pronto a un médico.</string>
+    <string name="plus_de_sons">Más sonidos</string>
+    <string name="noice_aide">Noice es una app libre con muchos ambientes grabados para mezclar.</string>
+    <string name="noice_ouvrir">Abrir Noice</string>
+    <string name="noice_voir">Ver Noice en F-Droid</string>
+    <string name="suivi_titre">Seguir lo que se reproduce</string>
+    <string name="suivi_texte">Android pide acceso a las notificaciones, más amplio de lo necesario. La pantalla de inicio solo lee lo que se reproduce en estas apps: %1$s. Tor, el navegador y las demás apps se ignoran, y no se anota nada en modo privado. Si activas Discord Rich Presence, también lee lo que se reproduce en tus otras plataformas, como Twitch, y en Firefox si lo eliges, para mostrarlo en Discord.</string>
+    <string name="barre_retirer">Quitar de la barra inferior</string>
+    <string name="barre_epingler">Fijar en la barra inferior</string>
+    <string name="discrete_non">Que deje de ser discreta</string>
+    <string name="discrete_oui">Hacer discreta (oculta, pide el código)</string>
+    <string name="infos_appli">Información y desinstalación</string>
+    <string name="reprendre_retirer">Quitar de Seguir viendo</string>
+    <string name="ne_plus_noter">No volver a anotar este título</string>
+    <string name="serie_nommer">Poner nombre a la serie</string>
+    <string name="serie_a_nommer">Serie sin nombre</string>
+    <string name="serie_question">¿Qué serie es?</string>
+    <string name="serie_texte">%1$s solo transmite el episodio. Escribe el nombre una vez: después la serie se reconocerá por su imagen.</string>
+    <string name="serie_texte_episode">%1$s solo transmite el episodio (%2$s). Escribe el nombre una vez: después la serie se reconocerá por su imagen.</string>
+    <string name="serie_hors_ligne">No se puede buscar sin conexión. Puedes conservar el nombre escrito.</string>
+    <string name="serie_garder">Conservar «%1$s» sin elegir un título</string>
+    <string name="serie_choisir">Elige el título correcto</string>
+    <string name="dernier_episode">¿Un último episodio?</string>
+    <string name="tu_t_endors">¿Te estás durmiendo?</string>
+    <string name="il_est">Hora: %1$s.</string>
+    <string name="choisis_quand">Elige cuándo parar el vídeo.</string>
+    <string name="continuer_sur">Seguir en %1$s</string>
+    <string name="j_arrete">Lo dejo por esta noche</string>
+    <string name="mettre_en_pause">Pausar el vídeo</string>
+    <string name="choisir_heure">Elegir la hora</string>
+    <string name="dans">En %1$s</string>
+    <string name="pas_de_pause">Sin pausa</string>
+    <string name="pas_de_minuteur">No hay ningún temporizador en marcha.</string>
+    <string name="pause_puis">Pausa a las %1$s, y luego la pantalla se apaga sola.</string>
+    <string name="idee_soir">Una idea para esta noche</string>
+    <string name="meteo_ville">%1$d° en %2$s, %3$s</string>
+    <string name="ciel_clair">cielo despejado</string>
+    <string name="ciel_nuages">algunas nubes</string>
+    <string name="ciel_couvert">nublado</string>
+    <string name="ciel_brouillard">niebla</string>
+    <string name="ciel_bruine">llovizna</string>
+    <string name="ciel_pluie">lluvia</string>
+    <string name="ciel_neige">nieve</string>
+    <string name="ciel_averses">chubascos</string>
+    <string name="ciel_averses_neige">chubascos de nieve</string>
+    <string name="ciel_orage">tormenta</string>
+    <string name="encore_question">¿Sigues viendo?</string>
+    <string name="encore_oui">Sí, sigo</string>
+    <string name="encore_non">Suspender</string>
+    <string name="encore_compte">Sin respuesta, pausa y suspensión en %1$d s.\nToca cualquier parte de la pantalla para continuar.</string>
+    <string name="video_en_pause">El vídeo se está pausando.</string>
+    <string-array name="onglets">
+        <item>Apariencia</item>
+        <item>Imagen grande</item>
+        <item>Accesos rápidos</item>
+        <item>Apps y filas</item>
+        <item>En la cama</item>
+        <item>Servicios</item>
+    </string-array>
+    <string-array name="onglets_courts">
+        <item>Estilo</item>
+        <item>Imagen</item>
+        <item>Accesos</item>
+        <item>Apps</item>
+        <item>Cama</item>
+        <item>Servicios</item>
+    </string-array>
+    <string-array name="onglets_details">
+        <item>Disposición, colores, textos</item>
+        <item>Películas, cielo, ilustraciones</item>
+        <item>Botones de arriba y barra inferior</item>
+        <item>Orden, nombres, iconos y tamaños</item>
+        <item>Luz nocturna, suspensión, reloj</item>
+        <item>Conexiones y privacidad</item>
+    </string-array>
+    <string name="panneau_cote">Volver al panel lateral</string>
+    <string name="panneau_plein">Abrir los ajustes en pantalla completa</string>
+    <string name="onglet">Pestaña %1$s</string>
+    <string name="couleur">Color %1$s</string>
+    <string name="couleur_du_jour">Color del %1$s</string>
+    <string name="couleur_origine">Color original</string>
+    <string name="disposition">Disposición</string>
+    <string name="disposition_nom">Disposición %1$s</string>
+    <string name="dispo_affiche">Cartel grande</string>
+    <string name="dispo_compacte">Compacta</string>
+    <string name="dispo_colonne">Columna</string>
+    <string name="dispo_applis">Apps primero</string>
+    <string name="style">Estilo</string>
+    <string name="hero_fondue">Fundida</string>
+    <string name="hero_carte">Tarjeta</string>
+    <string name="hero_film">Una película recomendada</string>
+    <string name="hero_derniere">Lo último que vi</string>
+    <string name="hero_illustration">Una ilustración</string>
+    <string name="hero_tourne">Cambiarla cada minuto</string>
+    <string name="hero_suivi">La pantalla de inicio conoce las películas iniciadas desde aquí. Para las iniciadas en las apps, hay que activar el seguimiento.</string>
+    <string name="lundiz_soiree">Noche Lundiz</string>
+    <string name="lundiz_afficher">Mostrarla el lunes por la noche</string>
+    <string name="a_partir_de">A partir de las</string>
+    <string name="illustration">Ilustración</string>
+    <string name="illustration_nom">Ilustración %1$s</string>
+    <string name="au_hasard">Al azar</string>
+    <string name="lundiz_hasard">Una distinta cada lunes. Vuelve a tocar los dados para sacar otra.</string>
+    <string name="voir_apercu">Ver la vista previa</string>
+    <string name="couleur_principale">Color principal</string>
+    <string name="couleur_suit">El color sigue</string>
+    <string name="suit_theme">El tema</string>
+    <string name="suit_jour">El día</string>
+    <string name="suit_image">La imagen grande</string>
+    <string name="couleur_jour_aide">Toca un día para cambiar su color.</string>
+    <string name="theme">Tema</string>
+    <string name="theme_bleu">Azul noche</string>
+    <string name="theme_noir">Negro</string>
+    <string name="theme_prune">Ciruela</string>
+    <string name="theme_foret">Bosque</string>
+    <string name="theme_braise">Brasa</string>
+    <string name="theme_bougie">Vela</string>
+    <string name="theme_lavande">Lavanda</string>
+    <string name="theme_ardoise">Pizarra</string>
+    <string name="couleurs">Colores %1$s</string>
+    <string name="taille_texte">Tamaño del texto</string>
+    <string name="normale">Normal</string>
+    <string name="petite">Pequeño</string>
+    <string name="moyenne">Mediano</string>
+    <string name="grande">Grande</string>
+    <string name="tres_grande">Muy grande</string>
+    <string name="textes_afficher">Textos que mostrar</string>
+    <string name="noms_applis">Nombres de las apps</string>
+    <string name="noms_titres">Títulos de películas y series</string>
+    <string name="tags">Etiquetas: género, episodio</string>
+    <string name="logos_titres">Logo de la plataforma en las imágenes</string>
+    <string name="noms_rangees">Nombres de las filas</string>
+    <string name="au_lit">En la cama</string>
+    <string name="nocturne_aide">La luz nocturna de Android da un tono cálido a toda la pantalla, vídeos incluidos. Su horario y su intensidad se ajustan en Android.</string>
+    <string name="nocturne_regler">Ajustar la luz nocturna</string>
+    <string name="pixel_c_aide">En la Pixel C, solo funciona si «Inhabilitar superposiciones de hardware» está activado en las opciones para desarrolladores. Android lo olvida en cada reinicio.</string>
+    <string name="options_developpeurs">Opciones para desarrolladores</string>
+    <string name="nuit_commence">La noche empieza a las</string>
+    <string name="heure_ronde">%1$d:00</string>
+    <string name="minuit">Medianoche</string>
+    <string name="soiree_proposer">Proponer parar después de un episodio, de noche</string>
+    <string name="encore_demander">Preguntar si sigo viendo</string>
+    <string name="demander_a">Preguntar a las</string>
+    <string name="redemander">Si respondo que sí, volver a preguntar</string>
+    <string name="non">No</string>
+    <string name="apres">%1$s después</string>
+    <string name="encore_aide">Sin respuesta en un minuto: pausa y suspensión.</string>
+    <string name="encore_autorisation">Falta el permiso de Android para mostrar la pregunta y apagar la pantalla.</string>
+    <string name="essayer">Probar ahora</string>
+    <string name="donner_autorisation">Dar el permiso</string>
+    <string name="service_demarre">El servicio está arrancando, vuelve a intentarlo en un momento.</string>
+    <string name="paysage_garder">Mantener la pantalla de inicio en horizontal, incluso tumbado</string>
+    <string name="films_series">Películas y series</string>
+    <string name="toucher_film">Tocar una película</string>
+    <string name="voir_fiche">Ver la ficha</string>
+    <string name="le_lancer">Reproducirla</string>
+    <string name="format">Formato</string>
+    <string name="paysage">Horizontal</string>
+    <string name="taille">Tamaño</string>
+    <string name="applis_streaming">Apps de streaming</string>
+    <string name="taille_applis">Tamaño de las apps</string>
+    <string name="taille_adaptee">Ajustado al ancho</string>
+    <string name="taille_fixe">Tamaño fijo</string>
+    <string name="taille_choisie">Tamaño elegido</string>
+    <string name="forme_logos">Forma de los logos</string>
+    <string name="arrondis">Suavizados</string>
+    <string name="ronds">Redondos</string>
+    <string name="carres">Cuadrados</string>
+    <string name="applis_aide">Toca un nombre para cambiar el nombre o el icono.</string>
+    <string name="pack">Paquete de iconos</string>
+    <string name="pack_nom">Paquete de iconos: %1$s</string>
+    <string name="pack_aucun">Ningún paquete instalado. Instala uno compatible con Nova o ADW desde tu tienda de apps y aparecerá aquí.</string>
+    <string name="icones_origine">Iconos originales</string>
+    <string name="pack_aide">Una app que el paquete no conoce conserva su icono. Un icono elegido a mano siempre tiene prioridad.</string>
+    <string name="rangees">Filas</string>
+    <string name="rangees_aide">Toca un nombre para cambiarlo.</string>
+    <string name="haut_ecran">En la parte superior</string>
+    <string name="heure">Hora</string>
+    <string name="batterie">Batería</string>
+    <string name="date">Fecha</string>
+    <string name="bas_ecran">En la parte inferior</string>
+    <string name="barre_montrer">Barra de apps fijadas</string>
+    <string name="barre_cacher">Ocultarla al bajar por las películas</string>
+    <string name="barre_acces">Poner en ella los accesos rápidos</string>
+    <string name="meteo">Tiempo</string>
+    <string name="ville">Ciudad: %1$s</string>
+    <string name="accueil_vie_privee">Inicio y privacidad</string>
+    <string name="accueil_defaut">Pantalla de inicio predeterminada</string>
+    <string name="accueil_defaut_oui">Esta app es tu pantalla de inicio</string>
+    <string name="accueil_defaut_non">Android todavía abre la anterior</string>
+    <string name="historique">Historial</string>
+    <string name="historique_detail">«Seguir viendo», «Mi lista» y títulos excluidos</string>
+    <string name="discretes_detail">Pide el código de la tablet</string>
+    <string name="sources">Títulos: OmniCatalogs, Streaming Catalogs, Cinemeta y Wikidata. Tiempo: Open-Meteo. Logos buscados: App Store.</string>
+    <string name="reinitialiser">Restablecer la pantalla de inicio</string>
+    <string name="reinitialiser_question">¿Restablecer la pantalla de inicio?</string>
+    <string name="reinitialiser_texte">Todas las opciones de este panel y las apps de la barra inferior vuelven a su valor inicial. Tu historial y tu lista se conservan.</string>
+    <string name="revenir">Restablecer</string>
+    <string name="encore_autoriser">Permitir la vigilancia nocturna</string>
+    <string name="encore_autoriser_texte">En la lista que se abre, toca «%1$s» y actívalo. Android lo presenta como un acceso amplio. La pantalla de inicio solo lo usa para mostrar la pregunta sobre el vídeo y apagar la pantalla. No pide leer la pantalla.</string>
+    <string name="services_connexions">Servicios y conexiones</string>
+    <string name="services_aide">Toca un servicio para abrirlo e iniciar sesión. Android oculta las cuentas de las demás apps: toca «Cuenta» para anotar cómo lo tienes.</string>
+    <string name="catalogues">Catálogos de películas</string>
+    <string name="catalogues_en_cours">Actualizando</string>
+    <string name="catalogues_jamais">Nunca recibidos</string>
+    <string name="catalogues_recus">Recibidos: %1$s</string>
+    <string name="catalogues_a_jour">Catálogos al día.</string>
+    <string name="catalogues_injoignables">No se puede acceder a los catálogos. Comprueba el Wi-Fi.</string>
+    <string name="suivi_lectures">Seguimiento de la reproducción</string>
+    <string name="suivi_oui">Ve lo que se reproduce en tus apps</string>
+    <string name="suivi_non">Solo ve las películas iniciadas desde aquí</string>
+    <string name="installee_simple">Instalada, solo se abre</string>
+    <string name="installee_injoignable">Instalada, catálogo inaccesible</string>
+    <string name="installee_attente">Instalada, catálogo aún no recibido</string>
+    <plurals name="installee_titres">
+        <item quantity="one">Instalada, %1$d título</item>
+        <item quantity="other">Instalada, %1$d títulos</item>
+    </plurals>
+    <string name="avec_lien">%1$s, %2$d con enlace directo</string>
+    <string name="connecte">Con sesión</string>
+    <string name="compte_question">¿Cuenta?</string>
+    <string name="services_autres">Otros servicios para instalar</string>
+    <string name="services_autres_aide">«Instalar» abre la ficha en tu tienda de apps. Una vez instalada, la app aparece sola en la pantalla de inicio.</string>
+    <string name="sans_recommandations">%1$s, sin recomendaciones</string>
+    <string name="avec_recommandations">%1$s, con recomendaciones</string>
+    <string name="ouvrir_nom">Abrir %1$s, %2$s</string>
+    <string name="rangee_nom">Nombre de la fila</string>
+    <string name="nom_origine">Nombre original</string>
+    <string name="acces_affiches">Accesos rápidos mostrados</string>
+    <string name="acces_aide">Mantén pulsado un botón y arrástralo para ordenarlo. Tócalo para quitarlo.</string>
+    <string name="acces_reste">Este botón se queda: abre estos ajustes.</string>
+    <string name="a_ajouter">Para añadir</string>
+    <string name="liste_fermer">Cerrar la lista</string>
+    <string name="plateforme_ajouter">Añadir una plataforma</string>
+    <string name="plateforme_aide">Una app añadida aquí se abre con un toque. Si no está en los catálogos, no tendrá tendencias, ni recomendaciones, ni «Seguir viendo».</string>
+    <string name="sur_accueil">%1$s está en la pantalla de inicio.</string>
+    <string name="idee_arte">Gratis, películas y documentales</string>
+    <string name="idee_m6">Gratis con cuenta, directo y a la carta</string>
+    <string name="idee_pluto">Gratis con anuncios</string>
+    <string name="idee_kick">Gratis, directos de streamers</string>
+    <string name="idee_plex">Gratis con anuncios, y tus propios vídeos</string>
+    <string name="idee_jellyfin">Gratis, tus propios vídeos desde tu servidor</string>
+    <string name="idee_rakuten">Alquiler, y películas gratis</string>
+    <string name="idee_abonnement">Suscripción</string>
+    <string name="idee_mubi">Suscripción, cine de autor</string>
+    <string name="pas_installee">No instalada</string>
+    <string name="applis_epinglees">Apps fijadas</string>
+    <string name="epingles_aide">Mantén pulsada una app y arrástrala para ordenarla. Tócala para quitarla.</string>
+    <string name="applis_ajouter">Añadir apps</string>
+    <string name="barre_android_aide">En las demás apps se muestra la barra de Android. Tiene su propia lista, que Android reserva a su pantalla de inicio.</string>
+    <string name="le_ciel">El cielo</string>
+    <string name="fond_hasard">Una ilustración distinta cada día. Vuelve a tocar los dados para sacar otra.</string>
+    <string-array name="fonds_themes">
+        <item>Orilla del mar</item>
+        <item>Ciudades</item>
+        <item>Naturaleza</item>
+        <item>Espacio</item>
+        <item>Sueños</item>
+    </string-array>
+    <string name="lumiere">Luz</string>
+    <string name="selon_soleil">Según el sol</string>
+    <string name="jour">Día</string>
+    <string name="nuit_moment">Noche</string>
+    <string name="fond_anime">Animar las ilustraciones</string>
+    <string name="ville_nom">Nombre de la ciudad</string>
+    <string name="ville_titre">Ciudad para el tiempo</string>
+    <string name="ville_aucune">No se encontró ninguna ciudad para «%1$s».</string>
+    <string name="recherche_echec">La búsqueda ha fallado. Comprueba el Wi-Fi.</string>
+    <string name="deplacer">Mover %1$s</string>
+    <string name="monter_action">Subir</string>
+    <string name="descendre_action">Bajar</string>
+    <string name="veille">Reloj de noche</string>
+    <string name="suivi">Night Owl: en reproducción</string>
+    <string name="nuit">Night Owl: vigilancia nocturna</string>
+    <string name="nuit_texte">Por la noche, pregunta si sigues viendo. Sin respuesta en un minuto, pausa el vídeo y suspende la tablet. No lee lo que aparece en pantalla.</string>
+    <string name="ecran">Night Owl: nombre de las series</string>
+    <string name="ecran_texte">Lee el nombre de la serie y el episodio en Netflix (inicio y fichas) y en el reproductor de vídeo de Crunchyroll y Prime Video, para el historial de visionado y Discord. No se lee ninguna otra app, ni nada cuando el historial de visionado está desactivado.</string>
+    <string name="titres_noter">Anotar lo que veo</string>
+    <string name="ecran_titre">Mejor reconocimiento de series</string>
+    <string name="historique_vide">Nada por ahora. Lo que veas aparecerá aquí.</string>
+    <string name="historique_tout">Ver los %1$d títulos</string>
+    <string name="reduire">Mostrar menos</string>
+    <string name="historique_effacer">Borrar historial</string>
+    <string name="historique_effacer_question">¿Borrar el historial?</string>
+    <string name="historique_effacer_texte">Los títulos de «Seguir viendo» se borrarán de la tablet. «Mi lista» y tus correcciones se conservan. No se puede deshacer.</string>
+    <string name="corrige_par_toi">corregido por ti</string>
+    <string name="arrete_a">Parado en %1$s</string>
+    <string name="arrete_sur">Parado en %1$s de %2$s</string>
+    <string name="modifier_court">Editar</string>
+    <string name="modifier_titre">Editar %1$s</string>
+    <string name="aujourdhui_a">hoy a las %1$s</string>
+    <string name="hier_a">ayer a las %1$s</string>
+    <string name="le_a">el %1$s a las %2$s</string>
+    <string name="nom_donner">Poner el nombre</string>
+    <string name="nom_changer">Cambiar el nombre</string>
+    <string name="nom_changer_texte">Tu corrección se usará cada vez que vuelva este título.</string>
+    <string name="image_changer">Cambiar la imagen</string>
+    <string name="image_changer_texte">Busca el título cuya imagen quieres. El nombre no cambia.</string>
+    <string name="image_choisir">Elige la imagen</string>
+    <string name="episode_changer">Cambiar la temporada o el episodio</string>
+    <string name="episode_changer_texte">Si cambias el número, los demás episodios de esta temporada se desplazarán igual.</string>
+    <string name="saison">Temporada</string>
+    <string name="episode_titre">Título del episodio</string>
+    <string name="corrections_oublier">Olvidar mis correcciones</string>
+    <string name="corrections_oubliees">Este título volverá a reconocerse automáticamente.</string>
+    <string name="historique_retirer">Quitar del historial</string>
+    <string name="infos_modifier">Editar los datos</string>
+    <string name="recherche_hors_ligne">No se puede buscar sin conexión.</string>
+    <string name="aucun_titre">No se ha encontrado ningún título.</string>
+    <string name="choix_film">%1$s, película</string>
+    <plurals name="ecran_aide">
+        <item quantity="one">%1$s no siempre da el nombre de la serie. Esta mejora lo lee en pantalla para encontrar más nombres e imágenes. Sin ella, el historial funciona y puedes corregir cada título.</item>
+        <item quantity="other">%1$s no siempre dan el nombre de la serie. Esta mejora lo lee en pantalla para encontrar más nombres e imágenes. Sin ella, el historial funciona y puedes corregir cada título.</item>
+    </plurals>
+    <string name="ecran_amelioration">Mejora</string>
+    <string name="ecran_switch">Mejor reconocimiento de series (beta)</string>
+</resources>

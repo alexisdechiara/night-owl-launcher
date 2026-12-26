@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app">Night Owl Launcher</string>
-    <string name="veille">Horloge du soir</string>
-    <string name="suivi">Night Owl : titre en cours</string>
-    <string name="nuit">Night Owl : veille de nuit</string>
-    <string name="nuit_texte">La nuit, demande si tu regardes encore. Sans réponse en une minute, met la vidéo en pause et la tablette en veille. Ne lit pas ce qui est affiché à l\'écran.</string>
-    <string name="ecran">Night Owl : nom des séries</string>
-    <string name="ecran_texte">Lit le nom de la série et l\'épisode dans Netflix (accueil et fiches) et dans le lecteur vidéo de Crunchyroll et de Prime Video, pour les titres à reprendre et Discord. Aucune autre appli n\'est lue, et rien ne l\'est quand les titres à reprendre sont désactivés.</string>
+    <string name="app" translatable="false">Night Owl Launcher</string>
+    <string name="theme_android" translatable="false">Android</string>
     <item name="cle" type="id" />
     <item name="monter" type="id" />
     <item name="descendre" type="id" />
