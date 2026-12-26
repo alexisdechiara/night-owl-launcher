@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seulement les plateformes qui ne transmettent pas le nom de la série (voir Ecran.PLATEFORMES). -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/ecran_texte"
+    android:packageNames="com.crunchyroll.crunchyroid,com.amazon.avod.thirdpartyclient"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds"
+    android:notificationTimeout="500"
+    android:canRetrieveWindowContent="true" />

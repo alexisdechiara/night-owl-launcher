@@ -126,8 +126,9 @@ final class Presence {
     }
 
     private static Affichage.Brute lire(Suivi s, Prive prive, Plat p, String paquet, MediaMetadata d) {
-        String a = d == null ? "" : Suivi.texte(d, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
-        String b = d == null ? "" : Suivi.texte(d, MediaMetadata.METADATA_KEY_ALBUM, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
+        String a = Suivi.titre(d), b = Suivi.info(d);
+        Ecran.Lu lu = p.suivi ? Ecran.pour(p, a) : null;
+        if (lu != null) { a = lu.episode; b = lu.serie; }
         String nom = nom(s, p, paquet);
         if (a.isEmpty()) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         if (!p.suivi) return new Affichage.Brute(paquet, p.cle, nom, a, b, "");
@@ -140,7 +141,7 @@ final class Presence {
         // Le nom n'est cherché en ligne que si son affiche doit partir sur Discord.
         if (affiche(id).isEmpty() && r.getBoolean("discordTitre", true) && Affichage.image(r) == Affichage.AFFICHE) id = Affiches.identifiant(x.titre(), Suivi::maintenant);
         if (prive.exclu(id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
-        return new Affichage.Brute(paquet, p.cle, nom, x.titre(), Series.episode(b) ? Series.corriger(x, b, Suivi::maintenant) : Suivi.parEpisode(x, b) ? a : b, affiche(id));
+        return new Affichage.Brute(paquet, p.cle, nom, x.titre(), Series.episode(b) ? Series.corriger(x, b, Suivi::maintenant) : lu != null || Suivi.parEpisode(x, b) ? a : b, affiche(id));
     }
 
     static String affiche(String id) { return id.matches("tt\\d+") ? "https://images.metahub.space/poster/medium/" + id + "/img" : ""; }

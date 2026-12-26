@@ -44,6 +44,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - « Tu regardes encore ? » : à l'heure choisie, la question s'affiche par-dessus la vidéo. Sans réponse en une minute, la vidéo se met en pause et l'écran s'éteint. Cette option est éteinte au départ.
 - Une horloge à toucher depuis l'accueil, aussi disponible comme écran de veille. Elle devient très sombre la nuit.
 - Un mode détente avec huit sons d'ambiance (pluie, vagues, vent, feu de bois, bruits brun, rose et blanc, ventilateur), un arrêt automatique et un filtre qui retire une fréquence choisie, pour les acouphènes. Ce n'est pas un traitement. Les sons sont calculés sur la tablette, sans fichier audio ni connexion.
+- Crunchyroll et Prime Video ne transmettent pas le nom de la série : si tu l'autorises, l'accueil le lit dans leur lecteur vidéo.
 - Netflix ne dit pas quelle série passe. L'accueil la reconnaît à son image, une fois son nom connu.
 - L'œil en haut à droite ouvre les réglages des titres à reprendre, en bêta. Il est coloré quand les titres sont notés, barré en mode privé : l'historique est alors caché et rien n'est noté.
 
@@ -111,9 +112,10 @@ Ce module est facultatif. Il utilise le Social SDK de Discord, qui est propriét
 | Démarrage de la tablette | Remettre le minuteur en route après un redémarrage | Oui |
 | Modifier les réglages protégés | Basculer l'éclairage nocturne d'un toucher | Non, seulement par `adb`. Sans elle, le bouton ouvre le réglage d'Android |
 | Accès aux notifications | Connaître le titre en cours de lecture, pour « Reprendre » et pour Discord. Android n'offre pas d'accès plus réduit. L'appli ne lit pas les notifications | Non, éteint au départ |
-| Accessibilité | Afficher « Tu regardes encore ? » par-dessus la vidéo et éteindre l'écran. L'appli ne reçoit pas le contenu de l'écran | Non, éteint au départ |
+| Accessibilité | Afficher « Tu regardes encore ? » par-dessus la vidéo et éteindre l'écran. Ce service ne reçoit pas le contenu de l'écran | Non, éteint au départ |
+| Accessibilité, second service (bêta) | Lire le nom de la série et l'épisode dans le lecteur vidéo de Crunchyroll et de Prime Video, qui ne les transmettent pas. Aucune autre appli n'est lue, et rien ne l'est en mode privé | Non, éteint au départ |
 
-Les deux dernières se donnent à la main dans les réglages d'Android. Si Android les bloque parce que l'appli vient d'un APK, ouvre les infos de l'appli, puis le menu en haut à droite, et choisis « Autoriser les paramètres restreints ».
+Les trois dernières se donnent à la main dans les réglages d'Android. Si Android les bloque parce que l'appli vient d'un APK, ouvre les infos de l'appli, puis le menu en haut à droite, et choisis « Autoriser les paramètres restreints ».
 
 ## Vie privée
 

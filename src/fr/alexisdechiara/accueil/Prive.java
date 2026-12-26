@@ -159,6 +159,12 @@ final class Prive {
         ecrire();
     }
 
+    /** Retire de « Reprendre » une entrée remplacée par une autre. */
+    synchronized void oublier(String id, String remplacant) {
+        int i = id.equals(remplacant) ? -1 : place(vus, id);
+        if (i >= 0) { vus.remove(i); ecrire(); }
+    }
+
     File dossier() { return fichier.getBaseFile().getParentFile(); }
 
     /** La série reconnue à son image, ou une série sans nom si tu ne l'as pas encore dite. */

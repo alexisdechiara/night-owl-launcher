@@ -65,21 +65,25 @@ public final class Suivi extends NotificationListenerService {
             if (p == null || !p.suivi) continue;
             PlaybackState e = m.getPlaybackState();
             MediaMetadata d = m.getMetadata();
-            if (e == null || d == null || e.getState() != PlaybackState.STATE_PLAYING) continue;
-            String a = texte(d, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
-            String b = texte(d, MediaMetadata.METADATA_KEY_ALBUM, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
+            if (e == null || e.getState() != PlaybackState.STATE_PLAYING) continue;
+            String transmis = titre(d), a = transmis, b = info(d);
+            Ecran.Lu lu = Ecran.pour(p, a);
+            if (lu != null) { a = lu.episode; b = lu.serie; }
             Bitmap image = image(d);
             // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
             if (a.isEmpty() || Series.episode(b) && image == null) continue;
             Titre t = trouver(p, a, b, image);
-            boolean nouveau = !(p.cle + a + b).equals(dernier);
-            if (nouveau) { dernier = p.cle + a + b; dernierNote = ""; discrete = prive.mode(); }
+            // Le nom lu à l'écran arrive après le titre transmis : ce n'est pas une nouvelle lecture pour autant.
+            String lecture = p.cle + (transmis.isEmpty() ? a + b : transmis + info(d));
+            if (!lecture.equals(dernier)) { dernier = lecture; dernierNote = ""; discrete = prive.mode(); }
             if (discrete || prive.mode()) continue;
             String numero = Series.corriger(t, b, Suivi::maintenant);
             // Noté une deuxième fois si la série vient d'être nommée, ou son numéro corrigé.
             if ((t.id + numero).equals(dernierNote)) continue;
             dernierNote = t.id + numero;
-            prive.noter(t, Series.episode(b) ? numero : parEpisode(t, b) ? a : b);
+            prive.noter(t, Series.episode(b) ? numero : lu != null || parEpisode(t, b) ? a : b);
+            // Avant que la série soit lue, l'épisode a pu être noté comme un titre à part.
+            if (lu != null && !transmis.isEmpty() && !prive.exclu(t.id)) prive.oublier(local(p, transmis), t.id);
             if (Series.inconnue(t) && !prive.exclu(t.id)) Series.garder(prive.dossier(), t.id, image);
         }
     }
@@ -88,6 +92,7 @@ public final class Suivi extends NotificationListenerService {
     static boolean parEpisode(Titre t, String b) { return !b.isEmpty() && normal(t.titre()).equals(normal(b)); }
 
     static Bitmap image(MediaMetadata d) {
+        if (d == null) return null;
         for (String k : new String[] {MediaMetadata.METADATA_KEY_ALBUM_ART, MediaMetadata.METADATA_KEY_ART, MediaMetadata.METADATA_KEY_DISPLAY_ICON}) { Bitmap b = d.getBitmap(k); if (b != null) return b; }
         return null;
     }
@@ -101,16 +106,21 @@ public final class Suivi extends NotificationListenerService {
         for (Titre t : Prive.de(this).vus) if (t.plat.equals(p.cle) && correspond(t, a, b)) return t;
         for (Titre t : Catalogue.de(this).de(p)) if (correspond(t, a, b)) return t;
         Titre t = new Titre();
-        t.plat = p.cle; t.nom = b.isEmpty() ? a : b; t.id = "local:" + p.cle + ":" + normal(t.nom);
+        t.plat = p.cle; t.nom = b.isEmpty() ? a : b; t.id = local(p, t.nom);
         return t;
     }
+
+    private static String local(Plat p, String nom) { return "local:" + p.cle + ":" + normal(nom); }
+
+    static String titre(MediaMetadata d) { return d == null ? "" : texte(d, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE); }
+    static String info(MediaMetadata d) { return d == null ? "" : texte(d, MediaMetadata.METADATA_KEY_ALBUM, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE); }
 
     private static boolean correspond(Titre t, String a, String b) {
         String n = normal(t.nom), f = normal(t.nomFr), x = normal(a), y = normal(b);
         return n.equals(x) || n.equals(y) || !f.isEmpty() && (f.equals(x) || f.equals(y));
     }
 
-    private static String normal(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
+    static String normal(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
 
     static String texte(MediaMetadata d, String... cles) {
         for (String k : cles) { CharSequence s = d.getText(k); if (s != null && s.length() > 0) return s.toString().trim(); }

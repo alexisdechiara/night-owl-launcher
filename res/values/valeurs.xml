@@ -5,6 +5,8 @@
     <string name="suivi">Night Owl : titre en cours</string>
     <string name="nuit">Night Owl : veille de nuit</string>
     <string name="nuit_texte">La nuit, demande si tu regardes encore. Sans réponse en une minute, met la vidéo en pause et la tablette en veille. Ne lit pas ce qui est affiché à l\'écran.</string>
+    <string name="ecran">Night Owl : nom des séries</string>
+    <string name="ecran_texte">Lit le nom de la série et l\'épisode dans le lecteur vidéo de Crunchyroll et de Prime Video, pour les titres à reprendre et Discord. Aucune autre appli n\'est lue, et rien ne l\'est quand les titres à reprendre sont désactivés.</string>
     <item name="cle" type="id" />
     <item name="monter" type="id" />
     <item name="descendre" type="id" />

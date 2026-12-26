@@ -1327,15 +1327,21 @@ public final class Home extends Activity {
         refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
     }
 
-    private void lectureNetflix(LinearLayout p) {
-        Plat n = Plat.de("netflix");
-        if (n.installe(this) == null || discrete(n)) return;
-        LinearLayout c = carteDetente(p, "Séries Netflix");
+    /** Les plateformes installées dont le nom de la série se lit à l'écran (voir Ecran). */
+    private void lectureEcran(LinearLayout p) {
+        List<String> noms = new ArrayList<>();
+        for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
+        Plat f = Plat.de("netflix");
+        boolean netflix = f.installe(this) != null && !discrete(f);
+        if (noms.isEmpty() && !netflix) return;
+        LinearLayout c = carteDetente(p, "Nom des séries");
+        String l = String.join(" et ", noms), n = netflix ? "Netflix ne donne que l'épisode : touche une série sans nom pour l'écrire." : "";
+        if (noms.isEmpty()) { texteDiscord(c, n); return; }
         boolean oui = Ecran.actif(this);
-        texteDiscord(c, oui ? "Autorisé. Le nom de la série est lu à l'écran quand Netflix l'affiche. Une mise à jour de Netflix peut arrêter cette lecture : il restera l'image et le titre de l'épisode."
-            : "Netflix ne transmet que l'épisode, pas le nom de la série. L'accueil peut le lire à l'écran, dans Netflix seulement. Sans cela, touche une série sans nom pour l'écrire.");
-        if (!oui) c.addView(Ui.bouton(this, "Lire le nom à l'écran", Ui.SOLEIL, Ui.FOND, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Lire le nom des séries Netflix")
-            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : séries Netflix », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. Seul Netflix est lu, seul le nom de la série est retenu, et rien ne l'est quand les titres à reprendre sont désactivés.")
+        texteDiscord(c, (oui ? "Autorisé. Le nom de la série est lu dans le lecteur de " + l + ", quand il est affiché. Une mise à jour de ces applis peut arrêter cette lecture. "
+            : l + (noms.size() > 1 ? " ne transmettent" : " ne transmet") + " pas le nom de la série. L'accueil peut le lire à l'écran. ") + n);
+        if (!oui) c.addView(Ui.bouton(this, "Lire le nom à l'écran", Ui.SOLEIL, Ui.FOND, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Lire le nom des séries")
+            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. Seul le lecteur vidéo de " + l + " est lu, seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
             .setPositiveButton("Ouvrir le réglage", (d, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
     }
 
@@ -1361,7 +1367,7 @@ public final class Home extends Activity {
         boolean suivi = Suivi.actif(this);
         texteDiscord(c, suivi ? "Autorisé. L'accueil voit le titre en cours dans tes applis de streaming." : "Sans cette autorisation, seuls les films lancés depuis l'accueil sont notés.");
         if (!suivi) c.addView(Ui.bouton(this, "Autoriser", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
-        lectureNetflix(p);
+        lectureEcran(p);
     }
 
     void reglageAndroid(String action) {
