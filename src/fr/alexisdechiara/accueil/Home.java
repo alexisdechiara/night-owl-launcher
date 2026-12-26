@@ -481,7 +481,7 @@ public final class Home extends Activity {
             Plat p = Plat.de(c);
             if (p == null && cache) continue;
             if (c.equals("chaines")) { if (twitch()) { noms.add(e.getValue()); cles.add(c); l.add(chaines()); } continue; }
-            List<Titre> t = p != null ? catalogue.de(p) : c.equals("reprendre") ? visibles(prive.vus) : c.equals("liste") ? visibles(prive.liste) : pourToi();
+            List<Titre> t = p != null ? catalogue.de(p) : c.equals("reprendre") ? reprendre() : c.equals("liste") ? visibles(prive.liste) : pourToi();
             if (!t.isEmpty()) { noms.add(e.getValue()); cles.add(c); l.add(t); }
         }
         StringBuilder s = new StringBuilder();
@@ -508,6 +508,9 @@ public final class Home extends Activity {
     }
 
     private static Titre premier(List<List<Titre>> l) { for (List<Titre> x : l) if (!x.isEmpty() && !x.get(0).id.startsWith("twitch:")) return x.get(0); return null; }
+
+    /** L'historique garde plus de titres que la rangée n'en montre. */
+    private List<Titre> reprendre() { List<Titre> l = visibles(prive.vus); return l.size() > 20 ? l.subList(0, 20) : l; }
 
     private List<Titre> visibles(List<Titre> l) {
         List<Titre> r = new ArrayList<>();
@@ -695,7 +698,7 @@ public final class Home extends Activity {
         if (reglages.getBoolean("tags", true)) c.addView(d, Ui.lp(this, Ui.W, Ui.W, 0, ecrits ? 6 : 9));
         c.setFocusable(true);
         c.setContentDescription(t.titre() + ", " + nom(p) + ", " + sous);
-        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
+        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t, false); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
         c.setOnLongClickListener(v -> { menuTitre(t, reprise); return true; });
         return c;
     }
@@ -727,6 +730,7 @@ public final class Home extends Activity {
     private final Runnable revoir = () -> {
         if (isDestroyed()) return;
         charger();
+        rafraichirTitres();
         if (choisi != null && choisi.id.startsWith("local:") && (scene.isEmpty() || scene.equals("derniere")) && !sansAffiche()) grande(choisi);
     };
 
@@ -1303,7 +1307,7 @@ public final class Home extends Activity {
     private void basculerPrive() {
         if (prive.mode()) { prive(false); return; }
         new AlertDialog.Builder(this).setTitle("Désactiver les titres à reprendre ?")
-            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré, puis « Réactiver », pour tout retrouver.")
+            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré, puis rallume « Noter ce que je regarde », pour tout retrouver.")
             .setPositiveButton("Désactiver", (d, w) -> prive(true)).setNegativeButton("Annuler", null).show();
     }
 
@@ -1327,21 +1331,24 @@ public final class Home extends Activity {
         refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
     }
 
-    /** Les plateformes installées dont le nom de la série se lit à l'écran (voir Ecran). */
-    private void lectureEcran(LinearLayout p) {
+    /** Une option en plus, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
+    private void reconnaissance(LinearLayout p) {
         List<String> noms = new ArrayList<>();
         for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
         if (noms.isEmpty()) return;
-        LinearLayout c = carteDetente(p, "Nom des séries");
+        LinearLayout c = carteDetente(p, "En option");
         int d = noms.size() - 1;
-        String l = d == 0 ? noms.get(0) : String.join(", ", noms.subList(0, d)) + " et " + noms.get(d), n = noms.contains("Netflix") ? " Une série Netflix sans nom peut être nommée à la main : touche-la." : "";
-        boolean oui = Ecran.actif(this);
-        texteDiscord(c, (oui ? "Autorisé. Le nom de la série est lu dans " + l + ", quand il est affiché. Une mise à jour de ces applis peut arrêter cette lecture."
-            : l + (d > 0 ? " ne transmettent" : " ne transmet") + " pas le nom de la série. L'accueil peut le lire à l'écran.") + n);
-        if (!oui) c.addView(Ui.bouton(this, "Lire le nom à l'écran", Ui.SOLEIL, Ui.FOND, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Lire le nom des séries")
-            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. " + (noms.contains("Netflix") ? "Netflix est lu hors du lecteur vidéo, car il n'y montre pas ce nom. Les autres ne sont lus que dans leur lecteur. " : "Seul leur lecteur vidéo est lu. ") + "Seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
-            .setPositiveButton("Ouvrir le réglage", (x, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        String l = d == 0 ? noms.get(0) : String.join(", ", noms.subList(0, d)) + " et " + noms.get(d);
+        c.addView(Perso.ligneInterrupteur(this, "Reconnaissance améliorée des séries", Ecran.actif(this), o -> {
+            if (!o) { if (!Ecran.couper()) reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS); getWindow().getDecorView().postDelayed(this::rafraichirTitres, 400); return; }
+            new AlertDialog.Builder(this).setTitle("Reconnaissance améliorée des séries")
+                .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. " + (noms.contains("Netflix") ? "Netflix est lu hors du lecteur vidéo, car il n'y montre pas ce nom. Les autres ne sont lus que dans leur lecteur. " : "Seul leur lecteur vidéo est lu. ") + "Seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
+                .setPositiveButton("Ouvrir le réglage", (x, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show();
+        }), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        texteDiscord(c, l + (d > 0 ? " ne donnent" : " ne donne") + " pas toujours le nom de la série. Cette amélioration le lit à l'écran, pour trouver plus de noms et d'images. Sans elle, l'historique fonctionne, et tu peux corriger chaque titre toi-même.");
     }
+
+    private boolean toutHistorique;
 
     private void garnirTitres(LinearLayout p) {
         LinearLayout l = Ui.pile(this, false);
@@ -1356,17 +1363,128 @@ public final class Home extends Activity {
         p.addView(Ui.texte(this, "L'accueil note ce que tu regardes pour le reprendre plus vite. Certains titres peuvent manquer ou être mal reconnus.", 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
 
         boolean coupe = prive.mode();
-        LinearLayout c = carteDetente(p, coupe ? "Désactivés" : "Activés");
+        LinearLayout c = Ui.pile(this, true);
+        c.setBackground(Ui.forme(this, Ui.CARTE, 24)); c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
+        p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 24));
+        c.addView(Perso.ligneInterrupteur(this, "Noter ce que je regarde", !coupe, o -> basculerPrive()));
         texteDiscord(c, coupe ? "Rien n'est noté, et « Reprendre », « Ma liste » et « Pour toi » sont cachés. Tes titres sont toujours là." : "Tes titres sont notés sur la tablette, chiffrés. Leur nom sert aussi à chercher leur image en ligne.");
-        c.addView(Ui.bouton(this, coupe ? "Réactiver" : "Désactiver", coupe ? Ui.SOLEIL : Ui.SURFACE, coupe ? Ui.FOND : Ui.ENCRE, 56, 19, v -> basculerPrive()), Ui.lp(this, Ui.W, Ui.W, 0, 14));
         if (coupe) return;
-
-        c = carteDetente(p, "Titre en cours");
-        boolean suivi = Suivi.actif(this);
-        texteDiscord(c, suivi ? "Autorisé. L'accueil voit le titre en cours dans tes applis de streaming." : "Sans cette autorisation, seuls les films lancés depuis l'accueil sont notés.");
-        if (!suivi) c.addView(Ui.bouton(this, "Autoriser", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
-        lectureEcran(p);
+        if (!Suivi.actif(this)) {
+            texteDiscord(c, "Il manque une autorisation : sans elle, seuls les films lancés depuis l'accueil sont notés.");
+            c.addView(Ui.bouton(this, "Autoriser", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        }
+        historique(p);
+        reconnaissance(p);
     }
+
+    // ---- L'historique et ses corrections
+
+    private void historique(LinearLayout p) {
+        List<Titre> l = visibles(prive.vus);
+        LinearLayout c = carteDetente(p, "Historique");
+        if (l.isEmpty()) { texteDiscord(c, "Rien pour l'instant. Ce que tu regardes apparaîtra ici."); return; }
+        int n = toutHistorique ? l.size() : Math.min(5, l.size());
+        for (int i = 0; i < n; i++) c.addView(ligneHistorique(l.get(i)), Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 8 : 4));
+        LinearLayout b = Ui.pile(this, false);
+        if (l.size() > 5) b.addView(Ui.bouton(this, toutHistorique ? "Réduire" : "Voir les " + l.size() + " titres", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutHistorique = !toutHistorique; refaireTitres.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 0));
+        b.addView(Ui.bouton(this, "Effacer l'historique", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Effacer l'historique ?")
+            .setMessage("Les titres de « Reprendre » seront supprimés de la tablette. « Ma liste » et tes corrections restent. C'est définitif.")
+            .setPositiveButton("Effacer", (d, w) -> { prive.viderHistorique(); choisi = null; titresChanges(); }).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, l.size() > 5 ? 10 : 0, 0));
+        c.addView(b, Ui.lp(this, Ui.W, Ui.W, 0, 14));
+    }
+
+    private void titresChanges() { remplir(true); rafraichirTitres(); }
+
+    private void rafraichirTitres() { if (refaireTitres != null && !isDestroyed()) refaireTitres.run(); }
+
+    private String episode(Titre t) { return t.brut.isEmpty() ? t.episode : prive.numero(t, t.brut, Series.corriger(t, t.brut, this::rafraichirTitres)); }
+
+    private View ligneHistorique(Titre t) {
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
+        ImageView v = new ImageView(this);
+        v.setScaleType(ImageView.ScaleType.CENTER_CROP); v.setBackgroundColor(Ui.SURFACE); Ui.arrondir(v, 10);
+        Img.charger(v, image(t), false, true);
+        l.addView(v, Ui.lp(this, 60, 88, 0, 0));
+        LinearLayout x = Ui.pile(this, true);
+        x.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
+        x.addView(Ui.texte(this, t.annee.isEmpty() ? t.titre() : t.titre() + " (" + t.annee + ")", 19, Ui.ENCRE, 2));
+        String e = episode(t);
+        if (!e.isEmpty()) x.addView(Ui.texte(this, e, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+        x.addView(Ui.texte(this, nom(Plat.de(t.plat)) + ", " + moment(t.vu) + (prive.corrigee(t) ? ", corrigé par toi" : ""), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+        if (t.position > 0) {
+            boolean total = t.duree > 0 && t.position <= t.duree;
+            x.addView(Ui.texte(this, "Arrêté à " + minutes(t.position) + (total ? " sur " + minutes(t.duree) : ""), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+            if (total) {
+                LinearLayout barre = Ui.pile(this, false);
+                barre.setBackground(Ui.forme(this, Ui.SURFACE, 2)); barre.setWeightSum(1);
+                View fait = new View(this);
+                fait.setBackground(Ui.forme(this, Ui.SOLEIL, 2));
+                barre.addView(fait, new LinearLayout.LayoutParams(0, Ui.M, (float) t.position / t.duree));
+                x.addView(barre, Ui.lp(this, Ui.M, 4, 0, 6));
+            }
+        }
+        l.addView(x, new LinearLayout.LayoutParams(0, Ui.W, 1));
+        TextView m = Ui.bouton(this, "Modifier", Ui.SURFACE, Ui.ENCRE, 48, 16, w -> modifier(t));
+        m.setContentDescription("Modifier " + t.titre());
+        l.addView(m);
+        return l;
+    }
+
+    private static String minutes(long ms) {
+        long m = Math.max(1, Math.round(ms / 60_000.0));
+        return m < 60 ? m + " min" : m / 60 + " h" + (m % 60 == 0 ? "" : String.format(Locale.FRANCE, " %02d", m % 60));
+    }
+
+    private static String moment(long t) {
+        java.time.ZonedDateTime d = java.time.Instant.ofEpochMilli(t).atZone(java.time.ZoneId.systemDefault());
+        long j = java.time.temporal.ChronoUnit.DAYS.between(d.toLocalDate(), java.time.LocalDate.now());
+        String h = " à " + d.format(java.time.format.DateTimeFormatter.ofPattern("H:mm"));
+        return j <= 0 ? "aujourd'hui" + h : j == 1 ? "hier" + h : "le " + d.format(java.time.format.DateTimeFormatter.ofPattern("d MMMM", Locale.FRANCE)) + h;
+    }
+
+    private void modifier(Titre t) {
+        List<String> n = new ArrayList<>();
+        List<Runnable> r = new ArrayList<>();
+        n.add(Series.inconnue(t) ? "Donner le nom" : "Changer le nom"); r.add(() -> nommer(t, false));
+        if (!Series.inconnue(t)) { n.add("Changer l'image"); r.add(() -> nommer(t, true)); }
+        n.add("Changer la saison ou l'épisode"); r.add(() -> modifierEpisode(t));
+        if (prive.corrigee(t)) { n.add("Oublier mes corrections"); r.add(() -> { prive.oublierCorrections(t); titresChanges(); dire("Ce titre sera de nouveau reconnu automatiquement."); }); }
+        n.add("Retirer de l'historique"); r.add(() -> { prive.retirer(t, false); titresChanges(); });
+        n.add("Ne plus jamais noter ce titre"); r.add(() -> { prive.retirer(t, true); titresChanges(); });
+        choix(t.titre(), n.toArray(new String[0]), i -> r.get(i).run());
+    }
+
+    private void modifierEpisode(Titre t) {
+        Series.Episode a = Series.Episode.de(episode(t));
+        LinearLayout f = Ui.pile(this, true);
+        f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0);
+        android.widget.EditText s = champ(f, "Saison", a.saison == 0 ? "" : "" + a.saison, true), e = champ(f, "Épisode", a.numero == 0 ? "" : "" + a.numero, true), n = champ(f, "Titre de l'épisode", a.titre, false);
+        android.widget.ScrollView d = new android.widget.ScrollView(this);
+        d.addView(f);
+        AlertDialog x = new AlertDialog.Builder(this).setTitle(t.titre()).setMessage("Si tu changes le numéro, les autres épisodes de cette saison seront décalés de la même façon.")
+            .setView(d).setNegativeButton("Annuler", null).setPositiveButton("Enregistrer", (w, i) -> {
+                int ns = nombre(s), ne = nombre(e);
+                // Une saison seule ne veut rien dire : l'épisode est alors gardé.
+                prive.corrigerEpisode(t, new Series.Episode(ns, ne == 0 && ns > 0 ? a.numero : ne, n.getText().toString()));
+                Suivi.maintenant();
+                titresChanges();
+            }).create();
+        Ui.valider(x, n, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+    }
+
+    private android.widget.EditText champ(LinearLayout p, String nom, String valeur, boolean nombre) {
+        TextView t = Ui.texte(this, nom, 15, Ui.DOUX, 1);
+        p.addView(t, Ui.lp(this, Ui.W, Ui.W, 0, 10));
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setInputType(nombre ? android.text.InputType.TYPE_CLASS_NUMBER : android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        if (nombre) e.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(4)});
+        e.setText(valeur); e.setContentDescription(nom);
+        p.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        return e;
+    }
+
+    private static int nombre(TextView v) { String s = v.getText().toString().trim(); return s.isEmpty() ? 0 : Integer.parseInt(s); }
 
     void reglageAndroid(String action) {
         try { startActivity(new Intent(action)); } catch (android.content.ActivityNotFoundException e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
@@ -1925,45 +2043,50 @@ public final class Home extends Activity {
         n.add(prive.dansListe(t.id) ? "Retirer de ma liste" : "Ajouter à ma liste");
         if (reprise) { n.add("Retirer de Reprendre"); n.add("Ne plus jamais noter ce titre"); }
         if (prive.mode()) return;
-        boolean nom = Series.inconnue(t) || prive.nommee(t);
-        if (nom) n.add(Series.inconnue(t) ? "Nommer la série" : "Corriger le nom de la série");
+        if (reprise) n.add(Series.inconnue(t) ? "Nommer la série" : "Modifier les infos");
         choix(t.titre(), n.toArray(new String[0]), i -> {
-            if (nom && i == n.size() - 1) { nommer(t); return; }
+            if (reprise && i == 3) { if (Series.inconnue(t)) nommer(t, false); else modifier(t); return; }
             if (i == 0) prive.basculerListe(t); else prive.retirer(t, i == 2);
             remplir(true);
         });
     }
 
-    /** Netflix ne dit pas quelle série passe : on le demande une fois, puis son image suffit (voir Series). */
-    private void nommer(Titre t) {
+    /** Cherche le bon titre par son nom. Avec image, seule l'image change. Le choix est retenu quand le titre revient (voir Prive.corriger). */
+    private void nommer(Titre t, boolean image) {
+        boolean inconnue = Series.inconnue(t);
         android.widget.EditText e = new android.widget.EditText(this);
-        e.setSingleLine(); e.setHint("Nom de la série"); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setSingleLine(); e.setHint("Nom"); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        if (!inconnue) { e.setText(t.titre()); e.selectAll(); }
         FrameLayout f = new FrameLayout(this);
         f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0); f.addView(e);
-        AlertDialog a = new AlertDialog.Builder(this).setTitle("Quelle est cette série ?")
-            .setMessage(nom(Plat.de(t.plat)) + " ne transmet que l'épisode" + (t.episode.isEmpty() ? "" : " (" + t.episode + ")") + ". Écris le nom une fois : la série sera ensuite reconnue à son image.")
-            .setView(f).setNegativeButton("Plus tard", null).setPositiveButton("Chercher", (d, w) -> {
+        AlertDialog a = new AlertDialog.Builder(this).setTitle(inconnue ? "Quelle est cette série ?" : image ? "Changer l'image" : "Changer le nom")
+            .setMessage(inconnue ? nom(Plat.de(t.plat)) + " ne transmet que l'épisode" + (t.episode.isEmpty() ? "" : " (" + t.episode + ")") + ". Écris le nom une fois : la série sera ensuite reconnue à son image."
+                : image ? "Cherche le titre dont tu veux l'image. Le nom ne change pas." : "Ta correction sera reprise chaque fois que ce titre reviendra.")
+            .setView(f).setNegativeButton("Annuler", null).setPositiveButton("Chercher", (d, w) -> {
                 String s = e.getText().toString().trim();
                 if (s.isEmpty()) return;
-                Affiches.chercher(s, l -> { if (!isDestroyed()) choisirSerie(t, s, l); });
+                Affiches.chercher(s, true, l -> { if (!isDestroyed()) choisirSerie(t, s, l, image); });
             }).create();
         Ui.valider(a, e, android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
     }
 
-    private void choisirSerie(Titre t, String s, List<Titre> l) {
-        if (l == null) dire("Recherche impossible sans connexion. Tu peux garder le nom écrit.");
+    private void choisirSerie(Titre t, String s, List<Titre> l, boolean image) {
+        if (l == null) dire(image ? "Recherche impossible sans connexion." : "Recherche impossible sans connexion. Tu peux garder le nom écrit.");
+        else if (image && l.isEmpty()) dire("Aucun titre trouvé.");
         List<Titre> r = l == null ? new ArrayList<>() : l;
+        if (image && r.isEmpty()) return;
         List<String> n = new ArrayList<>();
-        for (Titre x : r) n.add(x.annee.isEmpty() ? x.nom : x.nom + " (" + x.annee + ")");
-        n.add("Garder « " + s + " » sans image trouvée");
-        choix("Choisis la bonne série", n.toArray(new String[0]), i -> {
+        for (Titre x : r) n.add(x.nom + (x.annee.isEmpty() ? "" : " (" + x.annee + ")") + (x.serie ? "" : ", film"));
+        if (!image) n.add("Garder « " + s + " » sans choisir de titre");
+        choix(image ? "Choisis l'image" : "Choisis le bon titre", n.toArray(new String[0]), i -> {
             Titre x = i < r.size() ? r.get(i) : new Titre();
-            if (i == r.size()) { x.nom = s; x.id = "local:" + t.plat + ":" + s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
-            x.plat = t.plat; x.serie = true;
-            prive.nommer(t, x);
+            if (i == r.size()) { x.nom = s; x.id = "local:" + t.plat + ":" + Affiches.normal(s); x.serie = t.serie; }
+            if (image) { x.nom = t.titre(); x.annee = t.annee; }
+            x.plat = t.plat;
+            prive.corriger(t, x);
             Suivi.maintenant();
             if (choisi != null && choisi.id.equals(t.id)) { choisiMain = false; choisi = null; }
-            remplir(true);
+            titresChanges();
         });
     }
 

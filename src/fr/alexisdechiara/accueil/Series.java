@@ -42,6 +42,23 @@ final class Series {
     static String numero(String s) { return s.replaceFirst("\\s+[-–—]\\s.*$", ""); }
 
     private static final Pattern NUMERO = Pattern.compile("(S(\\d+)\\s*:?\\s*[EÉ])(\\d+)(.*)", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+    private static final Pattern PARTIES = Pattern.compile("(?:S\\.?\\s*(\\d{1,4})\\s*:?\\s*)?[EÉ]p?\\.?\\s*(\\d{1,6})\\b(?:\\s*[-–—:])?\\s*(.*)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL);
+
+    /** Un épisode découpé. saison vaut 0 si elle n'est pas dite, numero vaut 0 si le texte n'est qu'un titre. */
+    static final class Episode {
+        final int saison, numero; final String titre;
+        Episode(int saison, int numero, String titre) { this.saison = saison; this.numero = numero; this.titre = titre.trim(); }
+        static Episode de(String s) {
+            Matcher m = PARTIES.matcher(s.trim());
+            return m.matches() ? new Episode(m.group(1) == null ? 0 : Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), m.group(3)) : new Episode(0, 0, s);
+        }
+        boolean memeNumero(Episode e) { return saison == e.saison && numero == e.numero; }
+        @Override public String toString() {
+            String n = numero == 0 ? "" : (saison == 0 ? "" : "S" + saison + " : ") + "E" + numero;
+            return n.isEmpty() ? titre : titre.isEmpty() ? n : n + " - " + titre;
+        }
+    }
+
     /** Le nombre d'épisodes par saison de chaque série, vide si le catalogue ne le dit pas. Sur le fil principal seulement. */
     private static final LruCache<String, SparseIntArray> SAISONS = new LruCache<>(30);
     private static final Map<String, Long> ESSAIS = new HashMap<>();
@@ -87,7 +104,7 @@ final class Series {
     /** Nomme une série dont le nom a été lu à l'écran. Entre homonymes, celle dont les saisons contiennent l'épisode en cours. Sur le fil principal. */
     static void nommer(Prive prive, Titre inconnue, String nom, String episode, Runnable suite) {
         if (!EN_COURS.add(inconnue.id)) return;
-        Affiches.chercher(nom, l -> {
+        Affiches.chercher(nom, false, l -> {
             // Sans connexion, la série attend la prochaine lecture.
             if (l == null) { EN_COURS.remove(inconnue.id); return; }
             l.removeIf(x -> !Affiches.meme(x.nom, nom));

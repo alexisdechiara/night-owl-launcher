@@ -60,6 +60,11 @@ public final class Ecran extends AccessibilityService {
     private final Runnable fiche = () -> { if (!lecteur.equals(NETFLIX) && !cachee(NETFLIX)) fiche(getRootInActiveWindow()); };
     private final Runnable lire = () -> lire(getRootInActiveWindow());
 
+    private static Ecran ici;
+    @Override protected void onServiceConnected() { ici = this; }
+    /** Se retire des services d'accessibilité, sans passer par les réglages d'Android. */
+    static boolean couper() { if (ici == null) return false; ici.disableSelf(); return true; }
+
     static boolean actif(Context c) {
         String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
         if (s == null) return false;
@@ -204,6 +209,6 @@ public final class Ecran extends AccessibilityService {
 
     private static String description(AccessibilityNodeInfo n) { return n.getContentDescription() == null ? "" : n.getContentDescription().toString().trim(); }
 
-    @Override public boolean onUnbind(Intent i) { h.removeCallbacksAndMessages(null); oublier(); annoncer("", false); ouvert = 0; return super.onUnbind(i); }
+    @Override public boolean onUnbind(Intent i) { ici = null; h.removeCallbacksAndMessages(null); oublier(); annoncer("", false); ouvert = 0; return super.onUnbind(i); }
     @Override public void onInterrupt() { }
 }
