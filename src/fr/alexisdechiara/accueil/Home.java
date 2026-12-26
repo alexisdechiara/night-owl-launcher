@@ -1607,7 +1607,7 @@ public final class Home extends Activity {
         LinearLayout c = carteDetente(p, "Navigateur");
         Set<String> avec = new HashSet<>(reglages.getStringSet("discordNavigateurs", Collections.emptySet()));
         for (String s : l) c.addView(Perso.ligneInterrupteur(this, "Vidéos de " + Navigateur.nom(this, s), avec.contains(s), o -> { if (o) avec.add(s); else avec.remove(s); reglerDiscord(reglages.edit().putStringSet("discordNavigateurs", avec)); }), Ui.lp(this, Ui.M, Ui.W, 0, 4));
-        texteDiscord(c, "Montre toutes les vidéos et tous les sons lus dans ce navigateur, web apps comprises, sans choisir le site. Les onglets privés ne sont jamais montrés. Le site est nommé quand le titre de la page le dit.");
+        texteDiscord(c, "Montre toutes les vidéos et tous les sons lus dans ce navigateur, web apps comprises, sans choisir le site. Le titre d'un onglet privé n'est jamais montré. Le site est nommé quand le titre de la page le dit.");
     }
 
     /** L'aperçu et ses réglages : chaque choix se voit tout de suite. */

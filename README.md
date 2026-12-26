@@ -28,7 +28,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 
 - Discord Rich Presence, éteint au départ : tes amis voient l'appli que tu utilises et l'appareil (« Twitch via Xtra sur tablette », par exemple), un badge de tablette ou de smartphone et, si tu veux, le titre, son affiche et la progression. Sans affiche, le logo de la plateforme prend sa place. L'accès rapide prend le logo de l'appli montrée, sinon celui de Discord, et ouvre les réglages.
 - L'affichage se personnalise avec un aperçu : la plateforme ou la vidéo en titre, le texte de chaque ligne, le logo ou l'affiche, le badge et le temps.
-- Les vidéos lues dans Firefox aussi, si tu l'allumes : un onglet ou une web app, avec le nom du site quand le titre de la page le donne. Les onglets privés ne sont jamais montrés.
+- Les vidéos lues dans Firefox aussi, si tu l'allumes : un onglet ou une web app, avec le nom du site quand le titre de la page le donne. Le titre d'un onglet privé n'est jamais montré.
 - Tu choisis les applis à montrer. Les applis discrètes, les titres exclus et le mode privé ne sont jamais montrés.
 
 **Ranger ses applis**
