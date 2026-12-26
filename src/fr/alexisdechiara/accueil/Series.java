@@ -35,6 +35,9 @@ final class Series {
 
     static boolean episode(String s) { return EPISODE.matcher(s).matches(); }
 
+    /** Vrai si seul l'épisode est transmis : son titre est répété après le numéro. Disney+ donne au contraire la série comme titre. */
+    static boolean sansNom(String titre, String s) { return episode(s) && Affiches.normal(s).endsWith(Affiches.normal(titre)); }
+
     /** « S3 : E27 », sans le titre qui suit. */
     static String numero(String s) { return s.replaceFirst("\\s+[-–—]\\s.*$", ""); }
 
@@ -54,17 +57,55 @@ final class Series {
         ESSAIS.put(t.id, m);
         FIL.execute(() -> {
             try {
-                JSONArray v = new JSONObject(Catalogue.lire("https://v3-cinemeta.strem.io/meta/series/" + t.id + ".json", null)).getJSONObject("meta").optJSONArray("videos");
-                SparseIntArray n = new SparseIntArray();
-                for (int i = 0; v != null && i < v.length(); i++) {
-                    JSONObject o = v.getJSONObject(i);
-                    int a = o.optInt("season"), e = o.optInt("episode", o.optInt("number"));
-                    if (a > 0) n.put(a, Math.max(n.get(a), e));
-                }
+                SparseIntArray n = saisons(t.id);
                 new Handler(Looper.getMainLooper()).post(() -> { SAISONS.put(t.id, n); suite.run(); });
             } catch (Exception e) { Log.w("Accueil", "saisons : " + e.getClass().getSimpleName()); }
         });
         return episode;
+    }
+
+    private static SparseIntArray saisons(String id) throws Exception {
+        JSONArray v = new JSONObject(Catalogue.lire("https://v3-cinemeta.strem.io/meta/series/" + id + ".json", null)).getJSONObject("meta").optJSONArray("videos");
+        SparseIntArray n = new SparseIntArray();
+        for (int i = 0; v != null && i < v.length(); i++) {
+            JSONObject o = v.getJSONObject(i);
+            int a = o.optInt("season"), e = o.optInt("episode", o.optInt("number"));
+            if (a > 0) n.put(a, Math.max(n.get(a), e));
+        }
+        return n;
+    }
+
+    /** Vrai si cet épisode existe dans ces saisons, compté par saison ou depuis le début. */
+    static boolean contient(SparseIntArray saisons, String episode) {
+        Matcher m = NUMERO.matcher(episode);
+        if (!m.matches() || m.group(2).length() > 4 || m.group(3).length() > 6) return false;
+        return Integer.parseInt(m.group(3)) <= saisons.get(Integer.parseInt(m.group(2))) || !corriger(saisons, episode).equals(episode);
+    }
+
+    private static final Set<String> EN_COURS = new HashSet<>();
+
+    /** Nomme une série dont le nom a été lu à l'écran. Entre homonymes, celle dont les saisons contiennent l'épisode en cours. Sur le fil principal. */
+    static void nommer(Prive prive, Titre inconnue, String nom, String episode, Runnable suite) {
+        if (!EN_COURS.add(inconnue.id)) return;
+        Affiches.chercher(nom, l -> {
+            // Sans connexion, la série attend la prochaine lecture.
+            if (l == null) { EN_COURS.remove(inconnue.id); return; }
+            l.removeIf(x -> !Affiches.meme(x.nom, nom));
+            FIL.execute(() -> {
+                Titre bonne = null;
+                if (l.size() == 1) bonne = l.get(0);
+                else for (Titre x : l) try { if (contient(saisons(x.id), episode)) { bonne = x; break; } } catch (Exception e) { Log.w("Accueil", "saisons : " + e.getClass().getSimpleName()); }
+                Titre t = bonne == null ? new Titre() : bonne;
+                if (bonne == null) { t.nom = nom; t.id = "local:" + inconnue.plat + ":" + Affiches.normal(nom); }
+                t.plat = inconnue.plat; t.serie = true;
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    EN_COURS.remove(inconnue.id);
+                    if (prive.mode()) return;
+                    prive.nommer(inconnue, t);
+                    suite.run();
+                });
+            });
+        });
     }
 
     /** Un numéro qui existe déjà dans la saison est gardé : toutes les séries ne sont pas comptées ainsi. */

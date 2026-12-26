@@ -7,6 +7,7 @@ import android.util.LruCache;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -118,7 +119,8 @@ final class Affiches {
     }
 
     static boolean meme(String a, String b) { return normal(a).equals(normal(b)) && !normal(a).isEmpty(); }
-    private static String normal(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
+    /** Sans espaces ni ponctuation. « ½ » vaut « 1/2 ». */
+    static String normal(String s) { return Normalizer.normalize(s, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
 
     /** Discord montre une image cassée si l'adresse ne mène à rien : mieux vaut alors le logo. */
     private static boolean existe(String id) throws Exception {
