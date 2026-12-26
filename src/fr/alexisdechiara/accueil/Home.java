@@ -1331,18 +1331,16 @@ public final class Home extends Activity {
     private void lectureEcran(LinearLayout p) {
         List<String> noms = new ArrayList<>();
         for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
-        Plat f = Plat.de("netflix");
-        boolean netflix = f.installe(this) != null && !discrete(f);
-        if (noms.isEmpty() && !netflix) return;
+        if (noms.isEmpty()) return;
         LinearLayout c = carteDetente(p, "Nom des séries");
-        String l = String.join(" et ", noms), n = netflix ? "Netflix ne donne que l'épisode : touche une série sans nom pour l'écrire." : "";
-        if (noms.isEmpty()) { texteDiscord(c, n); return; }
+        int d = noms.size() - 1;
+        String l = d == 0 ? noms.get(0) : String.join(", ", noms.subList(0, d)) + " et " + noms.get(d), n = noms.contains("Netflix") ? " Une série Netflix sans nom peut être nommée à la main : touche-la." : "";
         boolean oui = Ecran.actif(this);
-        texteDiscord(c, (oui ? "Autorisé. Le nom de la série est lu dans le lecteur de " + l + ", quand il est affiché. Une mise à jour de ces applis peut arrêter cette lecture. "
-            : l + (noms.size() > 1 ? " ne transmettent" : " ne transmet") + " pas le nom de la série. L'accueil peut le lire à l'écran. ") + n);
+        texteDiscord(c, (oui ? "Autorisé. Le nom de la série est lu dans " + l + ", quand il est affiché. Une mise à jour de ces applis peut arrêter cette lecture."
+            : l + (d > 0 ? " ne transmettent" : " ne transmet") + " pas le nom de la série. L'accueil peut le lire à l'écran.") + n);
         if (!oui) c.addView(Ui.bouton(this, "Lire le nom à l'écran", Ui.SOLEIL, Ui.FOND, 48, 17, v -> new AlertDialog.Builder(this).setTitle("Lire le nom des séries")
-            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. Seul le lecteur vidéo de " + l + " est lu, seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
-            .setPositiveButton("Ouvrir le réglage", (d, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+            .setMessage("Dans la liste qui s'ouvre, touche « Night Owl : nom des séries », puis active-la. Android l'annonce comme un accès large, car il ne propose rien de plus réduit. " + (noms.contains("Netflix") ? "Netflix est lu hors du lecteur vidéo, car il n'y montre pas ce nom. Les autres ne sont lus que dans leur lecteur. " : "Seul leur lecteur vidéo est lu. ") + "Seuls la série et l'épisode sont retenus, et rien ne l'est quand les titres à reprendre sont désactivés.")
+            .setPositiveButton("Ouvrir le réglage", (x, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton("Annuler", null).show()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
     }
 
     private void garnirTitres(LinearLayout p) {
