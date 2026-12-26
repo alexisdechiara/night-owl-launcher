@@ -444,7 +444,7 @@ final class Perso extends FrameLayout {
         Context c = home;
         titre(p, Mots.de(R.string.horloge));
         oui(p, Mots.de(R.string.meteo), "meteo", true);
-        if (r.getBoolean("meteo", true)) p.addView(Ui.bouton(c, Mots.de(R.string.ville, r.getString("ville", "Paris")), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> ville()), Ui.lp(c, Ui.W, Ui.W, 0, 12));
+        if (r.getBoolean("meteo", true)) p.addView(ligneOuvrir(Mots.de(R.string.ville_titre), r.getString("ville", "Paris"), v -> ville()), Ui.lp(c, Ui.M, Ui.W, 0, 6));
     }
 
     private void sectionVie(LinearLayout p) {
@@ -525,6 +525,24 @@ final class Perso extends FrameLayout {
         titre(p, Mots.de(R.string.services_autres));
         aide(p, Mots.de(R.string.services_autres_aide));
         for (Plat x : absentes) service(p, x, x.nom, Mots.de(x.catalogue == null ? R.string.sans_recommandations : R.string.avec_recommandations, idee(x)), Mots.de(R.string.installer), v -> home.magasin(x.paquets[0]));
+    }
+
+    /** Une ligne qui ouvre une fenêtre : la valeur actuelle sous le nom, un chevron à droite. */
+    private View ligneOuvrir(String nom, String valeur, View.OnClickListener suite) {
+        LinearLayout l = Ui.pile(home, false);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setMinimumHeight(Ui.dp(home, 72));
+        l.setTag(Groupe.LIGNE);
+        LinearLayout t = Ui.pile(home, true);
+        t.addView(Ui.texte(home, nom, 18, Ui.ENCRE, 1));
+        t.addView(Ui.texte(home, valeur, 15, Ui.DOUX, 1), Ui.lp(home, Ui.W, Ui.W, 0, 3));
+        l.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
+        ImageView v = new ImageView(home);
+        v.setImageResource(R.drawable.ic_chevron); v.setColorFilter(Ui.DOUX);
+        l.addView(v, Ui.lp(home, 24, 24, 16, 0));
+        l.setBackground(Ui.appui(home, Ui.CARTE, 12));
+        choisissable(l, nom + ", " + valeur, false, suite);
+        return l;
     }
 
     private LinearLayout service(LinearLayout p, Plat x, String nom, String etat, String bouton, View.OnClickListener l) {
@@ -783,7 +801,8 @@ final class Perso extends FrameLayout {
             b.setGravity(Gravity.CENTER);
             b.setPadding(Ui.dp(home, 4), Ui.dp(home, 10), Ui.dp(home, 4), Ui.dp(home, 8));
             b.setBackground(Ui.appui(home, oui ? Ui.CHOIX : Ui.SURFACE, 18));
-            if (oui) { GradientDrawable g = new GradientDrawable(); g.setCornerRadius(Ui.dp(home, 18)); g.setStroke(Ui.dp(home, 2.5f), Ui.SOLEIL); b.setForeground(g); }
+            if (Ui.EXPRESSIF) b.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40FFFFFF), Ui.reliee(home, oui ? Ui.CHOIX : Ui.SURFACE, i, noms.length, oui, 24), Ui.reliee(home, -1, i, noms.length, oui, 24)));
+            if (oui) { GradientDrawable g = new GradientDrawable(); g.setCornerRadius(Ui.dp(home, Ui.EXPRESSIF ? 24 : 18)); g.setStroke(Ui.dp(home, 2.5f), Ui.SOLEIL); b.setForeground(g); }
             if (dessins[i].startsWith("appli:")) {
                 ImageView v = new ImageView(home);
                 try { v.setImageBitmap(home.icone(dessins[i].substring(6))); } catch (android.content.pm.PackageManager.NameNotFoundException z) { /* désinstallée : le nom suffit */ }
@@ -795,7 +814,7 @@ final class Perso extends FrameLayout {
             b.addView(t, Ui.lp(home, Ui.M, 40, 0, 4));
             choisissable(b, nom + " " + noms[i], oui, v -> changer(e.pour(x))); radio(b, oui);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
-            q.leftMargin = i == 0 ? 0 : Ui.dp(home, 8);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(home, Ui.EXPRESSIF ? 2 : 8);
             l.addView(b, q);
         }
         p.addView(l, Ui.lp(home, Ui.M, Ui.W, 0, 10));
@@ -917,7 +936,9 @@ final class Perso extends FrameLayout {
 
         private void glisser() {
             android.animation.ValueAnimator a = android.animation.ValueAnimator.ofFloat(place, oui ? 1 : 0);
-            a.setDuration(200); a.setInterpolator(new android.view.animation.PathInterpolator(.2f, 0, 0, 1));
+            // Expressive : le pouce dépasse un peu sa place, puis y revient, comme sur un ressort.
+            a.setDuration(Ui.EXPRESSIF ? 350 : 200);
+            a.setInterpolator(Ui.EXPRESSIF ? new android.view.animation.OvershootInterpolator(1.2f) : new android.view.animation.PathInterpolator(.2f, 0, 0, 1));
             a.addUpdateListener(x -> { place = (float) x.getAnimatedValue(); invalidate(); });
             a.start();
         }
@@ -929,7 +950,7 @@ final class Perso extends FrameLayout {
             if (a != appuye) { appuye = a; invalidate(); }
         }
 
-        private int entre(int non, int oui) { return (int) teinte.evaluate(place, non, oui); }
+        private int entre(int non, int oui) { return (int) teinte.evaluate(Math.max(0, Math.min(1, place)), non, oui); }
 
         @Override protected void onDraw(Canvas k) {
             float l = getWidth(), h = getHeight(), u = h / 32f;
@@ -939,9 +960,17 @@ final class Perso extends FrameLayout {
             k.drawRoundRect(u, u, l - u, h - u, h / 2 - u, h / 2 - u, p);
             p.setStyle(Paint.Style.FILL); p.setColor(entre(Ui.DOUX, Ui.FOND));
             float x = h / 2 + (l - h) * place;
-            k.drawCircle(x, h / 2, (appuye ? 14 : 8 + 4 * place) * u, p);
-            if (place < .5f) return;
-            p.setColor(Ui.SOLEIL); p.setAlpha((int) (255 * (place * 2 - 1)));
+            k.drawCircle(x, h / 2, (appuye ? 14 : Ui.EXPRESSIF ? 12 : 8 + 4 * place) * u, p);
+            if (place < .5f) {
+                if (!Ui.EXPRESSIF) return;
+                p.setColor(Ui.SURFACE); p.setAlpha((int) (255 * Math.min(1, 1 - place * 2)));
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * u); p.setStrokeCap(Paint.Cap.ROUND);
+                float d = 3.5f * u;
+                k.drawLine(x - d, h / 2 - d, x + d, h / 2 + d, p); k.drawLine(x - d, h / 2 + d, x + d, h / 2 - d, p);
+                p.setAlpha(255);
+                return;
+            }
+            p.setColor(Ui.SOLEIL); p.setAlpha((int) (255 * Math.min(1, place * 2 - 1)));
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * u); p.setStrokeCap(Paint.Cap.ROUND);
             k.drawLine(x - 4.5f * u, h / 2 + .3f * u, x - 1.5f * u, h / 2 + 3.3f * u, p); k.drawLine(x - 1.5f * u, h / 2 + 3.3f * u, x + 4.8f * u, h / 2 - 3.2f * u, p);
             p.setAlpha(255);

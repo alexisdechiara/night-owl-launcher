@@ -1931,10 +1931,14 @@ public final class Home extends Activity {
             int x = i;
             boolean oui = i == pris;
             TextView t = Ui.bouton(this, noms[i], oui ? Ui.CHOIX : Ui.SURFACE, oui ? Ui.ENCRE_CHOIX : Ui.ENCRE, 48, 16, v -> reglerDiscord(suite.apply(x)));
+            if (Ui.EXPRESSIF) {
+                t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(oui ? 0x40000000 : 0x40FFFFFF), Ui.reliee(this, oui ? Ui.SOLEIL : Ui.SURFACE, i, noms.length, oui, 24), Ui.reliee(this, -1, i, noms.length, oui, 24)));
+                if (oui) t.setTextColor(Ui.FOND);
+            }
             t.setPadding(0, 0, 0, 0);
             t.setSelected(oui); t.setContentDescription(Mots.de(R.string.valeur_de, nom, noms[i])); Perso.radio(t, oui);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
-            q.leftMargin = i == 0 ? 0 : Ui.dp(this, 8);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(this, Ui.EXPRESSIF ? 2 : 8);
             l.addView(t, q);
         }
         c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 10));

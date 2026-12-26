@@ -519,7 +519,6 @@
     <string name="barre_cacher">Hide it when scrolling down the movies</string>
     <string name="barre_acces">Put the shortcuts in it</string>
     <string name="meteo">Weather</string>
-    <string name="ville">City: %1$s</string>
     <string name="accueil_vie_privee">Home screen and privacy</string>
     <string name="accueil_defaut">Default home screen</string>
     <string name="accueil_defaut_oui">This app is your home screen</string>

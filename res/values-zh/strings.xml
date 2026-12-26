@@ -517,7 +517,6 @@
     <string name="barre_cacher">向下浏览影片时隐藏</string>
     <string name="barre_acces">将快捷方式放入其中</string>
     <string name="meteo">天气</string>
-    <string name="ville">城市：%1$s</string>
     <string name="accueil_vie_privee">主屏幕和隐私</string>
     <string name="accueil_defaut">默认主屏幕</string>
     <string name="accueil_defaut_oui">此应用是你的主屏幕</string>

@@ -519,7 +519,6 @@
     <string name="barre_cacher">फ़िल्मों में नीचे जाने पर इसे छिपाएँ</string>
     <string name="barre_acces">शॉर्टकट इसमें रखें</string>
     <string name="meteo">मौसम</string>
-    <string name="ville">शहर: %1$s</string>
     <string name="accueil_vie_privee">होम स्क्रीन और निजता</string>
     <string name="accueil_defaut">डिफ़ॉल्ट होम स्क्रीन</string>
     <string name="accueil_defaut_oui">यह ऐप आपकी होम स्क्रीन है</string>

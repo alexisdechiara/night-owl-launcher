@@ -519,7 +519,6 @@
     <string name="barre_cacher">Ocultarla al bajar por las películas</string>
     <string name="barre_acces">Poner en ella los accesos rápidos</string>
     <string name="meteo">Tiempo</string>
-    <string name="ville">Ciudad: %1$s</string>
     <string name="accueil_vie_privee">Inicio y privacidad</string>
     <string name="accueil_defaut">Pantalla de inicio predeterminada</string>
     <string name="accueil_defaut_oui">Esta app es tu pantalla de inicio</string>

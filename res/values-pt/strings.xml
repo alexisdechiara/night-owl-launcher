@@ -519,7 +519,6 @@
     <string name="barre_cacher">Ocultar ao descer pelos filmes</string>
     <string name="barre_acces">Colocar os atalhos nela</string>
     <string name="meteo">Clima</string>
-    <string name="ville">Cidade: %1$s</string>
     <string name="accueil_vie_privee">Tela inicial e privacidade</string>
     <string name="accueil_defaut">Tela inicial padrão</string>
     <string name="accueil_defaut_oui">Este app é sua tela inicial</string>

@@ -523,7 +523,6 @@
     <string name="barre_cacher">Скрывать при прокрутке фильмов вниз</string>
     <string name="barre_acces">Разместить на ней быстрый доступ</string>
     <string name="meteo">Погода</string>
-    <string name="ville">Город: %1$s</string>
     <string name="accueil_vie_privee">Главный экран и приватность</string>
     <string name="accueil_defaut">Главный экран по умолчанию</string>
     <string name="accueil_defaut_oui">Это приложение — ваш главный экран</string>

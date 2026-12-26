@@ -519,7 +519,6 @@
     <string name="barre_cacher">La cacher en descendant dans les films</string>
     <string name="barre_acces">Y mettre les accès rapides</string>
     <string name="meteo">Météo</string>
-    <string name="ville">Ville : %1$s</string>
     <string name="accueil_vie_privee">Accueil et vie privée</string>
     <string name="accueil_defaut">Accueil par défaut</string>
     <string name="accueil_defaut_oui">Cette appli est ton accueil</string>
