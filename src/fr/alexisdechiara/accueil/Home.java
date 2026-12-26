@@ -1232,12 +1232,12 @@ public final class Home extends Activity {
         switch (c) {
             case "detente": return new Acces("Détente", "Mode détente", R.drawable.ic_detente, Detente.joue(), this::detente);
             case "minuteur": return new Acces("Minuteur", "Minuteur de sommeil", R.drawable.ic_lune, Minuteur.fin(this) > 0, () -> soiree(false));
-            case "prive": return new Acces("Mode privé", prive.mode() ? "Quitter le mode privé" : "Passer en mode privé", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, prive.mode(), () -> {
+            case "prive": return new Acces("Mode privé", prive.mode() ? "Quitter le mode privé" : "Passer en mode privé", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, !prive.mode(), () -> avantPrive(() -> {
                 prive.mode(!prive.mode());
                 choisi = null;
                 remplir(true);
                 dire(prive.mode() ? "Mode privé : rien n'est noté." : "Mode privé terminé.");
-            });
+            }));
             case "filtre": {
                 boolean oui = nocturne();
                 return new Acces("Éclairage nocturne", oui ? "Éclairage nocturne, activé" : "Éclairage nocturne, désactivé", R.drawable.ic_bougie, oui, this::basculerNocturne);
@@ -1266,6 +1266,14 @@ public final class Home extends Activity {
             case "android": return new Acces("Paramètres Android", "Paramètres d'Android", R.drawable.ic_engrenage, false, () -> reglageAndroid(Settings.ACTION_SETTINGS));
             default: return new Acces("Personnaliser", "Personnaliser l'accueil", R.drawable.ic_regler, false, this::personnaliser);
         }
+    }
+
+    /** Prévient avant de passer en mode privé, qui vide l'accueil de ses rangées personnelles. En sortir ne demande rien. */
+    private void avantPrive(Runnable basculer) {
+        if (prive.mode()) { basculer.run(); return; }
+        new AlertDialog.Builder(this).setTitle("Désactiver les titres à reprendre ?")
+            .setMessage("« Reprendre », « Ma liste », « Pour toi » et tes chaînes Twitch disparaissent de l'accueil, et les titres que tu regardes ne sont plus notés.\n\nRien n'est effacé : touche l'œil barré pour tout retrouver.")
+            .setPositiveButton("Désactiver", (d, w) -> basculer.run()).setNegativeButton("Annuler", null).show();
     }
 
     void reglageAndroid(String action) {
