@@ -158,7 +158,7 @@ public final class Home extends Activity {
         String site = i.getStringExtra("site");
         if (site != null) {
             i.removeExtra("site");
-            if (!Arrays.asList(reglages.getString("plateformes", "").split(",")).contains(site)) ajouterPlateforme(site); else Plat.charger(this, reglages);
+            ajouterPlateforme(site);
             logos.remove(site);
             fermer(); rebatir();
         }
@@ -965,10 +965,15 @@ public final class Home extends Activity {
     // ---- Plateformes
 
     List<Plat> plateformes() {
-        Set<String> masquees = reglages.getStringSet("masquees", Collections.emptySet());
+        Set<String> retirees = Plat.retirees(reglages), d = discretes();
         List<Plat> r = new ArrayList<>();
-        Set<String> d = discretes();
-        for (Plat p : ordre()) if (!masquees.contains(p.cle) && p.installe(this) != null && !d.contains(p.installe(this))) r.add(p);
+        for (Plat p : ordre()) {
+            String s = p.installe(this);
+            if (s == null || retirees.contains(p.cle) || d.contains(s)) continue;
+            // Xtra ajouté à côté de Twitch : si Twitch est désinstallé, sa tuile ouvre Xtra et une seule suffit.
+            Plat connue = p.ajoutee() ? Plat.duPaquet(s) : null;
+            if (connue == null || retirees.contains(connue.cle) || !s.equals(connue.installe(this))) r.add(p);
+        }
         return r;
     }
 
@@ -1062,7 +1067,7 @@ public final class Home extends Activity {
             c.setOnLongClickListener(x -> {
                 Glisser.Prise g = new Glisser.Prise();
                 g.rang = tuiles; g.menu = () -> menuPlat(p);
-                g.zone = "Lâche ici pour masquer " + nom; g.action = () -> masquer(p);
+                g.zone = "Lâche ici pour retirer " + nom; g.action = () -> retirer(p, () -> remplir(true));
                 g.ordre = k -> { List<String> o = new ArrayList<>(); for (Plat y : ordre()) o.add(y.cle); reglages.edit().putString("ordre", String.join(",", Glisser.fusion(o, k))).apply(); };
                 return glisser.prendre(x, g);
             });
@@ -1079,27 +1084,42 @@ public final class Home extends Activity {
         }
     }
 
-    /** Une appli quelconque dans la rangée des plateformes. Si l'accueil la connaît déjà, il suffit de la réafficher. */
+    private List<String> listePlateformes() { List<String> l = new ArrayList<>(Arrays.asList(reglages.getString("plateformes", "").split(","))); l.remove(""); return l; }
+
+    /**
+     * Une appli quelconque dans la rangée des plateformes. Si l'accueil la connaît déjà, il suffit de la remettre.
+     * Sauf quand la tuile connue ouvre une autre appli (Twitch, avec Xtra installé à côté) : elle reçoit alors la sienne.
+     */
     void ajouterPlateforme(String s) {
         Plat p = Plat.duPaquet(s);
-        android.content.SharedPreferences.Editor e = reglages.edit();
-        if (p == null) {
-            String l = reglages.getString("plateformes", "");
-            e.putString("plateformes", l.isEmpty() ? s : l + "," + s);
-        } else {
-            Set<String> m = new HashSet<>(reglages.getStringSet("masquees", Collections.emptySet()));
-            m.remove(p.cle);
-            e.putStringSet("masquees", m);
-        }
-        e.apply();
+        boolean connue = p != null && s.equals(p.installe(this));
+        List<String> l = listePlateformes();
+        if (!connue && !l.contains(s)) l.add(s);
+        Set<String> m = Plat.retirees(reglages);
+        m.remove(connue ? p.cle : "app:" + s);
+        reglages.edit().putString("plateformes", String.join(",", l)).putStringSet("masquees", m).apply();
         Plat.charger(this, reglages);
     }
 
-    void retirerPlateforme(Plat p) {
-        List<String> l = new ArrayList<>(Arrays.asList(reglages.getString("plateformes", "").split(",")));
-        l.remove(p.cle.substring(4));
-        if (Site.est(p.cle.substring(4))) Site.retirer(this, p.cle.substring(4));
-        reglages.edit().putString("plateformes", String.join(",", l)).apply();
+    /** Enlève une plateforme de l'accueil. L'appli reste installée et se remet depuis « Personnaliser » ; une web app est oubliée, donc confirmée. */
+    void retirer(Plat p, Runnable suite) {
+        String s = p.installe(this), nom = nom(p);
+        if (s != null && Site.est(s)) {
+            new AlertDialog.Builder(this).setTitle("Retirer " + nom + " ?").setMessage("Pour la remettre, il faudra l'ajouter de nouveau depuis le navigateur.")
+                .setPositiveButton("Retirer", (d, w) -> { Site.retirer(this, s); oublierPlateforme(p, s); suite.run(); }).setNegativeButton("Annuler", null).show();
+            return;
+        }
+        oublierPlateforme(p, s);
+        dire(nom + " est retiré. Tu peux le remettre dans Personnaliser.");
+        suite.run();
+    }
+
+    private void oublierPlateforme(Plat p, String s) {
+        List<String> l = listePlateformes();
+        l.remove(s);
+        Set<String> m = Plat.retirees(reglages);
+        if (!p.ajoutee()) m.add(p.cle);
+        reglages.edit().putString("plateformes", String.join(",", l)).putStringSet("masquees", m).apply();
         Plat.charger(this, reglages);
     }
 
@@ -1139,27 +1159,18 @@ public final class Home extends Activity {
     }
 
     private void menuPlat(Plat p) {
-        choix(nom(p), new String[] {"Changer le nom ou l'icône", "Déplacer à gauche", "Déplacer à droite", "Masquer de l'accueil"}, i -> {
+        choix(nom(p), new String[] {"Changer le nom ou l'icône", "Déplacer à gauche", "Déplacer à droite", "Retirer de l'accueil"}, i -> {
             if (i == 0) { habiller(p.installe(this), p.nom); return; }
-            if (i == 3) masquer(p);
-            else {
-                List<Plat> v = plateformes(), o = ordre();
-                int a = v.indexOf(p), b = a + (i == 1 ? -1 : 1);
-                if (b < 0 || b >= v.size()) return;
-                Collections.swap(o, o.indexOf(p), o.indexOf(v.get(b)));
-                List<String> c = new ArrayList<>();
-                for (Plat x : o) c.add(x.cle);
-                reglages.edit().putString("ordre", String.join(",", c)).apply();
-            }
+            if (i == 3) { retirer(p, () -> remplir(true)); return; }
+            List<Plat> v = plateformes(), o = ordre();
+            int a = v.indexOf(p), b = a + (i == 1 ? -1 : 1);
+            if (b < 0 || b >= v.size()) return;
+            Collections.swap(o, o.indexOf(p), o.indexOf(v.get(b)));
+            List<String> c = new ArrayList<>();
+            for (Plat x : o) c.add(x.cle);
+            reglages.edit().putString("ordre", String.join(",", c)).apply();
             remplir(true);
         });
-    }
-
-    private void masquer(Plat p) {
-        Set<String> s = new HashSet<>(reglages.getStringSet("masquees", Collections.emptySet()));
-        s.add(p.cle);
-        reglages.edit().putStringSet("masquees", s).apply();
-        dire(nom(p) + " est masqué. Tu peux le réafficher dans Personnaliser.");
     }
 
     // ---- Applis épinglées et autres applis

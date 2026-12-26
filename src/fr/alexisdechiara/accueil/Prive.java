@@ -50,6 +50,7 @@ final class Prive {
         fichier = new AtomicFile(new File(c.getFilesDir(), "prive.bin"));
         reglages = c.getSharedPreferences("reglages", Context.MODE_PRIVATE);
         Ui.regler(c, reglages);
+        Plat.migrer(reglages);
         Plat.charger(c, reglages);
         illisible = !relire();
     }

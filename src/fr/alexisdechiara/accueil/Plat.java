@@ -7,7 +7,9 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Les plateformes de streaming. Seules celles dont suivi vaut true peuvent être notées dans « Reprendre ». */
 final class Plat {
@@ -60,6 +62,20 @@ final class Plat {
             l.add(new Plat("app:" + s, nom, null, null, 0xFF2B2F36, 0xFFFFFFFF, s));
         }
         ajoutees = l;
+    }
+
+    /** Connues de l'accueil, mais absentes tant qu'on ne les ajoute pas à la main. */
+    private static final Set<String> RETIREES = Set.of("molotov", "freetv");
+
+    /** Les plateformes retirées de l'accueil (réglage « masquees »), dans une copie modifiable. */
+    static Set<String> retirees(android.content.SharedPreferences r) { return new HashSet<>(r.getStringSet("masquees", RETIREES)); }
+
+    /** Une seule fois : un choix enregistré avant que RETIREES existe la reçoit aussi. */
+    static void migrer(android.content.SharedPreferences r) {
+        if (r.getBoolean("retireesDepart", false)) return;
+        Set<String> s = retirees(r);
+        s.addAll(RETIREES);
+        r.edit().putStringSet("masquees", s).putBoolean("retireesDepart", true).apply();
     }
 
     boolean ajoutee() { return cle.startsWith("app:"); }
