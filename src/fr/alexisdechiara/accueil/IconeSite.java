@@ -142,7 +142,7 @@ final class IconeSite {
         HttpURLConnection h = (HttpURLConnection) u.openConnection();
         try {
             h.setConnectTimeout(6000); h.setReadTimeout(8000);
-            h.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) NightOwlLauncher/2.0");
+            h.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) NightOwlLauncher/1.0");
             if (h.getResponseCode() != 200) throw new IOException("code " + h.getResponseCode());
             if (arrivee != null) arrivee[0] = h.getURL();
             ByteArrayOutputStream o = new ByteArrayOutputStream();
