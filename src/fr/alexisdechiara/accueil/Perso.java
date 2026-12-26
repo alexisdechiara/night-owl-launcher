@@ -22,7 +22,7 @@ import java.util.Set;
 /** Le panneau « Personnaliser » : chaque choix s'applique tout de suite à l'accueil, visible à gauche. */
 final class Perso extends FrameLayout {
     static final String[] CLES = {"dispo", "theme", "format", "carte", "tuile", "nomsApplis", "nomsTitres", "heure", "ronds.visibles", "ordre", "masquees", "ordreRangees", "rangeesMasquees",
-        "texte", "forme", "dock", "dockAuto", "outilsBas", "batterie", "tourne", "direct", "paysage", "nuit", "soiree", "meteo", "ville", "ville.lat", "ville.lon", "ronds", "hero", "lundiz", "lundizHeure", "lundizImage", "nomsRangees", "logosTitres", "tags", "tuileLargeur", "veilleNuit", "nuitHeure", "nuitEncore", "fondImage", "fondMoment", "fondAnime", "de", "deLundi", "acces", "filtreAvant", "heroStyle", "accent", "date", "jour.0", "jour.1", "jour.2", "jour.3", "jour.4", "jour.5", "jour.6"};
+        "texte", "forme", "dock", "dockAuto", "outilsBas", "batterie", "tourne", "direct", "paysage", "nuit", "soiree", "meteo", "ville", "ville.lat", "ville.lon", "ronds", "hero", "lundiz", "lundizHeure", "lundizImage", "nomsRangees", "logosTitres", "tags", "tuileLargeur", "veilleNuit", "nuitHeure", "nuitEncore", "fondImage", "fondMoment", "fondAnime", "de", "deLundi", "acces", "filtreAvant", "discord", "discordTitre", "discordSans", "heroStyle", "accent", "date", "jour.0", "jour.1", "jour.2", "jour.3", "jour.4", "jour.5", "jour.6"};
     private final Home home;
     private final SharedPreferences r;
     private final ScrollView defile;

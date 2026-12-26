@@ -107,7 +107,7 @@ final class Prive {
         return g.generateKey();
     }
 
-    private static byte[] chiffrer(byte[] clair) throws Exception {
+    static byte[] chiffrer(byte[] clair) throws Exception {
         Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
         c.init(Cipher.ENCRYPT_MODE, cle(true));
         byte[] iv = c.getIV(), d = c.doFinal(clair), r = new byte[1 + iv.length + d.length];
@@ -117,7 +117,7 @@ final class Prive {
         return r;
     }
 
-    private static byte[] dechiffrer(byte[] r) throws Exception {
+    static byte[] dechiffrer(byte[] r) throws Exception {
         int n = r[0];
         Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
         c.init(Cipher.DECRYPT_MODE, cle(false), new GCMParameterSpec(128, Arrays.copyOfRange(r, 1, 1 + n)));
@@ -143,6 +143,8 @@ final class Prive {
         dernierLancement = n.vu;
         ecrire();
     }
+
+    synchronized boolean exclu(String id) { return jamais.contains(id); }
 
     synchronized boolean dansListe(String id) { return place(liste, id) >= 0; }
 

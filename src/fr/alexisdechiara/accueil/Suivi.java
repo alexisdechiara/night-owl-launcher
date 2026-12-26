@@ -14,7 +14,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Option éteinte au départ. Lit le titre en cours dans les plateformes dont suivi vaut true (voir Plat), et rien d'autre.
+ * Option éteinte au départ. Lit le titre en cours dans les plateformes dont suivi vaut true (voir Plat), et dans les autres
+ * plateformes de l'accueil seulement si la présence Discord est allumée (voir Presence).
  * Aucune notification n'est lue : Android n'offre simplement pas d'autre accès pour connaître la lecture en cours.
  */
 public final class Suivi extends NotificationListenerService {
@@ -22,7 +23,7 @@ public final class Suivi extends NotificationListenerService {
     private String dernier = "";
     private static volatile Suivi ici;
     private final Runnable tour = new Runnable() {
-        @Override public void run() { regarder(); h.postDelayed(this, 60_000); }
+        @Override public void run() { regarder(); h.postDelayed(this, Presence.active(Prive.de(Suivi.this).reglages()) ? 15_000 : 60_000); }
     };
 
     static ComponentName nom(Context c) { return new ComponentName(c, Suivi.class); }
@@ -33,8 +34,13 @@ public final class Suivi extends NotificationListenerService {
     }
 
     @Override public void onListenerConnected() { ici = this; h.removeCallbacks(tour); h.post(tour); }
-    @Override public void onListenerDisconnected() { ici = null; h.removeCallbacks(tour); }
-    @Override public void onDestroy() { ici = null; h.removeCallbacks(tour); super.onDestroy(); }
+    @Override public void onListenerDisconnected() { arreter(); }
+    @Override public void onDestroy() { arreter(); super.onDestroy(); }
+
+    private void arreter() { ici = null; h.removeCallbacks(tour); Presence.arreter(this); }
+
+    /** Regarde tout de suite, sans attendre le prochain tour. */
+    static void maintenant() { Suivi s = ici; if (s != null) { s.h.removeCallbacks(s.tour); s.h.post(s.tour); } }
 
     /** Met en pause tout ce qui joue, si l'accès a été donné. */
     static void pause() {
@@ -49,7 +55,8 @@ public final class Suivi extends NotificationListenerService {
     private void regarder() {
         Prive prive = Prive.de(this);
         List<MediaController> l;
-        try { l = getSystemService(MediaSessionManager.class).getActiveSessions(nom(this)); } catch (SecurityException e) { return; }
+        try { l = getSystemService(MediaSessionManager.class).getActiveSessions(nom(this)); } catch (SecurityException e) { Presence.arreter(this); return; }
+        Presence.voir(this, l);
         for (MediaController m : l) {
             Plat p = Plat.duPaquet(m.getPackageName());
             if (p == null || !p.suivi) continue;
@@ -63,12 +70,14 @@ public final class Suivi extends NotificationListenerService {
             // Retenu même en mode privé : sinon le titre serait noté juste après en être sorti.
             if (prive.mode()) continue;
             Titre t = trouver(p, a, b);
-            boolean parEpisode = !b.isEmpty() && normal(t.titre()).equals(normal(b));
-            prive.noter(t, parEpisode ? a : b);
+            prive.noter(t, parEpisode(t, b) ? a : b);
         }
     }
 
-    private Titre trouver(Plat p, String a, String b) {
+    /** Vrai si la plateforme donne l'épisode comme titre et la série à côté. */
+    static boolean parEpisode(Titre t, String b) { return !b.isEmpty() && normal(t.titre()).equals(normal(b)); }
+
+    Titre trouver(Plat p, String a, String b) {
         for (Titre t : Prive.de(this).vus) if (t.plat.equals(p.cle) && correspond(t, a, b)) return t;
         for (Titre t : Catalogue.de(this).de(p)) if (correspond(t, a, b)) return t;
         Titre t = new Titre();
@@ -83,7 +92,7 @@ public final class Suivi extends NotificationListenerService {
 
     private static String normal(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
 
-    private static String texte(MediaMetadata d, String... cles) {
+    static String texte(MediaMetadata d, String... cles) {
         for (String k : cles) { CharSequence s = d.getText(k); if (s != null && s.length() > 0) return s.toString().trim(); }
         return "";
     }

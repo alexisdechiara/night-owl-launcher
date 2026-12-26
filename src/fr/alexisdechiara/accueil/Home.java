@@ -105,6 +105,7 @@ public final class Home extends Activity {
         setContentView(racine);
         glisser = new Glisser(racine, () -> remplir(false));
         construire();
+        Discord.preparer(this);
         ouvrirDepuis(getIntent());
     }
 
@@ -144,6 +145,16 @@ public final class Home extends Activity {
 
     private void ouvrirDepuis(Intent i) {
         if (i.getBooleanExtra("veille", false)) { i.removeExtra("veille"); passerVerrou(); }
+        if (Discord.estRetour(this, i.getData())) {
+            Uri u = i.getData();
+            i.setData(null);
+            Discord.revenir(this, u, erreur -> {
+                if (erreur == null) { reglages.edit().putBoolean("discord", true).apply(); Discord.preparer(this); Suivi.maintenant(); }
+                if (isDestroyed()) return;
+                dire(erreur == null ? "Compte Discord connecté." : erreur);
+                discord();
+            });
+        }
         String site = i.getStringExtra("site");
         if (site != null) {
             i.removeExtra("site");
@@ -160,6 +171,8 @@ public final class Home extends Activity {
     @Override protected void onResume() {
         super.onResume();
         horloge.run();
+        Discord.change = () -> { if (!isDestroyed()) { remplirRonds(); if (refaireDiscord != null) refaireDiscord.run(); } };
+        Suivi.maintenant();
         remplir(false);
         actualiserChaines();
         catalogue.rafraichir(() -> { if (!isDestroyed()) remplir(false); });
@@ -1205,23 +1218,25 @@ public final class Home extends Activity {
                 epingles.addView(v, Ui.lp(this, tailleDock(), tailleDock(), (epingles.getChildCount() == 1 ? 26.5f : 23) * echelleDock(), 0));
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
-        for (String c : accesChoisis()) { Acces a = acces(c); rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()); }
+        for (String c : accesChoisis()) { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, "Toutes les applis", false, v -> autres(false));
     }
 
     // ---- Accès rapides, en haut à droite. L'ordre et le choix se font dans Personnaliser.
 
-    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android"};
+    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android", "discord"};
 
     static final class Acces {
         final String court, nom; final int icone; final boolean allume; final Runnable action;
+        /** Une appli dont le logo remplace l'icône, ou null. */
+        String appli;
         /** court s'écrit sous le bouton dans les paramètres, nom est lu par TalkBack. */
         Acces(String court, String nom, int icone, boolean allume, Runnable action) { this.court = court; this.nom = nom; this.icone = icone; this.allume = allume; this.action = action; }
     }
 
     List<String> accesChoisis() {
         List<String> l = new ArrayList<>();
-        for (String c : reglages.getString("acces", "detente,minuteur,prive,regler").split(",")) if (Arrays.asList(ACCES).contains(c) && !l.contains(c)) l.add(c);
+        for (String c : reglages.getString("acces", "detente,minuteur,prive,discord,regler").split(",")) if (Arrays.asList(ACCES).contains(c) && !l.contains(c)) l.add(c);
         // Sans lui, plus moyen de revenir ici.
         if (!l.contains("regler")) l.add("regler");
         return l;
@@ -1234,6 +1249,7 @@ public final class Home extends Activity {
             case "minuteur": return new Acces("Minuteur", "Minuteur de sommeil", R.drawable.ic_lune, Minuteur.fin(this) > 0, () -> soiree(false));
             case "prive": return new Acces("Mode privé", prive.mode() ? "Quitter le mode privé" : "Passer en mode privé", prive.mode() ? R.drawable.ic_oeil_barre : R.drawable.ic_oeil, prive.mode(), () -> {
                 prive.mode(!prive.mode());
+                if (prive.mode()) Presence.arreter(this); else Suivi.maintenant();
                 choisi = null;
                 remplir(true);
                 dire(prive.mode() ? "Mode privé : rien n'est noté." : "Mode privé terminé.");
@@ -1262,6 +1278,12 @@ public final class Home extends Activity {
                 if (sansAffiche()) { choisir(t); fiche(t); return; }
                 choisiMain = true; choisir(t); defile.smoothScrollTo(0, 0);
             });
+            case "discord": {
+                Presence.Lecture l = Presence.courante();
+                Acces a = new Acces("Rich Presence", l == null ? "Discord Rich Presence" : "Discord Rich Presence, montre " + l.nom, R.drawable.ic_discord, false, this::discord);
+                if (l != null) a.appli = l.paquet;
+                return a;
+            }
             case "applis": return new Acces("Toutes les applis", "Tiroir d'applis", R.drawable.ic_applis, false, () -> autres(false));
             case "android": return new Acces("Paramètres Android", "Paramètres d'Android", R.drawable.ic_engrenage, false, () -> reglageAndroid(Settings.ACTION_SETTINGS));
             default: return new Acces("Personnaliser", "Personnaliser l'accueil", R.drawable.ic_regler, false, this::personnaliser);
@@ -1272,7 +1294,14 @@ public final class Home extends Activity {
         try { startActivity(new Intent(action)); } catch (android.content.ActivityNotFoundException e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
     }
 
-    private void rondIcone(int icone, String nom, boolean allume, View.OnClickListener l) {
+    /** Le logo d'une appli à la place de l'icône d'un accès rapide. */
+    private void habillerRond(ImageView v, String appli) {
+        if (appli == null) return;
+        try { v.setImageBitmap(icone(appli)); } catch (PackageManager.NameNotFoundException e) { return; }
+        v.clearColorFilter(); v.setPadding(0, 0, 0, 0); v.setScaleType(ImageView.ScaleType.FIT_XY);
+    }
+
+    private ImageView rondIcone(int icone, String nom, boolean allume, View.OnClickListener l) {
         boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
         float t = bas ? tailleDock() : 48;
         ImageView v = Ui.rond(this, t, nom, l);
@@ -1283,6 +1312,7 @@ public final class Home extends Activity {
         v.setPadding(m, m, m, m);
         LinearLayout ou = bas ? outils : ronds;
         ou.addView(v, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 ? 0 : 12, 0));
+        return v;
     }
 
     private void ouvrirAppli(String s) {
@@ -1420,6 +1450,82 @@ public final class Home extends Activity {
     boolean parDefaut() { return getSystemService(RoleManager.class).isRoleHeld(RoleManager.ROLE_HOME); }
     void choisirAccueil() { if (parDefaut()) startActivity(new Intent(Settings.ACTION_HOME_SETTINGS)); else demanderAccueil(true); }
 
+    // ---- Discord Rich Presence
+
+    private Runnable refaireDiscord;
+
+    private void discord() {
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 28), Ui.dp(this, 20), Ui.dp(this, 28), Ui.dp(this, 56));
+        garnirDiscord(p);
+        montrer(new Feuille(this, null, p, this::fermer));
+        refaireDiscord = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirDiscord(p); } };
+    }
+
+    private void garnirDiscord(LinearLayout p) {
+        TextView t = Ui.texte(this, "Discord Rich Presence", 32, Ui.ENCRE, 0);
+        t.setAccessibilityHeading(true);
+        p.addView(t);
+        p.addView(Ui.texte(this, "Montre à tes amis Discord ce que tu regardes.", 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        if (!Discord.module() || !Discord.configure(this)) {
+            texteDiscord(carteDetente(p, "Indisponible"), "Cette version de l'appli a été construite sans le module de Discord. Le fichier README du projet explique comment l'ajouter.");
+            return;
+        }
+        LinearLayout c = carteDetente(p, "Compte");
+        if (!Discord.connecte(this)) {
+            texteDiscord(c, "Discord s'ouvre dans ton navigateur et te demande ton accord. L'accueil ne voit pas ton mot de passe. Il garde un accès limité à ta présence et à ta liste d'amis, qu'il ne lit pas, chiffré sur la tablette.");
+            c.addView(Ui.bouton(this, "Connecter mon compte", Ui.SOLEIL, Ui.FOND, 56, 19, v -> {
+                try { Discord.autoriser(this); } catch (android.content.ActivityNotFoundException x) { dire("Aucun navigateur trouvé."); }
+            }), Ui.lp(this, Ui.W, Ui.W, 0, 14));
+            return;
+        }
+        boolean active = Presence.active(reglages);
+        Presence.Lecture l = Presence.courante();
+        texteDiscord(c, !active ? "Compte connecté. Rien n'est montré."
+            : prive.mode() ? "Compte connecté. Rien n'est montré en mode privé."
+            : l == null ? "Compte connecté. Lance une vidéo pour la montrer."
+            : "En ce moment : " + l.nom + (l.details.isEmpty() ? "" : ", " + l.details) + ".");
+        c.addView(Perso.ligneInterrupteur(this, "Montrer ce que je regarde", active, o -> reglerDiscord(reglages.edit().putBoolean("discord", o))), Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        if (active) c.addView(Perso.ligneInterrupteur(this, "Montrer aussi le titre", reglages.getBoolean("discordTitre", true), o -> reglerDiscord(reglages.edit().putBoolean("discordTitre", o))), Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        c.addView(Ui.bouton(this, "Déconnecter", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { reglages.edit().putBoolean("discord", false).apply(); Presence.arreter(this); Discord.oublier(this); }), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        if (!active) return;
+
+        if (!Suivi.actif(this)) {
+            c = carteDetente(p, "Autorisation");
+            texteDiscord(c, "Pour savoir quelle appli joue une vidéo, il faut activer le suivi des lectures.");
+            c.addView(Ui.bouton(this, "Activer le suivi", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        }
+
+        c = carteDetente(p, "Applis montrées");
+        Set<String> sans = new HashSet<>(reglages.getStringSet("discordSans", Collections.emptySet()));
+        boolean vide = true;
+        for (Plat x : ordre()) {
+            String s = x.installe(this);
+            // Un site s'ouvre dans le navigateur : Android ne dit pas lequel est en lecture.
+            if (s == null || Site.est(s) || discrete(x)) continue;
+            vide = false;
+            LinearLayout e = Ui.pile(this, false);
+            e.setGravity(Gravity.CENTER_VERTICAL);
+            e.addView(carre(x, 40, 10));
+            boolean oui = !sans.contains(s);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = Ui.dp(this, 14);
+            e.addView(Perso.ligneInterrupteur(this, nom(x), oui, o -> { if (o) sans.remove(s); else sans.add(s); reglerDiscord(reglages.edit().putStringSet("discordSans", sans)); }), q);
+            c.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        }
+        texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
+    }
+
+    private void texteDiscord(LinearLayout c, String s) { c.addView(Ui.texte(this, s, 16, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 12)); }
+
+    private void reglerDiscord(SharedPreferences.Editor e) {
+        e.apply();
+        if (!Presence.active(reglages)) Presence.arreter(this);
+        Suivi.maintenant();
+        remplirRonds();
+        if (refaireDiscord != null) refaireDiscord.run();
+    }
+
     // ---- Mode détente
 
     private void detente() {
@@ -1548,7 +1654,7 @@ public final class Home extends Activity {
         List<String> lues = new ArrayList<>();
         for (Plat p : ordre()) if (p.suivi && p.installe(this) != null && !discrete(p)) lues.add(nom(p));
         new AlertDialog.Builder(this).setTitle("Suivre le titre en cours")
-            .setMessage("Android demande un accès aux notifications, plus large que nécessaire. L'accueil lit seulement le titre en cours dans ces applis : " + String.join(", ", lues) + ". Tor, le navigateur, Twitch et les autres applis sont ignorés, et rien n'est noté en mode privé.")
+            .setMessage("Android demande un accès aux notifications, plus large que nécessaire. L'accueil lit seulement le titre en cours dans ces applis : " + String.join(", ", lues) + ". Tor, le navigateur et les autres applis sont ignorés, et rien n'est noté en mode privé. Si tu allumes Discord Rich Presence, il lit aussi le titre en cours dans tes autres plateformes, comme Twitch, pour le montrer sur Discord.")
             .setPositiveButton("Ouvrir le réglage", (x, w) -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)))
             .setNegativeButton("Annuler", null).show();
     }
@@ -1663,6 +1769,7 @@ public final class Home extends Activity {
         if (calque == null) return;
         View parti = calque;
         Detente.change = null;
+        refaireDiscord = null;
         getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(racine.getWindowToken(), 0);
         if (parti instanceof Feuille) ((Feuille) parti).sortir(() -> racine.removeView(parti)); else racine.removeView(parti);
         WindowInsetsController c = getWindow().getInsetsController();
