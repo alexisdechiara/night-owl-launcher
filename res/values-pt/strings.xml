@@ -212,6 +212,8 @@
     <string name="presence_montre">Discord Rich Presence, mostrando %1$s</string>
     <string name="amis_discord">Amigos do Discord</string>
     <string name="amis_connectes_acces">Amigos do Discord online</string>
+    <string name="pile">Fotos dos amigos</string>
+    <string name="pile_long">Fotos dos amigos do Discord online</string>
     <string name="ami_discord">Um amigo do Discord</string>
     <string name="ami_discord_statut">Um amigo do Discord e seu status</string>
     <string name="tiroir">Gaveta de apps</string>
@@ -311,11 +313,13 @@
     <string name="amis_masques">Ocultos enquanto o histórico de exibição estiver desativado.</string>
     <string name="discord_connexion">Conectando ao Discord…</string>
     <string name="personne">Ninguém está online.</string>
+    <string name="personne_titre">Ninguém está online</string>
+    <string name="amis_tous">Todos os meus amigos</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Toque em um amigo para manter a foto e o status dele nos atalhos.</string>
     <string name="afficher_autres">Mostrar os outros %1$d</string>
     <string name="reglage">Configurações</string>
-    <string name="amis_photos">Fotos ao lado da hora</string>
+    <string name="amis_photos">Fotos empilhadas nos atalhos</string>
     <string name="amis_confidentialite">O Discord mostra você online enquanto a tela inicial está aberta, e por um minuto depois. A lista fica na memória. Nada é gravado no tablet além do identificador do amigo escolhido.</string>
     <string name="dans_acces">%1$s, nos atalhos</string>
     <string name="acces_retirer">%1$s, %2$s. Remover dos atalhos</string>

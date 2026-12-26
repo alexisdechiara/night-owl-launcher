@@ -50,6 +50,7 @@ extern "C" JNIEXPORT void JNICALL Java_fr_alexisdechiara_accueil_Discord_connect
     client->SetRelationshipGroupsUpdatedCallback([](uint64_t) { amisChanges = true; });
     client->SetRelationshipCreatedCallback([](uint64_t, bool) { amisChanges = true; });
     client->SetRelationshipDeletedCallback([](uint64_t, bool) { amisChanges = true; });
+    client->SetUserUpdatedCallback([](uint64_t) { amisChanges = true; });
     client->UpdateToken(discordpp::AuthorizationTokenType::Bearer, texte(e, jeton), [moi](discordpp::ClientResult r) {
         noter("jeton", r);
         auto c = moi.lock();
@@ -96,7 +97,13 @@ extern "C" JNIEXPORT jbyteArray JNICALL Java_fr_alexisdechiara_accueil_Discord_a
         if (r.DiscordRelationshipType() != discordpp::RelationshipType::Friend) continue;
         auto u = r.User();
         if (!u) continue;
-        s += std::to_string(u->Id()) + '\t' + std::to_string(static_cast<int>(u->Status())) + '\t' + propre(u->AvatarUrl(Photo::Png, Photo::Png)) + '\t' + propre(u->DisplayName()) + '\n';
+        s += std::to_string(u->Id()) + '\t' + std::to_string(static_cast<int>(u->Status())) + '\t' + propre(u->AvatarUrl(Photo::Png, Photo::Png)) + '\t' + propre(u->Username()) + '\t';
+        // Le SDK ne montre que l'activité de notre application : un ami qui utilise aussi Night Owl.
+        if (auto a = u->GameActivity()) {
+            s += propre(a->Name());
+            if (auto d = a->Details(); d && !d->empty()) s += " · " + propre(*d);
+        }
+        s += '\t' + propre(u->DisplayName()) + '\n';
     }
     jbyteArray a = e->NewByteArray(static_cast<jsize>(s.size()));
     if (a) e->SetByteArrayRegion(a, 0, static_cast<jsize>(s.size()), reinterpret_cast<const jbyte *>(s.data()));

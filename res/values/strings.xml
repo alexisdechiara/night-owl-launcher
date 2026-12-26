@@ -212,6 +212,8 @@
     <string name="presence_montre">Discord Rich Presence, showing %1$s</string>
     <string name="amis_discord">Discord friends</string>
     <string name="amis_connectes_acces">Discord friends online</string>
+    <string name="pile">Friends\' pictures</string>
+    <string name="pile_long">Pictures of Discord friends online</string>
     <string name="ami_discord">A Discord friend</string>
     <string name="ami_discord_statut">A Discord friend and their status</string>
     <string name="tiroir">App drawer</string>
@@ -311,11 +313,13 @@
     <string name="amis_masques">Hidden while watch history is off.</string>
     <string name="discord_connexion">Connecting to Discord…</string>
     <string name="personne">Nobody is online.</string>
+    <string name="personne_titre">Nobody is online</string>
+    <string name="amis_tous">All my friends</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Tap a friend to keep their picture and status in your shortcuts.</string>
     <string name="afficher_autres">Show the other %1$d</string>
     <string name="reglage">Settings</string>
-    <string name="amis_photos">Pictures next to the time</string>
+    <string name="amis_photos">Stacked pictures in the shortcuts</string>
     <string name="amis_confidentialite">Discord shows you as online while the home screen is displayed, and for one minute after. The list stays in memory. Nothing is written to the tablet except the ID of the chosen friend.</string>
     <string name="dans_acces">%1$s, in shortcuts</string>
     <string name="acces_retirer">%1$s, %2$s. Remove from shortcuts</string>

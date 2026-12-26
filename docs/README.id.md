@@ -33,7 +33,7 @@ Aplikasi ini dirancang untuk Pixel C dengan LineageOS 22.2 (Android 15). Ini pro
 - Tampilannya bisa disesuaikan dengan pratinjau: platform atau video sebagai judul, teks setiap baris, logo atau poster, lencana, dan waktu.
 - Juga video di Firefox, jika kamu mengaktifkannya: tab atau aplikasi web, dengan nama situs jika judul halaman menyebutkannya. Judul tab pribadi tidak pernah ditampilkan.
 - Kamu yang memilih aplikasi mana yang ditampilkan. Aplikasi rahasia, judul yang dikecualikan, dan mode privat tidak pernah ditampilkan.
-- Teman yang sedang online, jika kamu mengaktifkannya: daftar dengan foto dan statusnya, akses cepat untuk satu teman pilihanmu, dan tiga foto dengan jumlah teman online di samping jam. Hanya untuk dilihat, tanpa pesan atau panggilan. Discord menampilkanmu online selama layar utama terlihat. Discord tidak memberi tahu aplikasi lain apa yang dilakukan temanmu (game atau musiknya).
+- Teman yang sedang online, jika kamu mengaktifkannya: daftar dengan foto dan statusnya, akses cepat untuk satu teman pilihanmu, dan tombol ganda yang menumpuk foto teman yang online. Menyentuhnya membuka balon berisi nama, nama pengguna, status, dan, jika mereka juga memakai Night Owl, apa yang mereka tonton. Hanya untuk dilihat, tanpa pesan atau panggilan. Discord menampilkanmu online selama layar utama terlihat. Discord tidak memberi tahu aplikasi lain aktivitas mereka yang lain (game atau musiknya).
 
 **Menata aplikasi**
 
@@ -60,7 +60,7 @@ Aplikasi ini dirancang untuk Pixel C dengan LineageOS 22.2 (Android 15). Ini pro
 - Delapan bahasa: Inggris, Prancis, Spanyol, Portugis, Hindi, Indonesia, Rusia, dan Tionghoa sederhana. Aplikasi mengikuti bahasa tablet, dan Android 13 atau lebih baru memungkinkan memilih bahasa khusus untuk aplikasi ini. Terjemahan dibuat oleh AI dan belum ditinjau penutur asli: koreksi sangat diterima.
 - Empat tata letak, sembilan tema warna termasuk tema Android, dan tiga ukuran teks.
 - Warna utama yang mengikuti tema, hari dalam seminggu (tujuh warna bisa dipilih), atau gambar besar.
-- Akses cepat di bagian atas layar: delapan belas tombol untuk dipilih, diurutkan dengan menyeret.
+- Akses cepat di bagian atas layar: sembilan belas tombol untuk dipilih, diurutkan dengan menyeret.
 - Aplikasi yang disematkan di bilah bawah.
 - Urutan, nama, dan visibilitas setiap baris, bentuk dan ukuran logo, teks yang ditampilkan.
 - Halaman status layanan: aplikasi terpasang, katalog diterima, pelacakan pemutaran aktif.
@@ -144,7 +144,7 @@ Aplikasi menghubungi server berikut secara langsung, sehingga mereka melihat ala
 | Twitch (`static-cdn.jtvnw.net`) | Nama channel yang kamu tambahkan | Setiap dua menit selama layar utama terlihat. Tidak pernah dalam mode privat |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Koordinat kota yang dipilih, atau nama yang kamu cari | Jam siang, setiap 30 menit. Cuaca bisa dinonaktifkan |
 | Discord (`discord.com` dan servernya) | Persetujuanmu, lalu aplikasi yang kamu pakai, jenis perangkat (tablet atau ponsel), judul dan progres jika kamu izinkan, serta alamat gambar. Discord sendiri mengunduhnya dari PreMiD (`cdn.rcd.gg`), GitHub, atau Metahub. Kamu juga tampak online | Hanya jika kamu menghubungkan akun, selama video dan sepuluh menit setelah jeda |
-| Discord, untuk temanmu (`discord.com`, `cdn.discordapp.com`) | Aksesmu dan alamat foto yang ditampilkan. Discord mengirim daftar teman dan statusnya, disimpan hanya di memori. ID teman yang dipilih tetap ada di pengaturan. Kamu juga tampak online | Hanya jika kamu mengaktifkan "Lihat temanku", selama layar utama terlihat dan satu menit sesudahnya. Tidak pernah dalam mode privat |
+| Discord, untuk temanmu (`discord.com`, `cdn.discordapp.com`) | Aksesmu dan alamat foto yang ditampilkan. Discord mengirim daftar teman, statusnya, dan apa yang mereka tonton dengan Night Owl, disimpan hanya di memori. ID teman yang dipilih tetap ada di pengaturan. Kamu juga tampak online | Hanya jika kamu mengaktifkan "Lihat temanku", selama layar utama terlihat dan satu menit sesudahnya. Tidak pernah dalam mode privat |
 | Situs aplikasi web yang kamu tambahkan | Alamat yang kamu ketik | Saat menambahkannya, lalu saat membuka "Nama dan ikon" untuknya |
 | Situs platform streaming, atau yang kamu tentukan | Kunjungan ke halaman utamanya | Saat membuka "Nama dan ikon" untuknya, atau atas permintaan. Alamatnya tetap di tablet |
 

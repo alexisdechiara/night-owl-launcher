@@ -212,6 +212,8 @@
     <string name="presence_montre">Discord Rich Presence, montre %1$s</string>
     <string name="amis_discord">Amis Discord</string>
     <string name="amis_connectes_acces">Amis Discord connectés</string>
+    <string name="pile">Photos des amis</string>
+    <string name="pile_long">Photos des amis Discord connectés</string>
     <string name="ami_discord">Un ami Discord</string>
     <string name="ami_discord_statut">Un ami Discord et son statut</string>
     <string name="tiroir">Tiroir d\'applis</string>
@@ -311,11 +313,13 @@
     <string name="amis_masques">Masqués tant que les titres à reprendre sont désactivés.</string>
     <string name="discord_connexion">Connexion à Discord…</string>
     <string name="personne">Personne n\'est connecté.</string>
+    <string name="personne_titre">Personne n\'est connecté</string>
+    <string name="amis_tous">Tous mes amis</string>
     <string name="amis_connectes">Connectés</string>
     <string name="ami_garder">Touche un ami pour garder sa photo et son statut dans les accès rapides.</string>
     <string name="afficher_autres">Afficher les %1$d autres</string>
     <string name="reglage">Réglage</string>
-    <string name="amis_photos">Photos à côté de l\'heure</string>
+    <string name="amis_photos">Photos empilées dans les accès rapides</string>
     <string name="amis_confidentialite">Discord te montre en ligne tant que l\'accueil est affiché, et une minute après. La liste reste en mémoire, rien n\'est écrit sur la tablette à part l\'identifiant de l\'ami choisi.</string>
     <string name="dans_acces">%1$s, dans les accès rapides</string>
     <string name="acces_retirer">%1$s, %2$s. Retirer des accès rapides</string>

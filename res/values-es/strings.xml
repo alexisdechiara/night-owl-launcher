@@ -212,6 +212,8 @@
     <string name="presence_montre">Discord Rich Presence, muestra %1$s</string>
     <string name="amis_discord">Amigos de Discord</string>
     <string name="amis_connectes_acces">Amigos de Discord en línea</string>
+    <string name="pile">Fotos de amigos</string>
+    <string name="pile_long">Fotos de los amigos de Discord en línea</string>
     <string name="ami_discord">Un amigo de Discord</string>
     <string name="ami_discord_statut">Un amigo de Discord y su estado</string>
     <string name="tiroir">Cajón de apps</string>
@@ -311,11 +313,13 @@
     <string name="amis_masques">Ocultos mientras el historial de visionado esté desactivado.</string>
     <string name="discord_connexion">Conectando con Discord…</string>
     <string name="personne">No hay nadie en línea.</string>
+    <string name="personne_titre">No hay nadie en línea</string>
+    <string name="amis_tous">Todos mis amigos</string>
     <string name="amis_connectes">En línea</string>
     <string name="ami_garder">Toca a un amigo para tener su foto y su estado en los accesos rápidos.</string>
     <string name="afficher_autres">Mostrar los otros %1$d</string>
     <string name="reglage">Ajustes</string>
-    <string name="amis_photos">Fotos junto a la hora</string>
+    <string name="amis_photos">Fotos apiladas en los accesos rápidos</string>
     <string name="amis_confidentialite">Discord te muestra en línea mientras se ve la pantalla de inicio, y un minuto después. La lista queda en memoria. No se escribe nada en la tablet salvo el identificador del amigo elegido.</string>
     <string name="dans_acces">%1$s, en los accesos rápidos</string>
     <string name="acces_retirer">%1$s, %2$s. Quitar de los accesos rápidos</string>
