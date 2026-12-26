@@ -1577,14 +1577,15 @@ public final class Home extends Activity {
         }
 
         afficherDiscord(p);
+        navigateursDiscord(p);
 
         c = carteDetente(p, "Applis montrées");
         Set<String> sans = new HashSet<>(reglages.getStringSet("discordSans", Collections.emptySet()));
         boolean vide = true;
         for (Plat x : ordre()) {
             String s = x.installe(this);
-            // Un site s'ouvre dans le navigateur : Android ne dit pas lequel est en lecture.
-            if (s == null || Site.est(s) || discrete(x)) continue;
+            // Un site s'ouvre dans le navigateur, réglé à part.
+            if (s == null || Site.est(s) || Navigateur.est(s) || discrete(x)) continue;
             vide = false;
             LinearLayout e = Ui.pile(this, false);
             e.setGravity(Gravity.CENTER_VERTICAL);
@@ -1596,6 +1597,17 @@ public final class Home extends Activity {
             c.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 4));
         }
         texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
+    }
+
+    /** Éteint au départ : un navigateur sert à tout, et Android ne dit pas toujours quel site joue la vidéo. */
+    private void navigateursDiscord(LinearLayout p) {
+        List<String> l = Navigateur.installes(this);
+        l.removeAll(discretes());
+        if (l.isEmpty()) return;
+        LinearLayout c = carteDetente(p, "Navigateur");
+        Set<String> avec = new HashSet<>(reglages.getStringSet("discordNavigateurs", Collections.emptySet()));
+        for (String s : l) c.addView(Perso.ligneInterrupteur(this, "Vidéos de " + Navigateur.nom(this, s), avec.contains(s), o -> { if (o) avec.add(s); else avec.remove(s); reglerDiscord(reglages.edit().putStringSet("discordNavigateurs", avec)); }), Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        texteDiscord(c, "Montre toutes les vidéos et tous les sons lus dans ce navigateur, web apps comprises, sans choisir le site. Les onglets privés ne sont jamais montrés. Le site est nommé quand le titre de la page le dit.");
     }
 
     /** L'aperçu et ses réglages : chaque choix se voit tout de suite. */
@@ -1716,7 +1728,7 @@ public final class Home extends Activity {
         Plat p = Plat.de(b.cle);
         if (p != null) return carre(p, 84, 10);
         ImageView v = new ImageView(this);
-        v.setImageResource(R.mipmap.icone);
+        v.setImageResource(b.cle.equals("navigateur") ? R.drawable.ic_navigateur : R.mipmap.icone);
         return v;
     }
 
@@ -1899,7 +1911,7 @@ public final class Home extends Activity {
         List<String> lues = new ArrayList<>();
         for (Plat p : ordre()) if (p.suivi && p.installe(this) != null && !discrete(p)) lues.add(nom(p));
         new AlertDialog.Builder(this).setTitle("Suivre le titre en cours")
-            .setMessage("Android demande un accès aux notifications, plus large que nécessaire. L'accueil lit seulement le titre en cours dans ces applis : " + String.join(", ", lues) + ". Tor, le navigateur et les autres applis sont ignorés, et rien n'est noté en mode privé. Si tu allumes Discord Rich Presence, il lit aussi le titre en cours dans tes autres plateformes, comme Twitch, pour le montrer sur Discord.")
+            .setMessage("Android demande un accès aux notifications, plus large que nécessaire. L'accueil lit seulement le titre en cours dans ces applis : " + String.join(", ", lues) + ". Tor, le navigateur et les autres applis sont ignorés, et rien n'est noté en mode privé. Si tu allumes Discord Rich Presence, il lit aussi le titre en cours dans tes autres plateformes, comme Twitch, et dans Firefox si tu le choisis, pour le montrer sur Discord.")
             .setPositiveButton("Ouvrir le réglage", (x, w) -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)))
             .setNegativeButton("Annuler", null).show();
     }

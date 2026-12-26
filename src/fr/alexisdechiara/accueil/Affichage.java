@@ -14,6 +14,7 @@ final class Affichage {
 
     /** L'adresse vise un commit précis : ces images restent en ligne quand le dépôt change. C'est Discord qui les télécharge, pas la tablette. */
     private static final String IMAGES = "https://raw.githubusercontent.com/alexisdechiara/night-owl-launcher/c9ec361c106dc431407d4d90dcdf20438d6b7bea/presence/";
+    private static final String NAVIGATEUR = "https://raw.githubusercontent.com/alexisdechiara/night-owl-launcher/7260b8dbcee07cf17e0a1438d6cb5d3f369f090a/presence/navigateur.png";
     private static final String PREMID = "https://cdn.rcd.gg/PreMiD/websites/";
 
     /** Ce que l'on sait de la lecture, avant mise en forme. */
@@ -92,6 +93,7 @@ final class Affichage {
             case "kick": return PREMID + "K/Kick/assets/logo.png";
             case "jellyfin": return PREMID + "J/Jellyfin/assets/logo.png";
             case "tf1": case "m6": case "arte": case "francetv": case "molotov": case "freetv": case "rakuten": return IMAGES + cle + ".png";
+            case "navigateur": return NAVIGATEUR;
             default: return IMAGES + "nightowl.png";
         }
     }
