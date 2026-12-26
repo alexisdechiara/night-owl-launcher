@@ -7,14 +7,10 @@ import android.graphics.Path;
 import android.view.View;
 import android.widget.LinearLayout;
 
-/**
- * Un groupe de réglages, dessiné comme ceux de l'Android de l'appareil : une carte continue jusqu'à Android 15,
- * des tuiles séparées à partir d'Android 16.
- */
+/** Un groupe de réglages : une tuile par ligne, séparées de 2 dp, comme les listes de Material 3 Expressive. */
 final class Groupe extends LinearLayout {
     /** Le repère d'une vue qui forme une ligne à elle seule ; les autres vues voisines restent dans la même tuile. */
     static final String LIGNE = "ligne";
-    private static final boolean TUILES = android.os.Build.VERSION.SDK_INT >= 36;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path creux = new Path(), tuile = new Path();
 
@@ -27,7 +23,6 @@ final class Groupe extends LinearLayout {
     /** Les séparations se dessinent par-dessus les lignes, dont le fond couvre la carte. */
     @Override protected void dispatchDraw(Canvas k) {
         super.dispatchDraw(k);
-        if (!TUILES) return;
         p.setColor(Ui.FOND);
         for (int i = 1; i < getChildCount(); i++) {
             View a = getChildAt(i - 1), b = getChildAt(i);
