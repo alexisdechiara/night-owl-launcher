@@ -22,9 +22,12 @@ final class Ami {
     /** Pas une valeur de Discord : la connexion est coupée, le dernier statut reçu n'est peut-être plus vrai. */
     static final int INCONNU = -1;
 
-    final String id, nom, photo; final int statut;
+    final String id, nom, photo, pseudo;
+    /** Ce qu'il regarde s'il utilise aussi Night Owl, sinon vide. Discord ne donne pas ses autres activités. */
+    final String regarde;
+    final int statut;
 
-    Ami(String id, int statut, String photo, String nom) { this.id = id; this.statut = statut; this.photo = photo; this.nom = nom; }
+    Ami(String id, int statut, String photo, String pseudo, String regarde, String nom) { this.id = id; this.statut = statut; this.photo = photo; this.pseudo = pseudo; this.regarde = regarde; this.nom = nom; }
 
     static boolean connecte(int statut) { return statut == EN_LIGNE || statut == INACTIF || statut == OCCUPE || statut == DIFFUSE; }
     boolean connecte() { return connecte(statut); }
@@ -42,20 +45,20 @@ final class Ami {
 
     private int rang() { return statut == DIFFUSE ? 0 : statut == EN_LIGNE ? 1 : statut == OCCUPE ? 2 : statut == INACTIF ? 3 : 4; }
 
-    /** Une ligne par ami, écrite par jni/discord.cpp : identifiant, statut, adresse de la photo et nom, séparés par des tabulations. */
+    /** Une ligne par ami, écrite par jni/discord.cpp : identifiant, statut, adresse de la photo, pseudo, ce qu'il regarde et nom, séparés par des tabulations. */
     static List<Ami> lire(byte[] b) {
         List<Ami> l = new ArrayList<>();
         for (String s : new String(b, StandardCharsets.UTF_8).split("\n")) {
-            String[] c = s.split("\t", 4);
-            if (c.length == 4) l.add(new Ami(c[0], Integer.parseInt(c[1]), c[2], c[3]));
+            String[] c = s.split("\t", 6);
+            if (c.length == 6) l.add(new Ami(c[0], Integer.parseInt(c[1]), c[2], c[3], c[4], c[5]));
         }
         Collator ordre = Collator.getInstance(Locale.FRANCE);
         l.sort((x, y) -> x.rang() != y.rang() ? x.rang() - y.rang() : ordre.compare(x.nom, y.nom));
         return l;
     }
 
-    @Override public boolean equals(Object o) { return o instanceof Ami && id.equals(((Ami) o).id) && statut == ((Ami) o).statut && nom.equals(((Ami) o).nom) && photo.equals(((Ami) o).photo); }
-    @Override public int hashCode() { return Objects.hash(id, statut, nom, photo); }
+    @Override public boolean equals(Object o) { return o instanceof Ami && id.equals(((Ami) o).id) && statut == ((Ami) o).statut && nom.equals(((Ami) o).nom) && photo.equals(((Ami) o).photo) && pseudo.equals(((Ami) o).pseudo) && regarde.equals(((Ami) o).regarde); }
+    @Override public int hashCode() { return Objects.hash(id, statut, nom, photo, pseudo, regarde); }
 
     /** La photo ronde et son badge de statut. Sans ami connu, une silhouette. */
     static final class Portrait extends FrameLayout {
