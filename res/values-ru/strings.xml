@@ -258,10 +258,10 @@
     <string name="batterie_pleine">Зарядится примерно в %1$s.</string>
     <string name="batterie_sans">Android пока не даёт прогноза.</string>
     <string name="batterie_longue">Осталось больше 20 часов.</string>
-    <string name="batterie_tient_film">Заряда хватит до конца «%1$s».</string>
-    <string name="batterie_tient_episode">Заряда хватит до конца серии.</string>
-    <string name="batterie_manque_film">Батарея сядет за %1$s до конца «%2$s».</string>
-    <string name="batterie_manque_episode">Батарея сядет за %1$s до конца серии.</string>
+    <string name="batterie_tient_film">Хватит, чтобы досмотреть «%1$s».</string>
+    <string name="batterie_tient_episode">Хватит, чтобы досмотреть серию «%1$s».</string>
+    <string name="batterie_manque_film">Не хватит %1$s, чтобы досмотреть «%2$s».</string>
+    <string name="batterie_manque_episode">Не хватит %1$s, чтобы досмотреть серию «%2$s».</string>
     <string name="batterie_reglages">Настройки батареи</string>
     <string name="ma_semaine">Моя неделя</string>
     <string name="ma_semaine_long">Время просмотра за последние семь вечеров</string>

@@ -247,9 +247,9 @@
     <string name="batterie_sans">Android 暂时没有给出预估。</string>
     <string name="batterie_longue">还剩 20 小时以上。</string>
     <string name="batterie_tient_film">电量足够看完《%1$s》。</string>
-    <string name="batterie_tient_episode">电量足够看完这一集。</string>
-    <string name="batterie_manque_film">电量会在《%2$s》结束前 %1$s 耗尽。</string>
-    <string name="batterie_manque_episode">电量会在这一集结束前 %1$s 耗尽。</string>
+    <string name="batterie_tient_episode">电量足够看完《%1$s》这一集。</string>
+    <string name="batterie_manque_film">看完《%2$s》还差 %1$s的电量。</string>
+    <string name="batterie_manque_episode">看完《%2$s》这一集还差 %1$s的电量。</string>
     <string name="batterie_reglages">电池设置</string>
     <string name="ma_semaine">我的一周</string>
     <string name="ma_semaine_long">最近七个晚上的观看时间</string>

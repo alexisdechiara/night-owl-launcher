@@ -57,7 +57,7 @@ public final class Home extends Activity {
     private Tableau tableau;
     private TextView heure, titre, meta, regarder, garder, date;
     private int jourAccent;
-    private LinearLayout ronds, rangees, dock, epingles, outils;
+    private LinearLayout ronds, rondsFixes, rangees, dock, epingles, outils;
     private TextView etat;
     private Glisser glisser;
     private android.view.ViewGroup tuiles;
@@ -268,19 +268,26 @@ public final class Home extends Activity {
         LinearLayout gaucheHaut = Ui.pile(this, true), ligne = Ui.pile(this, false);
         ligne.setGravity(Gravity.CENTER_VERTICAL);
         ligne.addView(heure);
-        gaucheHaut.addView(ligne);
+        gaucheHaut.addView(ligne, Ui.lp(this, Ui.W, Ui.W, 0, 0)); // sans quoi la date fixe la largeur et coupe l'état
         barre.addView(gaucheHaut);
         etat = Ui.texte(this, "", 17, Ui.ENCRE, 2);
         ligne.addView(etat, Ui.lp(this, Ui.W, Ui.W, heure.getVisibility() == View.VISIBLE ? 20 : 0, 0));
         date = Ui.texte(this, "", 18, Ui.SOLEIL, 2);
         date.setVisibility(reglages.getBoolean("date", true) ? View.VISIBLE : View.GONE);
         gaucheHaut.addView(date, Ui.lp(this, Ui.W, Ui.W, 0, -4));
-        barre.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         ronds = Ui.pile(this, false);
         HorizontalScrollView defileRonds = new HorizontalScrollView(this); // beaucoup d'accès rapides sur un écran étroit
         defileRonds.setHorizontalScrollBarEnabled(false);
+        fondreBords(defileRonds);
         defileRonds.addView(ronds);
-        barre.addView(defileRonds);
+        // Le poids laisse d'abord leur place à l'heure et aux boutons fixes, puis fait défiler le reste.
+        LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(0, Ui.W, 1);
+        place.leftMargin = Ui.dp(this, 16);
+        defileRonds.setFillViewport(true);
+        ronds.setGravity(Gravity.END);
+        barre.addView(defileRonds, place);
+        rondsFixes = Ui.pile(this, false);
+        barre.addView(rondsFixes);
         FrameLayout.LayoutParams b = Ui.fp(Ui.M, Ui.W, Gravity.TOP);
         b.setMargins(Ui.dp(this, 48), Ui.dp(this, 24), Ui.dp(this, 48), 0);
         if (!applis) affiche.addView(barre, b);
@@ -404,11 +411,26 @@ public final class Home extends Activity {
         epingles.setGravity(Gravity.CENTER_VERTICAL);
         HorizontalScrollView s = new HorizontalScrollView(this);
         s.setHorizontalScrollBarEnabled(false);
-        s.addView(epingles);
-        dock.addView(s, new LinearLayout.LayoutParams(Ui.W, Ui.W, 1));
+        fondreBords(s);
         outils = Ui.pile(this, false);
-        dock.addView(outils);
+        LinearLayout rang = Ui.pile(this, false); // épinglées et outils défilent ensemble : aucun ne pousse les autres hors de l'écran
+        rang.setGravity(Gravity.CENTER_VERTICAL);
+        rang.addView(epingles);
+        rang.addView(outils);
+        s.addView(rang);
+        dock.addView(s, new LinearLayout.LayoutParams(Ui.W, Ui.W, 1));
     }
+
+    /** Un bord estompé montre qu'il reste des boutons à faire défiler. */
+    private void fondreBords(HorizontalScrollView s) {
+        s.setHorizontalFadingEdgeEnabled(true);
+        s.setFadingEdgeLength(Ui.dp(this, 32));
+    }
+
+    /** Où va le prochain accès rapide : dans la barre du bas, ou en haut. */
+    private LinearLayout rangAcces(boolean bas) { return bas ? outils : fixe ? rondsFixes : ronds; }
+    /** Vrai quand Personnaliser ferme la liste : il reste alors à l'écran pendant que les autres défilent. */
+    private boolean fixe;
 
     private boolean barreBas() { return reglages.getBoolean("ronds.visibles", true); }
 
@@ -1267,6 +1289,8 @@ public final class Home extends Activity {
 
     private void remplirRonds() {
         ronds.removeAllViews();
+        rondsFixes.removeAllViews();
+        fixe = false;
         epingles.removeAllViews();
         outils.removeAllViews();
         PackageManager pm = getPackageManager();
@@ -1298,7 +1322,8 @@ public final class Home extends Activity {
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
         portraitAmi = null; pileAmis = null; tuileDirects = null; tuileSoiree = null; tuileReprendre = null; tuileBatterie = null; tuileSemaine = null;
-        for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else if (c.equals("directs")) poserDirects(); else if (c.equals("finsoiree")) poserSoiree(); else if (c.equals("areprendre")) poserReprendre(); else if (c.equals("batterie")) poserBatterie(); else if (c.equals("semaine")) poserSemaine(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
+        List<String> choisis = accesChoisis();
+        for (String c : choisis) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else if (c.equals("directs")) poserDirects(); else if (c.equals("finsoiree")) poserSoiree(); else if (c.equals("areprendre")) poserReprendre(); else if (c.equals("batterie")) poserBatterie(); else if (c.equals("semaine")) poserSemaine(); else { fixe = c.equals("regler") && choisis.indexOf(c) == choisis.size() - 1; Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, Mots.de(R.string.toutes_applis), false, v -> autres(false));
     }
 
@@ -1571,8 +1596,8 @@ public final class Home extends Activity {
         v.setColorFilter(allume ? Ui.FOND : Ui.ENCRE);
         int m = Ui.dp(this, 11);
         v.setPadding(m, m, m, m);
-        LinearLayout ou = bas ? outils : ronds;
-        ou.addView(v, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 ? 0 : 12, 0));
+        LinearLayout ou = rangAcces(bas);
+        ou.addView(v, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 && !fixe ? 0 : 12, 0));
         return v;
     }
 
@@ -2003,8 +2028,8 @@ public final class Home extends Activity {
         portraitAmi.setFocusable(true);
         portraitAmi.setForeground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40FFFFFF), null, Ui.forme(this, -1, t / 2)));
         portraitAmi.setOnClickListener(v -> amis());
-        LinearLayout ou = bas ? outils : ronds;
-        ou.addView(portraitAmi, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 ? 0 : 12, 0));
+        LinearLayout ou = rangAcces(bas);
+        ou.addView(portraitAmi, Ui.lp(this, t, t, bas ? 23 * echelleDock() : ou.getChildCount() == 0 && !fixe ? 0 : 12, 0));
         montrerAmi();
     }
 
@@ -2112,7 +2137,7 @@ public final class Home extends Activity {
         f.setBackground(Ui.appui(this, Ui.SURFACE, hautDouble() / 2));
         f.setFocusable(true);
         f.setOnClickListener(v -> toucher.run());
-        LinearLayout ou = bas ? outils : ronds;
+        LinearLayout ou = rangAcces(bas);
         ou.addView(f, Ui.lp(this, largeDouble(), hautDouble(), ou.getChildCount() == 0 && !bas ? 0 : trouDouble(), 0));
         return f;
     }
@@ -2511,11 +2536,12 @@ public final class Home extends Activity {
             : Mots.de(charge ? R.string.batterie_pleine : R.string.batterie_vide, Mots.heure(t + reste));
         if (!phrase.isEmpty()) p.addView(Ui.texte(this, phrase, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
         Titre v = duSoir();
-        long film = v == null || fini(v) ? 0 : v.duree - v.position;
+        // Le titre est nommé : il peut être en pause, ou quitté depuis un moment.
+        long film = v == null || fini(v) || Series.inconnue(v) ? 0 : v.duree - v.position;
         if (!charge && reste > 0 && film > 0) {
             boolean serie = parEpisodes(v), tient = reste >= film;
-            String s = tient ? serie ? Mots.de(R.string.batterie_tient_episode) : Mots.de(R.string.batterie_tient_film, v.titre())
-                : serie ? Mots.de(R.string.batterie_manque_episode, minutes(film - reste)) : Mots.de(R.string.batterie_manque_film, minutes(film - reste), v.titre());
+            String s = tient ? serie ? Mots.de(R.string.batterie_tient_episode, v.titre()) : Mots.de(R.string.batterie_tient_film, v.titre())
+                : serie ? Mots.de(R.string.batterie_manque_episode, minutes(film - reste), v.titre()) : Mots.de(R.string.batterie_manque_film, minutes(film - reste), v.titre());
             p.addView(Ui.texte(this, s, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 6));
             LinearLayout barre = Ui.pile(this, false);
             segment(barre, Math.min(film, reste), Ui.SOLEIL);
@@ -2937,13 +2963,13 @@ public final class Home extends Activity {
         p.addView(g);
         String quoi = Mots.de(R.string.il_est, Mots.heure(System.currentTimeMillis())) + " " + (suite ? Mots.de(R.string.tu_regardais, t.titre()) : Mots.de(R.string.choisis_quand));
         p.addView(Ui.texte(this, quoi, 24, doux, 1), Ui.lp(this, Ui.W, Ui.W, 0, 18));
-        LinearLayout a = Ui.pile(this, false);
+        Flot a = new Flot(this, 16);
         if (suite) a.addView(Ui.bouton(this, Mots.de(R.string.continuer_sur, Plat.de(t.plat).nom), 0xFFD9834A, nuit, 80, 23, v -> { fermer(); lancer(t); }));
-        a.addView(Ui.bouton(this, Mots.de(R.string.j_arrete), brun, creme, 80, 23, v -> { Minuteur.regler(this, 0); fermer(); veille(); }), Ui.lp(this, Ui.W, Ui.W, suite ? 16 : 0, 0));
+        a.addView(Ui.bouton(this, Mots.de(R.string.j_arrete), brun, creme, 80, 23, v -> { Minuteur.regler(this, 0); fermer(); veille(); }));
         p.addView(a, Ui.lp(this, Ui.W, Ui.W, 0, 48));
         TextView q = Ui.texte(this, Mots.de(R.string.mettre_en_pause), 22, creme, 3);
         p.addView(q, Ui.lp(this, Ui.W, Ui.W, 0, 52));
-        LinearLayout m = Ui.pile(this, false);
+        Flot m = new Flot(this, 12);
         TextView note = Ui.texte(this, "", 18, doux, 1);
         int[] min = {-1, 15, 30, 60, 120, 0};
         String[] noms = {Mots.de(R.string.choisir_heure), Mots.de(R.string.dans, Mots.duree(15)), Mots.de(R.string.dans, Mots.duree(30)), Mots.de(R.string.dans, Mots.duree(60)), Mots.de(R.string.dans, Mots.duree(120)), Mots.de(R.string.pas_de_pause)};
@@ -2965,7 +2991,7 @@ public final class Home extends Activity {
                 java.util.Calendar d = java.util.Calendar.getInstance();
                 if (f > 0) d.setTimeInMillis(f); else d.add(java.util.Calendar.MINUTE, 30);
                 new android.app.TimePickerDialog(this, (z, h, n) -> { Minuteur.regler(this, h, n); fait.run(); }, d.get(java.util.Calendar.HOUR_OF_DAY), d.get(java.util.Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(this)).show();
-            }), Ui.lp(this, Ui.W, Ui.W, i == 0 ? 0 : 12, 0));
+            }));
         }
         p.addView(m, Ui.lp(this, Ui.W, Ui.W, 0, 16));
         dire.run();

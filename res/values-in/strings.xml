@@ -246,10 +246,10 @@
     <string name="batterie_pleine">Penuh sekitar pukul %1$s.</string>
     <string name="batterie_sans">Android belum memberikan perkiraan.</string>
     <string name="batterie_longue">Masih lebih dari 20 jam.</string>
-    <string name="batterie_tient_film">Baterai cukup sampai akhir “%1$s”.</string>
-    <string name="batterie_tient_episode">Baterai cukup sampai akhir episodemu.</string>
-    <string name="batterie_manque_film">Baterai akan habis %1$s sebelum akhir “%2$s”.</string>
-    <string name="batterie_manque_episode">Baterai akan habis %1$s sebelum akhir episodemu.</string>
+    <string name="batterie_tient_film">Cukup untuk menyelesaikan “%1$s”.</string>
+    <string name="batterie_tient_episode">Cukup untuk menyelesaikan episode “%1$s”.</string>
+    <string name="batterie_manque_film">Kurang %1$s untuk menyelesaikan “%2$s”.</string>
+    <string name="batterie_manque_episode">Kurang %1$s untuk menyelesaikan episode “%2$s”.</string>
     <string name="batterie_reglages">Setelan baterai</string>
     <string name="ma_semaine">Mingguku</string>
     <string name="ma_semaine_long">Waktu menonton selama tujuh malam terakhir</string>

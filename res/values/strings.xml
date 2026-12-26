@@ -250,10 +250,10 @@
     <string name="batterie_pleine">Full around %1$s.</string>
     <string name="batterie_sans">Android has no estimate for now.</string>
     <string name="batterie_longue">More than 20 hours left.</string>
-    <string name="batterie_tient_film">It will last until the end of “%1$s”.</string>
-    <string name="batterie_tient_episode">It will last until the end of your episode.</string>
-    <string name="batterie_manque_film">It will run out %1$s before the end of “%2$s”.</string>
-    <string name="batterie_manque_episode">It will run out %1$s before the end of your episode.</string>
+    <string name="batterie_tient_film">Enough to finish “%1$s”.</string>
+    <string name="batterie_tient_episode">Enough to finish the episode of “%1$s”.</string>
+    <string name="batterie_manque_film">%1$s short of finishing “%2$s”.</string>
+    <string name="batterie_manque_episode">%1$s short of finishing the episode of “%2$s”.</string>
     <string name="batterie_reglages">Battery settings</string>
     <string name="ma_semaine">My week</string>
     <string name="ma_semaine_long">Time watched over the last seven evenings</string>
