@@ -44,6 +44,26 @@ final class Img {
         charger(v, "medium/" + id, MEM.get("small/" + id), suite);
     }
 
+    private static final String PHOTOS = "https://cdn.discordapp.com/";
+
+    /** La photo d'un ami Discord, gardée en mémoire seulement. */
+    static void photo(ImageView v, String adresse) {
+        if (!adresse.startsWith(PHOTOS)) { v.setTag(null); v.setImageDrawable(null); return; }
+        charger(v, adresse.contains("?") ? adresse : adresse + "?size=128", null, null);
+    }
+
+    private static Bitmap telecharger(String adresse) {
+        try {
+            HttpURLConnection h = (HttpURLConnection) new URL(adresse).openConnection();
+            try {
+                h.setConnectTimeout(12000); h.setReadTimeout(30000);
+                if (h.getResponseCode() != 200) { if (h.getResponseCode() == 404) ABSENTS.add(adresse); return null; }
+                byte[] o = Catalogue.octets(h.getInputStream());
+                return BitmapFactory.decodeByteArray(o, 0, o.length); // en couleurs pleines : une photo peut être transparente
+            } finally { h.disconnect(); }
+        } catch (IOException e) { Log.w("Accueil", "photo Discord : " + e.getClass().getSimpleName()); return null; }
+    }
+
     private static void charger(ImageView v, String cle, Bitmap attente, java.util.function.Consumer<Bitmap> suite) {
         v.setTag(cle);
         // Un fondu interrompu laissait l'image suivante à moitié transparente.
@@ -69,6 +89,7 @@ final class Img {
     }
 
     private static Bitmap obtenir(Context c, String cle) {
+        if (cle.startsWith(PHOTOS)) return telecharger(cle);
         if (Series.inconnue(cle)) try {
             byte[] o = Series.image(c.getFilesDir(), cle);
             return o == null ? null : BitmapFactory.decodeByteArray(o, 0, o.length, options());
