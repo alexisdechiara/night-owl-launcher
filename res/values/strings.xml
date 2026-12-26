@@ -241,6 +241,25 @@
         <item quantity="one">You can finish your episode and watch %1$d more.</item>
         <item quantity="other">You can finish your episode and watch %1$d more.</item>
     </plurals>
+    <string name="a_reprendre">Pick up again</string>
+    <string name="a_reprendre_long">Unfinished titles and the time left in each</string>
+    <string name="a_reprendre_vide">Nothing left unfinished.</string>
+    <string name="il_reste">%1$s left</string>
+    <string name="batterie_long">Battery, and whether it lasts until the end of the movie</string>
+    <string name="batterie_vide">Empty around %1$s.</string>
+    <string name="batterie_pleine">Full around %1$s.</string>
+    <string name="batterie_sans">Android has no estimate for now.</string>
+    <string name="batterie_longue">More than 20 hours left.</string>
+    <string name="batterie_tient_film">It will last until the end of “%1$s”.</string>
+    <string name="batterie_tient_episode">It will last until the end of your episode.</string>
+    <string name="batterie_manque_film">It will run out %1$s before the end of “%2$s”.</string>
+    <string name="batterie_manque_episode">It will run out %1$s before the end of your episode.</string>
+    <string name="batterie_reglages">Battery settings</string>
+    <string name="ma_semaine">My week</string>
+    <string name="ma_semaine_long">Time watched over the last seven evenings</string>
+    <string name="semaine_total">%1$s in seven evenings</string>
+    <string name="semaine_vide">Nothing yet. The count starts with your next video.</string>
+    <string name="semaine_suivi">Turn on playback tracking to count the time watched.</string>
     <string name="tiroir">App drawer</string>
     <string name="parametres_android">Android settings</string>
     <string name="parametres_android_long">Android settings</string>

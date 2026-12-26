@@ -249,6 +249,25 @@
         <item quantity="many">Вы успеете досмотреть серию и посмотреть ещё %1$d.</item>
         <item quantity="other">Вы успеете досмотреть серию и посмотреть ещё %1$d.</item>
     </plurals>
+    <string name="a_reprendre">Досмотреть</string>
+    <string name="a_reprendre_long">Недосмотренное и сколько осталось</string>
+    <string name="a_reprendre_vide">Недосмотренного нет.</string>
+    <string name="il_reste">Осталось %1$s</string>
+    <string name="batterie_long">Заряд батареи и хватит ли его до конца фильма</string>
+    <string name="batterie_vide">Разрядится примерно в %1$s.</string>
+    <string name="batterie_pleine">Зарядится примерно в %1$s.</string>
+    <string name="batterie_sans">Android пока не даёт прогноза.</string>
+    <string name="batterie_longue">Осталось больше 20 часов.</string>
+    <string name="batterie_tient_film">Заряда хватит до конца «%1$s».</string>
+    <string name="batterie_tient_episode">Заряда хватит до конца серии.</string>
+    <string name="batterie_manque_film">Батарея сядет за %1$s до конца «%2$s».</string>
+    <string name="batterie_manque_episode">Батарея сядет за %1$s до конца серии.</string>
+    <string name="batterie_reglages">Настройки батареи</string>
+    <string name="ma_semaine">Моя неделя</string>
+    <string name="ma_semaine_long">Время просмотра за последние семь вечеров</string>
+    <string name="semaine_total">%1$s за семь вечеров</string>
+    <string name="semaine_vide">Пока ничего. Отсчёт начнётся со следующего видео.</string>
+    <string name="semaine_suivi">Включите отслеживание воспроизведения, чтобы считать время просмотра.</string>
     <string name="tiroir">Список приложений</string>
     <string name="parametres_android">Настройки Android</string>
     <string name="parametres_android_long">Настройки Android</string>

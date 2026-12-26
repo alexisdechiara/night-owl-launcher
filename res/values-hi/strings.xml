@@ -241,6 +241,25 @@
         <item quantity="one">आप अपना एपिसोड पूरा करके %1$d और देख सकते हैं।</item>
         <item quantity="other">आप अपना एपिसोड पूरा करके %1$d और देख सकते हैं।</item>
     </plurals>
+    <string name="a_reprendre">फिर से देखें</string>
+    <string name="a_reprendre_long">अधूरे टाइटल और हर एक में बचा समय</string>
+    <string name="a_reprendre_vide">अभी कुछ भी अधूरा नहीं है।</string>
+    <string name="il_reste">%1$s बाकी</string>
+    <string name="batterie_long">बैटरी, और क्या वह फ़िल्म के अंत तक चलेगी</string>
+    <string name="batterie_vide">लगभग %1$s पर खत्म होगी।</string>
+    <string name="batterie_pleine">लगभग %1$s पर पूरी चार्ज होगी।</string>
+    <string name="batterie_sans">Android अभी कोई अनुमान नहीं दे रहा है।</string>
+    <string name="batterie_longue">20 घंटे से ज़्यादा बाकी।</string>
+    <string name="batterie_tient_film">यह “%1$s” के अंत तक चलेगी।</string>
+    <string name="batterie_tient_episode">यह आपके एपिसोड के अंत तक चलेगी।</string>
+    <string name="batterie_manque_film">यह “%2$s” खत्म होने से %1$s पहले खत्म हो जाएगी।</string>
+    <string name="batterie_manque_episode">यह आपका एपिसोड खत्म होने से %1$s पहले खत्म हो जाएगी।</string>
+    <string name="batterie_reglages">बैटरी सेटिंग</string>
+    <string name="ma_semaine">मेरा हफ़्ता</string>
+    <string name="ma_semaine_long">पिछली सात शामों में देखा गया समय</string>
+    <string name="semaine_total">सात शामों में %1$s</string>
+    <string name="semaine_vide">अभी कुछ नहीं। गिनती आपके अगले वीडियो से शुरू होगी।</string>
+    <string name="semaine_suivi">देखा गया समय गिनने के लिए प्लेबैक ट्रैकिंग चालू करें।</string>
     <string name="tiroir">ऐप ड्रॉर</string>
     <string name="parametres_android">Android सेटिंग</string>
     <string name="parametres_android_long">Android की सेटिंग</string>

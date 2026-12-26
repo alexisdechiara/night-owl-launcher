@@ -89,7 +89,7 @@ public final class Home extends Activity {
             else if (scene.equals("fond")) decor("fond");
             tourner();
             actualiserChaines();
-            garnirDirects(); garnirSoiree(); garnirBulle();
+            garnirDirects(); garnirSoiree(); garnirBatterie(); garnirSemaine(); garnirBulle();
             h.removeCallbacks(this);
             h.postDelayed(this, 60_000 - System.currentTimeMillis() % 60_000 + 50);
         }
@@ -1297,14 +1297,14 @@ public final class Home extends Activity {
                 epingles.addView(v, Ui.lp(this, tailleDock(), tailleDock(), (epingles.getChildCount() == 1 ? 26.5f : 23) * echelleDock(), 0));
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
-        portraitAmi = null; pileAmis = null; tuileDirects = null; tuileSoiree = null;
-        for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else if (c.equals("directs")) poserDirects(); else if (c.equals("finsoiree")) poserSoiree(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
+        portraitAmi = null; pileAmis = null; tuileDirects = null; tuileSoiree = null; tuileReprendre = null; tuileBatterie = null; tuileSemaine = null;
+        for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else if (c.equals("directs")) poserDirects(); else if (c.equals("finsoiree")) poserSoiree(); else if (c.equals("areprendre")) poserReprendre(); else if (c.equals("batterie")) poserBatterie(); else if (c.equals("semaine")) poserSemaine(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, Mots.de(R.string.toutes_applis), false, v -> autres(false));
     }
 
     // ---- Accès rapides, en haut à droite. L'ordre et le choix se font dans Personnaliser.
 
-    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "directs", "finsoiree", "hasard", "applis", "android", "discord", "amis", "pile", "ami"};
+    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "directs", "finsoiree", "areprendre", "batterie", "semaine", "hasard", "applis", "android", "discord", "amis", "pile", "ami"};
 
     static final class Acces {
         final String court, nom; final int icone; final boolean allume; final Runnable action;
@@ -1347,6 +1347,9 @@ public final class Home extends Activity {
             case "twitch": return new Acces(Mots.de(R.string.suivis_twitch), Mots.de(R.string.mes_suivis), R.drawable.ic_direct, false, this::suivis);
             case "directs": return new Acces(Mots.de(R.string.directs_twitch), Mots.de(R.string.directs_twitch_long), R.drawable.ic_directs, false, this::suivis);
             case "finsoiree": return new Acces(Mots.de(R.string.fin_soiree), Mots.de(R.string.fin_soiree_long), R.drawable.ic_soiree, false, () -> soiree(false));
+            case "areprendre": return new Acces(Mots.de(R.string.a_reprendre), Mots.de(R.string.a_reprendre_long), R.drawable.ic_reprendre, false, this::titres);
+            case "batterie": return new Acces(Mots.de(R.string.batterie), Mots.de(R.string.batterie_long), R.drawable.ic_batterie, false, () -> reglageAndroid(Intent.ACTION_POWER_USAGE_SUMMARY));
+            case "semaine": return new Acces(Mots.de(R.string.ma_semaine), Mots.de(R.string.ma_semaine_long), R.drawable.ic_semaine, false, this::titres);
             case "hasard": return new Acces(Mots.de(R.string.film_hasard), Mots.de(R.string.film_hasard_proposer), R.drawable.ic_de, false, () -> {
                 List<Titre> l = pourToi();
                 if (l.isEmpty()) { dire(Mots.de(R.string.catalogues_pas_recus)); return; }
@@ -2093,7 +2096,7 @@ public final class Home extends Activity {
 
     // ---- Tuiles de deux cases : un coup d'œil sur la tuile, le détail dans une bulle
 
-    private FrameLayout tuileDirects, tuileSoiree;
+    private FrameLayout tuileDirects, tuileSoiree, tuileReprendre, tuileBatterie, tuileSemaine;
     private android.widget.PopupWindow bulle;
     private android.graphics.Rect ancreBulle;
     /** Refait le contenu de la bulle ouverte. Rend null quand elle n'a plus rien à montrer. */
@@ -2226,7 +2229,7 @@ public final class Home extends Activity {
         LinearLayout c = Ui.pile(this, false);
         c.setGravity(Gravity.CENTER);
         View point = new View(this);
-        point.setBackground(Ui.forme(this, ROUGE_DIRECT, 3.5f));
+        point.setBackground(Ui.forme(this, ROUGE, 3.5f));
         c.addView(point, Ui.lp(this, 7, 7, 0, 0));
         c.addView(Ui.texte(this, String.valueOf(l.size()), 15, Ui.ENCRE, 3), Ui.lp(this, Ui.W, Ui.W, 4, 0));
         FrameLayout.LayoutParams m = Ui.fp(Ui.dp(this, compte), Ui.M, Gravity.RIGHT);
@@ -2234,8 +2237,8 @@ public final class Home extends Activity {
         tuileDirects.addView(c, m);
     }
 
-    /** Plus clair que celui des badges : ici, il se pose directement sur la tuile. */
-    private static final int ROUGE_DIRECT = 0xFFFF5A5F;
+    /** Plus clair que celui des badges : ici, il se pose directement sur une tuile ou une bulle. */
+    private static final int ROUGE = 0xFFFF5A5F;
 
     private LinearLayout contenuDirects() {
         if (!twitch() || prive.mode()) return null;
@@ -2259,7 +2262,7 @@ public final class Home extends Activity {
             LinearLayout e = Ui.pile(this, false);
             e.setGravity(Gravity.CENTER_VERTICAL);
             View point = new View(this);
-            point.setBackground(Ui.forme(this, ROUGE_DIRECT, 4));
+            point.setBackground(Ui.forme(this, ROUGE, 4));
             e.addView(point, Ui.lp(this, 8, 8, 0, 0));
             e.addView(Ui.texte(this, Mots.de(R.string.en_direct), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 6, 0));
             d.addView(e, Ui.lp(this, Ui.W, Ui.W, 0, 4));
@@ -2295,32 +2298,45 @@ public final class Home extends Activity {
         }
         String reste = Mots.duree(minutesAvant(fin));
         tuileSoiree.setContentDescription(Mots.de(R.string.pause_dans, reste));
+        anneauDouble(tuileSoiree, Minuteur.part(this), Ui.SOLEIL, R.drawable.ic_lune, reste);
+    }
+
+    /** Un anneau avec son icône, et une valeur à côté. */
+    private void anneauDouble(FrameLayout f, float part, int couleur, int icone, String valeur) {
         float t = hautDouble(), a = t * .66f, marge = (t - a) / 2;
         FrameLayout rond = new FrameLayout(this);
-        rond.addView(new Anneau(this, Minuteur.part(this)), Ui.fp(Ui.M, Ui.M, 0));
-        ImageView lune = new ImageView(this);
-        lune.setImageResource(R.drawable.ic_lune); lune.setColorFilter(Ui.ENCRE);
-        rond.addView(lune, Ui.fp(Ui.dp(this, a * .5f), Ui.dp(this, a * .5f), Gravity.CENTER));
+        rond.addView(new Anneau(this, part, couleur), Ui.fp(Ui.M, Ui.M, 0));
+        ImageView i = new ImageView(this);
+        i.setImageResource(icone); i.setColorFilter(Ui.ENCRE);
+        rond.addView(i, Ui.fp(Ui.dp(this, a * .5f), Ui.dp(this, a * .5f), Gravity.CENTER));
         FrameLayout.LayoutParams q = Ui.fp(Ui.dp(this, a), Ui.dp(this, a), Gravity.CENTER_VERTICAL | Gravity.LEFT);
         q.leftMargin = Ui.dp(this, marge);
-        tuileSoiree.addView(rond, q);
-        TextView x = Ui.texte(this, reste, 15, Ui.ENCRE, 3);
+        f.addView(rond, q);
+        TextView x = Ui.texte(this, valeur, 15, Ui.ENCRE, 3);
         x.setGravity(Gravity.CENTER); x.setMaxLines(1);
         x.setAutoSizeTextTypeUniformWithConfiguration(9, Math.max(10, Math.round(x.getTextSize() / getResources().getDisplayMetrics().density)), 1, android.util.TypedValue.COMPLEX_UNIT_DIP); // « 11 h 45 » en grands caractères
         FrameLayout.LayoutParams m = Ui.fp(Ui.dp(this, largeDouble() - marge - a - 4 - t * .2f), Ui.M, Gravity.RIGHT);
         m.rightMargin = Ui.dp(this, t * .2f);
-        tuileSoiree.addView(x, m);
+        f.addView(x, m);
     }
+
+    /** Le dernier titre, s'il date de ce soir et que la plateforme a dit où il en est. Sinon null. */
+    private Titre duSoir() {
+        List<Titre> l = prive.mode() ? new ArrayList<>() : visibles(prive.vus);
+        Titre v = l.isEmpty() ? null : l.get(0);
+        return v != null && System.currentTimeMillis() - v.vu < 6 * 3600_000L && v.duree > 0 && v.position <= v.duree ? v : null;
+    }
+
+    private static boolean parEpisodes(Titre t) { return t.serie || !t.episode.isEmpty(); }
 
     private LinearLayout contenuSoiree() {
         long fin = Minuteur.fin(this), t = System.currentTimeMillis();
         if (fin == 0) return null;
         LinearLayout p = pageBulle(Mots.de(R.string.pause_dans, Mots.duree(minutesAvant(fin))));
-        // Un titre laissé il y a longtemps n'est sans doute pas celui de ce soir. Sans sa durée, seul le temps restant est sûr.
-        Titre v = prive.mode() || prive.vus.isEmpty() ? null : prive.vus.get(0);
-        boolean connu = v != null && t - v.vu < 6 * 3600_000L && v.duree > 0 && v.position <= v.duree;
-        boolean serie = connu && (v.serie || !v.episode.isEmpty());
-        Soiree s = connu ? new Soiree(fin - t, v.position, v.duree, serie) : null;
+        // Sans la durée du titre, seul le temps restant est sûr.
+        Titre v = duSoir();
+        boolean serie = v != null && parEpisodes(v);
+        Soiree s = v != null ? new Soiree(fin - t, v.position, v.duree, serie) : null;
         if (s != null && (serie || s.reste > 0)) {
             if (serie) { // la phrase nomme déjà un film
                 TextView n = Ui.texte(this, episode(v).isEmpty() ? v.titre() : v.titre() + " · " + episode(v), 15, Ui.DOUX, 1);
@@ -2366,6 +2382,243 @@ public final class Home extends Activity {
         if (!serie) return Mots.de(R.string.finir_film, t.titre());
         if (s.reste == 0) return s.episodes == 0 ? Mots.de(R.string.episode_trop_long) : Mots.nombre(R.plurals.episodes_entiers, s.episodes, s.episodes);
         return s.episodes == 0 ? Mots.de(R.string.finir_episode) : Mots.nombre(R.plurals.finir_puis, s.episodes, s.episodes);
+    }
+
+    // À reprendre : les titres pas finis. Sans durée transmise, on ne sait pas s'ils le sont : ils restent.
+
+    private void poserReprendre() {
+        tuileReprendre = poserDouble(() -> { if (prive.mode()) titres(); else ouvrirBulle(tuileReprendre, this::contenuReprendre); });
+        garnirReprendre();
+    }
+
+    private static boolean fini(Titre t) { return t.duree > 0 && (t.position >= t.duree * .95 || t.duree - t.position < 60_000); }
+
+    private List<Titre> pasFinis() {
+        List<Titre> l = prive.mode() ? new ArrayList<>() : visibles(prive.vus);
+        l.removeIf(Home::fini);
+        return l.size() > 5 ? l.subList(0, 5) : l;
+    }
+
+    /** L'affiche, ou l'initiale tant qu'il n'y en a pas. */
+    private FrameLayout affiche(Titre t, float taille, float rayon) {
+        FrameLayout f = new FrameLayout(this);
+        f.setBackgroundColor(Ui.FOND);
+        Ui.arrondir(f, rayon);
+        String n = t.titre();
+        f.addView(Ui.texte(this, n.isEmpty() ? "" : n.substring(0, n.offsetByCodePoints(0, 1)).toUpperCase(Mots.locale()), taille, Ui.DOUX, 3), Ui.fp(Ui.W, Ui.W, Gravity.CENTER));
+        ImageView v = new ImageView(this);
+        v.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        Img.charger(v, image(t), false, true);
+        f.addView(v, Ui.fp(Ui.M, Ui.M, 0));
+        return f;
+    }
+
+    private void garnirReprendre() {
+        if (tuileReprendre == null) return;
+        tuileReprendre.removeAllViews();
+        List<Titre> l = pasFinis();
+        List<String> noms = new ArrayList<>();
+        for (Titre t : l) noms.add(t.titre());
+        tuileReprendre.setContentDescription(l.isEmpty() ? Mots.de(R.string.a_reprendre) : Mots.de(R.string.valeur_de, Mots.de(R.string.a_reprendre), Mots.enumerer(noms)));
+        if (l.isEmpty()) { iconeDouble(tuileReprendre, R.drawable.ic_reprendre); return; }
+        float t = hautDouble(), h = t * .74f, w = h * 2 / 3, place = largeDouble() - t * .5f;
+        int n = l.size();
+        float pas = n == 1 ? 0 : Math.min(w + 1, (place - w) / (n - 1)), debut = (largeDouble() - w - pas * (n - 1)) / 2;
+        int bord = Ui.dp(this, 1.5f);
+        for (int i = n - 1; i >= 0; i--) { // la première se pose en dernier, au-dessus
+            FrameLayout cadre = new FrameLayout(this);
+            cadre.setPadding(bord, bord, bord, bord); cadre.setBackground(Ui.forme(this, Ui.SURFACE, 6));
+            cadre.addView(affiche(l.get(i), 13, 4.5f), Ui.fp(Ui.M, Ui.M, 0));
+            FrameLayout.LayoutParams q = Ui.fp(Ui.dp(this, w), Ui.dp(this, h), Gravity.CENTER_VERTICAL | Gravity.LEFT);
+            q.leftMargin = Ui.dp(this, debut + pas * i);
+            tuileReprendre.addView(cadre, q);
+        }
+    }
+
+    private LinearLayout contenuReprendre() {
+        if (prive.mode()) return null;
+        LinearLayout p = pageBulle(Mots.de(R.string.a_reprendre));
+        List<Titre> l = pasFinis();
+        if (l.isEmpty()) p.addView(Ui.texte(this, Mots.de(R.string.a_reprendre_vide), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        for (Titre t : l) {
+            LinearLayout r = Ui.pile(this, false);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setBackground(Ui.appui(this, Ui.CARTE, 10));
+            r.addView(affiche(t, 18, 6), Ui.lp(this, 44, 64, 0, 0));
+            LinearLayout d = Ui.pile(this, true);
+            TextView n = Ui.texte(this, t.titre(), 17, Ui.ENCRE, 2);
+            n.setSingleLine(); n.setEllipsize(TextUtils.TruncateAt.END);
+            d.addView(n);
+            String e = episode(t), sous = nom(Plat.de(t.plat)) + (e.isEmpty() ? "" : " · " + e);
+            TextView m = Ui.texte(this, sous, 15, Ui.DOUX, 1);
+            m.setSingleLine(); m.setEllipsize(TextUtils.TruncateAt.END);
+            d.addView(m, Ui.lp(this, Ui.W, Ui.W, 0, 3));
+            boolean connu = t.duree > 0 && t.position > 0;
+            String reste = connu ? Mots.de(R.string.il_reste, minutes(t.duree - t.position)) : "";
+            if (connu) {
+                d.addView(Ui.texte(this, reste, 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 3));
+                LinearLayout barre = Ui.pile(this, false);
+                segment(barre, t.position, Ui.SOLEIL); segment(barre, t.duree - t.position, Ui.SURFACE);
+                d.addView(barre, Ui.lp(this, Ui.M, 4, 0, 6));
+            }
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = Ui.dp(this, 12);
+            r.addView(d, q);
+            r.setFocusable(true);
+            r.setContentDescription(t.titre() + ", " + sous + (connu ? ", " + reste : ""));
+            r.setOnClickListener(v -> { fermerBulle(); lancer(t); });
+            p.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        }
+        actionBulle(p, Mots.de(R.string.historique), this::titres);
+        return p;
+    }
+
+    // Batterie de la soirée : le niveau, et si elle tient jusqu'à la fin de ce qui est commencé
+
+    private void poserBatterie() {
+        tuileBatterie = poserDouble(() -> ouvrirBulle(tuileBatterie, this::contenuBatterie));
+        garnirBatterie();
+    }
+
+    private int niveau() { return Math.max(0, Math.min(100, getSystemService(android.os.BatteryManager.class).getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY))); }
+    private boolean enCharge() { return getSystemService(android.os.BatteryManager.class).isCharging(); }
+
+    /** L'estimation d'Android en millisecondes : avant la charge complète, ou avant la batterie vide. 0 s'il n'en donne pas. */
+    private long autonomie(boolean charge) {
+        if (charge) return Math.max(0, getSystemService(android.os.BatteryManager.class).computeChargeTimeRemaining());
+        if (android.os.Build.VERSION.SDK_INT < 31) return 0;
+        java.time.Duration d = getSystemService(android.os.PowerManager.class).getBatteryDischargePrediction();
+        return d == null ? 0 : Math.max(0, d.toMillis());
+    }
+
+    private void garnirBatterie() {
+        if (tuileBatterie == null) return;
+        tuileBatterie.removeAllViews();
+        int n = niveau();
+        boolean charge = enCharge();
+        String mot = Mots.de(R.string.batterie_pourcent, n);
+        tuileBatterie.setContentDescription(Mots.de(R.string.valeur_de, Mots.de(R.string.batterie), charge ? Mots.de(R.string.batterie_charge, n) : mot));
+        anneauDouble(tuileBatterie, n / 100f, !charge && n <= 15 ? ROUGE : Ui.SOLEIL, charge ? R.drawable.ic_eclair : R.drawable.ic_batterie, mot);
+    }
+
+    private LinearLayout contenuBatterie() {
+        int n = niveau();
+        boolean charge = enCharge();
+        long reste = autonomie(charge), t = System.currentTimeMillis();
+        LinearLayout p = pageBulle(Mots.de(R.string.valeur_de, Mots.de(R.string.batterie), Mots.de(charge ? R.string.batterie_charge : R.string.batterie_pourcent, n)));
+        String phrase = reste == 0 ? charge && n == 100 ? "" : Mots.de(R.string.batterie_sans)
+            : reste > 20 * 3600_000L ? Mots.de(R.string.batterie_longue) // une heure sans le jour tromperait
+            : Mots.de(charge ? R.string.batterie_pleine : R.string.batterie_vide, Mots.heure(t + reste));
+        if (!phrase.isEmpty()) p.addView(Ui.texte(this, phrase, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        Titre v = duSoir();
+        long film = v == null || fini(v) ? 0 : v.duree - v.position;
+        if (!charge && reste > 0 && film > 0) {
+            boolean serie = parEpisodes(v), tient = reste >= film;
+            String s = tient ? serie ? Mots.de(R.string.batterie_tient_episode) : Mots.de(R.string.batterie_tient_film, v.titre())
+                : serie ? Mots.de(R.string.batterie_manque_episode, minutes(film - reste)) : Mots.de(R.string.batterie_manque_film, minutes(film - reste), v.titre());
+            p.addView(Ui.texte(this, s, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 6));
+            LinearLayout barre = Ui.pile(this, false);
+            segment(barre, Math.min(film, reste), Ui.SOLEIL);
+            // Au-delà du double, le film ne serait plus qu'un trait.
+            segment(barre, tient ? Math.min(reste - film, film) : film - reste, tient ? Ui.SURFACE : ROUGE);
+            barre.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+            p.addView(barre, Ui.lp(this, Ui.M, 10, 0, 14));
+        }
+        actionBulle(p, Mots.de(R.string.batterie_reglages), () -> reglageAndroid(Intent.ACTION_POWER_USAGE_SUMMARY));
+        return p;
+    }
+
+    // Ma semaine : le temps regardé, soir par soir. Compté par le suivi des lectures seulement.
+
+    private void poserSemaine() {
+        tuileSemaine = poserDouble(() -> { if (prive.mode()) titres(); else ouvrirBulle(tuileSemaine, this::contenuSemaine); });
+        garnirSemaine();
+    }
+
+    /** Du plus ancien à ce soir, sans les applis discrètes. */
+    private List<List<Semaine.Vu>> soirs() {
+        List<List<Semaine.Vu>> r = new ArrayList<>();
+        List<Plat> p = plateformes();
+        java.time.LocalDate s = Semaine.soir(java.time.LocalDateTime.now());
+        for (int i = Semaine.SOIRS - 1; i >= 0; i--) {
+            List<Semaine.Vu> l = new ArrayList<>();
+            if (!prive.mode()) for (Semaine.Vu v : prive.semaine.de(s.minusDays(i))) if (p.contains(Plat.de(v.plat))) l.add(v);
+            r.add(l);
+        }
+        return r;
+    }
+
+    private static long total(List<Semaine.Vu> l) { long n = 0; for (Semaine.Vu v : l) n += v.ms; return n; }
+
+    /** Une barre par soir, ce soir en couleur pleine. large et haut en dp. */
+    private View barreSoir(long ms, long max, boolean ceSoir, float large, float haut) {
+        View v = new View(this);
+        v.setBackground(Ui.forme(this, ms == 0 ? Ui.DOUX & 0xFFFFFF | 0x40000000 : ceSoir ? Ui.SOLEIL : Ui.SOLEIL & 0xFFFFFF | 0x99000000, Math.min(3, large / 2)));
+        v.setLayoutParams(Ui.lp(this, large, ms == 0 ? 3 : Math.max(5, haut * ms / max), 0, 0));
+        return v;
+    }
+
+    private void garnirSemaine() {
+        if (tuileSemaine == null) return;
+        tuileSemaine.removeAllViews();
+        long max = 0, somme = 0;
+        List<List<Semaine.Vu>> l = soirs();
+        for (List<Semaine.Vu> s : l) { max = Math.max(max, total(s)); somme += total(s); }
+        tuileSemaine.setContentDescription(somme == 0 ? Mots.de(R.string.ma_semaine) : Mots.de(R.string.valeur_de, Mots.de(R.string.ma_semaine), minutes(somme)));
+        if (somme == 0) { iconeDouble(tuileSemaine, R.drawable.ic_semaine); return; }
+        float t = hautDouble(), large = t * .15f, trou = t * .1f;
+        LinearLayout b = Ui.pile(this, false);
+        b.setGravity(Gravity.BOTTOM);
+        for (int i = 0; i < l.size(); i++) {
+            View v = barreSoir(total(l.get(i)), max, i == l.size() - 1, large, t * .54f);
+            if (i > 0) ((LinearLayout.LayoutParams) v.getLayoutParams()).leftMargin = Ui.dp(this, trou);
+            b.addView(v);
+        }
+        tuileSemaine.addView(b, Ui.fp(Ui.W, Ui.dp(this, t * .54f), Gravity.CENTER));
+    }
+
+    private LinearLayout contenuSemaine() {
+        if (prive.mode()) return null;
+        List<List<Semaine.Vu>> l = soirs();
+        long max = 0, somme = 0;
+        Map<String, Semaine.Vu> titres = new HashMap<>();
+        for (List<Semaine.Vu> s : l) {
+            max = Math.max(max, total(s)); somme += total(s);
+            for (Semaine.Vu v : s) { Semaine.Vu x = titres.computeIfAbsent(v.plat + ":" + v.id, k -> new Semaine.Vu(v.id, v.nom, v.plat, 0)); x.ms += v.ms; x.nom = v.nom; }
+        }
+        LinearLayout p = pageBulle(somme == 0 ? Mots.de(R.string.ma_semaine) : Mots.de(R.string.semaine_total, minutes(somme)));
+        boolean actif = Suivi.actif(this);
+        if (somme == 0 || !actif) p.addView(Ui.texte(this, Mots.de(actif ? R.string.semaine_vide : R.string.semaine_suivi), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        if (somme > 0) {
+            LinearLayout g = Ui.pile(this, false);
+            java.time.LocalDate ceSoir = Semaine.soir(java.time.LocalDateTime.now());
+            for (int i = 0; i < l.size(); i++) {
+                long ms = total(l.get(i));
+                int jour = ceSoir.minusDays(l.size() - 1 - i).getDayOfWeek().getValue() - 1;
+                LinearLayout c = Ui.pile(this, true);
+                c.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+                c.addView(barreSoir(ms, max, i == l.size() - 1, 20, 72));
+                TextView j = Ui.texte(this, Mots.jour(jour, true), 13, i == l.size() - 1 ? Ui.ENCRE : Ui.DOUX, 1);
+                j.setMaxLines(1);
+                c.addView(j, Ui.lp(this, Ui.W, Ui.W, 0, 6));
+                c.setFocusable(true);
+                c.setContentDescription(Mots.de(R.string.valeur_de, Mots.jour(jour, false), ms == 0 ? Mots.duree(0) : minutes(ms)));
+                g.addView(c, new LinearLayout.LayoutParams(0, Ui.M, 1));
+            }
+            p.addView(g, Ui.lp(this, Ui.M, 100, 0, 14));
+            List<Semaine.Vu> t = new ArrayList<>(titres.values());
+            t.sort((a, b) -> Long.compare(b.ms, a.ms));
+            for (Semaine.Vu v : t.subList(0, Math.min(4, t.size()))) {
+                LinearLayout r = Ui.pile(this, false);
+                TextView n = Ui.texte(this, v.nom, 15, Ui.ENCRE, 1);
+                n.setSingleLine(); n.setEllipsize(TextUtils.TruncateAt.END);
+                r.addView(n, new LinearLayout.LayoutParams(0, Ui.W, 1));
+                r.addView(Ui.texte(this, minutes(v.ms), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 12, 0));
+                p.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 10));
+            }
+        }
+        actionBulle(p, Mots.de(actif ? R.string.historique : R.string.suivi_activer), this::titres);
+        return p;
     }
 
     private void amis() {

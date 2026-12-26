@@ -241,6 +241,25 @@
         <item quantity="one">Tu peux finir ton épisode et en voir %1$d autre.</item>
         <item quantity="other">Tu peux finir ton épisode et en voir %1$d autres.</item>
     </plurals>
+    <string name="a_reprendre">À reprendre</string>
+    <string name="a_reprendre_long">Titres pas finis et temps restant de chacun</string>
+    <string name="a_reprendre_vide">Rien à finir pour le moment.</string>
+    <string name="il_reste">Il reste %1$s</string>
+    <string name="batterie_long">Batterie, et si elle tient jusqu\'à la fin du film</string>
+    <string name="batterie_vide">Vide vers %1$s.</string>
+    <string name="batterie_pleine">Pleine vers %1$s.</string>
+    <string name="batterie_sans">Android ne donne pas d\'estimation pour l\'instant.</string>
+    <string name="batterie_longue">Encore plus de 20 heures.</string>
+    <string name="batterie_tient_film">Elle tiendra jusqu\'à la fin de «\u00A0%1$s\u00A0».</string>
+    <string name="batterie_tient_episode">Elle tiendra jusqu\'à la fin de ton épisode.</string>
+    <string name="batterie_manque_film">Elle sera vide %1$s avant la fin de «\u00A0%2$s\u00A0».</string>
+    <string name="batterie_manque_episode">Elle sera vide %1$s avant la fin de ton épisode.</string>
+    <string name="batterie_reglages">Réglages de la batterie</string>
+    <string name="ma_semaine">Ma semaine</string>
+    <string name="ma_semaine_long">Temps regardé sur les sept derniers soirs</string>
+    <string name="semaine_total">%1$s en sept soirs</string>
+    <string name="semaine_vide">Rien pour le moment. Le compte commence à ta prochaine vidéo.</string>
+    <string name="semaine_suivi">Active le suivi des lectures pour compter le temps regardé.</string>
     <string name="tiroir">Tiroir d\'applis</string>
     <string name="parametres_android">Paramètres Android</string>
     <string name="parametres_android_long">Paramètres d\'Android</string>
