@@ -57,7 +57,7 @@ final class Discord {
     }
 
     private static native void connecter(long application, byte[] jeton);
-    private static native void publier(byte[] nom, byte[] details, byte[] etat, byte[] image, long debut);
+    private static native void publier(byte[] nom, byte[] details, byte[] etat, byte[] image, byte[] badge, byte[] motBadge, int statut, long debut, long fin);
     private static native void quitter();
     /** Fait avancer le SDK et renvoie l'état de la connexion. */
     private static native int pomper();
@@ -213,7 +213,7 @@ final class Discord {
             echecs = 0;
             if (voulue.equals(envoyee)) return;
             envoyee = voulue;
-            publier(octets(voulue.nom), octets(voulue.details), octets(voulue.etat), octets(voulue.image), voulue.debut);
+            publier(octets(voulue.nom), octets(voulue.details), octets(voulue.etat), octets(voulue.image), octets(voulue.badge), octets(voulue.motBadge), voulue.statut, voulue.debut, voulue.fin);
             if (change != null) change.run();
             return;
         }

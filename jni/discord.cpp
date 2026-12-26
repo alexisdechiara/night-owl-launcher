@@ -45,23 +45,26 @@ extern "C" JNIEXPORT void JNICALL Java_fr_alexisdechiara_accueil_Discord_connect
     });
 }
 
-extern "C" JNIEXPORT void JNICALL Java_fr_alexisdechiara_accueil_Discord_publier(JNIEnv *e, jclass, jbyteArray nom, jbyteArray details, jbyteArray ligne, jbyteArray image, jlong debut) {
+extern "C" JNIEXPORT void JNICALL Java_fr_alexisdechiara_accueil_Discord_publier(JNIEnv *e, jclass, jbyteArray nom, jbyteArray details, jbyteArray ligne, jbyteArray image, jbyteArray badge, jbyteArray motBadge, jint statut, jlong debut, jlong fin) {
     if (!client) return;
-    std::string n = texte(e, nom), d = texte(e, details), l = texte(e, ligne), i = texte(e, image);
+    std::string n = texte(e, nom), d = texte(e, details), l = texte(e, ligne), i = texte(e, image), b = texte(e, badge), m = texte(e, motBadge);
     discordpp::Activity a;
     a.SetType(discordpp::ActivityTypes::Watching);
     a.SetName(n);
     if (!d.empty()) a.SetDetails(d);
     if (!l.empty()) a.SetState(l);
-    if (!i.empty()) {
-        discordpp::ActivityAssets images;
-        images.SetLargeImage(i);
-        images.SetLargeText(d);
-        a.SetAssets(images);
+    a.SetStatusDisplayType(static_cast<discordpp::StatusDisplayTypes>(statut));
+    // Pas de texte sur la grande image : Discord l'ajouterait comme une ligne de plus.
+    discordpp::ActivityAssets images;
+    if (!i.empty()) images.SetLargeImage(i);
+    if (!b.empty()) { images.SetSmallImage(b); images.SetSmallText(m); }
+    a.SetAssets(images);
+    if (debut > 0) {
+        discordpp::ActivityTimestamps t;
+        t.SetStart(static_cast<uint64_t>(debut));
+        if (fin > debut) t.SetEnd(static_cast<uint64_t>(fin));
+        a.SetTimestamps(t);
     }
-    discordpp::ActivityTimestamps t;
-    t.SetStart(static_cast<uint64_t>(debut));
-    a.SetTimestamps(t);
     client->UpdateRichPresence(a, [](discordpp::ClientResult r) { noter("présence", r); });
 }
 

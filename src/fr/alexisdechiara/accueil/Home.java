@@ -1496,6 +1496,8 @@ public final class Home extends Activity {
             c.addView(Ui.bouton(this, "Activer le suivi", Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
         }
 
+        afficherDiscord(p);
+
         c = carteDetente(p, "Applis montrées");
         Set<String> sans = new HashSet<>(reglages.getStringSet("discordSans", Collections.emptySet()));
         boolean vide = true;
@@ -1513,7 +1515,169 @@ public final class Home extends Activity {
             e.addView(Perso.ligneInterrupteur(this, nom(x), oui, o -> { if (o) sans.remove(s); else sans.add(s); reglerDiscord(reglages.edit().putStringSet("discordSans", sans)); }), q);
             c.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 4));
         }
-        texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Discord montre aussi si tu es sur tablette ou sur smartphone. Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
+        texteDiscord(c, vide ? "Aucune appli de streaming installée." : "Les applis discrètes et les titres exclus de « Reprendre » ne sont jamais montrés. Après une pause, la vidéo reste affichée dix minutes.");
+    }
+
+    /** L'aperçu et ses réglages : chaque choix se voit tout de suite. */
+    private void afficherDiscord(LinearLayout p) {
+        LinearLayout c = carteDetente(p, "Affichage");
+        Affichage.Brute b = Presence.brute();
+        boolean exemple = b == null;
+        if (exemple) {
+            Plat x = Plat.de("netflix");
+            for (Plat y : ordre()) { String s = y.installe(this); if (s != null && !Site.est(s) && !y.ajoutee() && y.suivi && !discrete(y)) { x = y; break; } }
+            String s = x.installe(this);
+            b = new Affichage.Brute(s == null ? x.paquets[0] : s, x.cle, x.nom, "Dark", "S1 E3 · Passé et présent", Presence.affiche("tt5753856"));
+        }
+        c.addView(apercuDiscord(b), Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        texteDiscord(c, exemple ? "Aperçu avec un exemple. Lance une vidéo pour voir la vraie." : "Aperçu de ce que tu regardes en ce moment.");
+
+        String[] m = new String[3];
+        for (int i = 0; i < 3; i++) m[i] = Affichage.modele(reglages, i);
+        int style = Arrays.equals(m, Affichage.STYLES[0]) ? 0 : Arrays.equals(m, Affichage.STYLES[1]) ? 1 : -1;
+        rangeeDiscord(c, "En titre", new String[] {"La plateforme", "La vidéo"}, style, i -> {
+            SharedPreferences.Editor e = reglages.edit();
+            for (int k = 0; k < 3; k++) e.putString(Affichage.CLES[k], Affichage.STYLES[i][k]);
+            return e;
+        });
+        String[] noms = {"Titre", "Ligne 1", "Ligne 2"};
+        for (int i = 0; i < 3; i++) {
+            int k = i;
+            LinearLayout l = Ui.pile(this, false);
+            l.setGravity(Gravity.CENTER_VERTICAL);
+            l.setMinimumHeight(Ui.dp(this, 56)); l.setBackground(Ui.appui(this, Ui.CARTE, 12));
+            l.addView(Ui.texte(this, noms[i], 18, Ui.ENCRE, 1), Ui.lp(this, 96, Ui.W, 0, 0));
+            TextView t = Ui.texte(this, m[i].isEmpty() ? "Vide" : m[i], 17, Ui.DOUX, 1);
+            t.setGravity(Gravity.END);
+            l.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
+            l.setClickable(true); l.setFocusable(true); l.setContentDescription("Modifier " + noms[i] + " : " + m[i]);
+            l.setOnClickListener(v -> ecrireDiscord(k, noms[k], m[k]));
+            c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 10 : 0));
+        }
+        int image = Affichage.image(reglages);
+        rangeeDiscord(c, "Grande image", new String[] {"Logo", "Affiche"}, image, i -> reglages.edit().putInt("discordImage", i));
+        if (image == Affichage.AFFICHE) rangeeDiscord(c, "Badge", new String[] {"Appareil", "Logo", "Aucun"}, Affichage.badge(reglages), i -> reglages.edit().putInt("discordBadge", i));
+        else rangeeDiscord(c, "Badge", new String[] {"Appareil", "Aucun"}, Affichage.badge(reglages) == Affichage.AUCUN ? 1 : 0, i -> reglages.edit().putInt("discordBadge", i == 0 ? Affichage.APPAREIL : Affichage.AUCUN));
+        rangeeDiscord(c, "Temps", new String[] {"Progression", "Écoulé", "Aucun"}, Affichage.temps(reglages), i -> reglages.edit().putInt("discordTemps", i));
+        rangeeDiscord(c, "Sous ton nom, dans les listes", noms, reglages.getInt("discordStatut", 0), i -> reglages.edit().putInt("discordStatut", i));
+        c.addView(Ui.bouton(this, "Affichage d'origine", Ui.SURFACE, Ui.ENCRE, 48, 17, v -> {
+            SharedPreferences.Editor e = reglages.edit();
+            for (String k : Affichage.CLES) e.remove(k);
+            reglerDiscord(e.remove("discordImage").remove("discordBadge").remove("discordTemps").remove("discordStatut"));
+        }), Ui.lp(this, Ui.W, Ui.W, 0, 18));
+    }
+
+    /** La carte telle que Discord la dessine, avec les images de la tablette. */
+    private View apercuDiscord(Affichage.Brute b) {
+        long t = System.currentTimeMillis();
+        int temps = Affichage.temps(reglages);
+        Presence.Lecture l = Affichage.composer(this, reglages, b, t, 0);
+        boolean affiche = l.image.equals(b.affiche);
+        LinearLayout c = Ui.pile(this, true);
+        c.setBackground(Ui.forme(this, 0xFF242429, 16));
+        int m = Ui.dp(this, 16);
+        c.setPadding(m, m, m, m);
+        c.addView(Ui.texte(this, "Regarde " + l.nom, 14, 0xFFC7C8CE, 1));
+        LinearLayout r = Ui.pile(this, false);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        FrameLayout f = new FrameLayout(this);
+        ImageView g = logoDiscord(b);
+        if (affiche) { g.setScaleType(ImageView.ScaleType.CENTER_CROP); Img.charger(g, b.affiche.replaceAll("^.*/(tt\\d+)/img$", "$1"), false, true); }
+        Ui.arrondir(g, 10);
+        f.addView(g, Ui.fp(Ui.dp(this, 84), Ui.dp(this, 84), Gravity.TOP | Gravity.START));
+        if (!l.badge.isEmpty()) {
+            boolean appareil = l.motBadge.equalsIgnoreCase(Affichage.appareil(this));
+            ImageView x = appareil ? new ImageView(this) : logoDiscord(b);
+            if (appareil) {
+                int q = Ui.dp(this, 5);
+                x.setImageResource(Affichage.tablette(this) ? R.drawable.ic_tablette : R.drawable.ic_smartphone);
+                x.setPadding(q, q, q, q); x.setBackgroundColor(0xFF5865F2);
+            }
+            Ui.arrondir(x, 15);
+            FrameLayout bord = new FrameLayout(this);
+            bord.setBackground(Ui.forme(this, 0xFF242429, 18));
+            bord.addView(x, Ui.fp(Ui.dp(this, 30), Ui.dp(this, 30), Gravity.CENTER));
+            f.addView(bord, Ui.fp(Ui.dp(this, 36), Ui.dp(this, 36), Gravity.BOTTOM | Gravity.END));
+        }
+        r.addView(f, Ui.lp(this, 92, 92, 0, 0));
+        LinearLayout d = Ui.pile(this, true);
+        d.addView(ligneApercu(l.nom, 17, 0xFFFFFFFF, 3));
+        if (!l.details.isEmpty()) d.addView(ligneApercu(l.details, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        if (!l.etat.isEmpty()) d.addView(ligneApercu(l.etat, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
+        if (temps == Affichage.ECOULE) d.addView(ligneApercu("12:34", 14, 0xFF7BC98F, 1), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        if (temps == Affichage.BARRE) {
+            LinearLayout z = Ui.pile(this, false);
+            z.setGravity(Gravity.CENTER_VERTICAL);
+            z.addView(Ui.texte(this, "12:34", 13, 0xFFC7C8CE, 1));
+            View fait = new View(this), reste = new View(this);
+            fait.setBackground(Ui.forme(this, 0xFFFFFFFF, 2)); reste.setBackground(Ui.forme(this, 0xFF50515A, 2));
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), 1); q.leftMargin = Ui.dp(this, 8);
+            z.addView(fait, q);
+            q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), 3); q.rightMargin = Ui.dp(this, 8);
+            z.addView(reste, q);
+            z.addView(Ui.texte(this, "50:00", 13, 0xFFC7C8CE, 1));
+            d.addView(z, Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        }
+        LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+        q.leftMargin = Ui.dp(this, 12);
+        r.addView(d, q);
+        c.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        return c;
+    }
+
+    private TextView ligneApercu(String s, float taille, int couleur, int genre) {
+        TextView t = Ui.texte(this, s, taille, couleur, genre);
+        t.setSingleLine(); t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        return t;
+    }
+
+    private ImageView logoDiscord(Affichage.Brute b) {
+        Plat p = Plat.de(b.cle);
+        if (p != null) return carre(p, 84, 10);
+        ImageView v = new ImageView(this);
+        v.setImageResource(R.mipmap.icone);
+        return v;
+    }
+
+    private void rangeeDiscord(LinearLayout c, String nom, String[] noms, int pris, java.util.function.IntFunction<SharedPreferences.Editor> suite) {
+        c.addView(Ui.texte(this, nom, 18, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 18));
+        LinearLayout l = Ui.pile(this, false);
+        for (int i = 0; i < noms.length; i++) {
+            int x = i;
+            boolean oui = i == pris;
+            TextView t = Ui.bouton(this, noms[i], oui ? Ui.CHOIX : Ui.SURFACE, oui ? Ui.ENCRE_CHOIX : Ui.ENCRE, 48, 16, v -> reglerDiscord(suite.apply(x)));
+            t.setPadding(0, 0, 0, 0);
+            t.setSelected(oui); t.setContentDescription(nom + " : " + noms[i]);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(this, 8);
+            l.addView(t, q);
+        }
+        c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 10));
+    }
+
+    private void ecrireDiscord(int ligne, String nom, String modele) {
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setText(modele); e.setSelection(modele.length());
+        e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        LinearLayout f = Ui.pile(this, true);
+        int m = Ui.dp(this, 24);
+        f.setPadding(m, Ui.dp(this, 8), m, 0);
+        f.addView(e);
+        String[] mots = {"{appli}", "{appareil}", "{titre}", "{info}"}, clairs = {"Appli", "Appareil", "Titre", "Épisode"};
+        LinearLayout l = Ui.pile(this, false);
+        for (int i = 0; i < mots.length; i++) {
+            String s = mots[i];
+            TextView t = Ui.bouton(this, clairs[i], Ui.SURFACE, Ui.ENCRE, 48, 15, v -> { int a = Math.max(0, e.getSelectionStart()), b = Math.max(a, e.getSelectionEnd()); e.getText().replace(a, b, s); });
+            t.setPadding(0, 0, 0, 0); t.setContentDescription("Insérer " + clairs[i]);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(this, 6);
+            l.addView(t, q);
+        }
+        f.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 8));
+        Ui.valider(new AlertDialog.Builder(this).setTitle(nom).setMessage("Écris ton texte et insère ce qui change tout seul. {info} est l'épisode, ou la chaîne sur Twitch et YouTube.").setView(f)
+            .setPositiveButton("Enregistrer", (d, w) -> reglerDiscord(reglages.edit().putString(Affichage.CLES[ligne], e.getText().toString().trim())))
+            .setNeutralButton("D'origine", (d, w) -> reglerDiscord(reglages.edit().remove(Affichage.CLES[ligne])))
+            .setNegativeButton("Annuler", null).create(), e, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
     }
 
     private void texteDiscord(LinearLayout c, String s) { c.addView(Ui.texte(this, s, 16, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 12)); }
