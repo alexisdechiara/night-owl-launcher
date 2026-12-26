@@ -1774,10 +1774,11 @@ public final class Home extends Activity {
         int temps = Affichage.temps(reglages);
         Presence.Lecture l = Affichage.composer(this, reglages, b, t, 0);
         boolean affiche = l.image.equals(b.affiche);
-        // Le temps de la vraie lecture quand il y en a une, sinon un exemple.
+        // Le temps de la vraie lecture quand il y en a une, sinon un exemple. En pause, Discord n'en reçoit pas : l'aperçu n'en montre pas non plus.
         Presence.Lecture vraie = Presence.courante();
-        boolean minutee = vraie != null && vraie.debut > 0 && vraie.paquet.equals(b.paquet) && (temps != Affichage.BARRE || vraie.fin > vraie.debut);
-        long total = minutee && vraie.fin > vraie.debut ? vraie.fin - vraie.debut : 3_000_000, ecoule = minutee ? Math.max(0, t - vraie.debut) : 754_000;
+        boolean minutee = vraie != null && b == Presence.brute();
+        if (minutee && temps != Affichage.SANS) temps = vraie.debut == 0 ? Affichage.SANS : temps == Affichage.BARRE && vraie.fin <= vraie.debut ? Affichage.ECOULE : temps;
+        long total = minutee && vraie.fin > vraie.debut ? vraie.fin - vraie.debut : 3_000_000, ecoule = minutee && vraie.debut > 0 ? Math.max(0, t - vraie.debut) : 754_000;
         if (temps == Affichage.BARRE) ecoule = Math.min(ecoule, total);
         LinearLayout c = Ui.pile(this, true);
         c.setBackground(Ui.forme(this, 0xFF242429, 16));
