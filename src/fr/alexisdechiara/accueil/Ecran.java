@@ -33,7 +33,7 @@ public final class Ecran extends AccessibilityService {
     private static final int DELAI = 700;
     private static final Pattern EPISODE = Pattern.compile("S\\.?\\s*(\\d+)\\s*:?\\s*[EÉ]p?\\.?\\s*(\\d+)\\b\\s*(.*)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.DOTALL);
 
-    private static final Pattern REGARDER = Pattern.compile("(?:Regarder|Watch|Play)\\s+(.+?)(?:,\\s*(?:il reste\\s.*|\\d+\\s.*(?:remaining|left)))?", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+    private static final Pattern REGARDER = Pattern.compile("(?:Regarder|Watch|Play)\\s+(.+?)(,\\s*(?:il reste\\s.*|\\d+\\s.*(?:remaining|left)))?", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
     /** Le temps laissé à Netflix pour transmettre la nouvelle lecture à la place de la précédente. */
     private static final long CHARGEMENT = 3000;
 
@@ -138,24 +138,23 @@ public final class Ecran extends AccessibilityService {
         return prive.mode() || prive.reglages().getStringSet("discretes", Collections.emptySet()).contains(paquet);
     }
 
-    /** « Regarder Ranma1/2, il reste 24 minutes » sur l'accueil de Netflix lance la lecture sans passer par la fiche. Sur la fiche, le même bouton nomme l'épisode. */
+    /** « Regarder Ranma1/2, il reste 24 minutes » sur l'accueil de Netflix lance la lecture sans passer par la fiche. Une fiche nomme plutôt l'épisode, sans le temps restant. */
     private void toucher(AccessibilityEvent e) {
-        if (deFiche) return;
         CharSequence d = e.getContentDescription();
         AccessibilityNodeInfo n = d == null ? e.getSource() : null;
         if (n != null) d = n.getContentDescription();
         Matcher m = REGARDER.matcher(d == null ? "" : d.toString().trim());
-        if (m.matches()) annoncer(m.group(1), false);
+        if (m.matches() && (!deFiche || m.group(2) != null)) annoncer(m.group(1), false);
     }
 
-    /** Une fiche annonce son titre à l'ouverture et le répète dans l'en-tête de la page. Les deux doivent être d'accord. */
+    /** Une fiche annonce son titre à l'ouverture et le répète dans l'en-tête de la page, en texte et en description. Les onglets (« Accueil », « Rechercher ») ont aussi un en-tête, mais sans description et avec le même mot dans la barre du bas. */
     private static void fiche(AccessibilityNodeInfo r) {
         if (r == null || !NETFLIX.contentEquals(String.valueOf(r.getPackageName()))) return;
         List<AccessibilityNodeInfo> l = new ArrayList<>();
         textes(r, l);
         boolean accueil = false;
         for (AccessibilityNodeInfo n : l) {
-            if (n.isHeading() && Affiches.meme(texte(n), fenetre)) {
+            if (n.isHeading() && !texte(n).isEmpty() && texte(n).equals(description(n)) && Affiches.meme(texte(n), fenetre) && !onglet(l, texte(n))) {
                 if (!deFiche || !texte(n).equals(annonce)) annoncer(texte(n), true);
                 return;
             }
@@ -163,6 +162,15 @@ public final class Ecran extends AccessibilityService {
         }
         // Revenu à l'accueil de Netflix : la dernière fiche ne dit plus rien de ce qui sera lancé.
         if (accueil && deFiche) annoncer("", false);
+    }
+
+    /** Vrai si l'onglet choisi porte ce nom. */
+    private static boolean onglet(List<AccessibilityNodeInfo> l, String nom) {
+        for (AccessibilityNodeInfo n : l) {
+            AccessibilityNodeInfo p = texte(n).equals(nom) || description(n).equals(nom) ? n.getParent() : null;
+            if (p != null && p.isSelected()) return true;
+        }
+        return false;
     }
 
     /** En plein écran « title » est la série, mais à côté de la page de l'épisode c'est l'épisode suivant : « show_title » passe donc d'abord. */

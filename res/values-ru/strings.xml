@@ -217,6 +217,8 @@
     <string name="presence_montre">Discord Rich Presence, показывает %1$s</string>
     <string name="amis_discord">Друзья в Discord</string>
     <string name="amis_connectes_acces">Друзья в Discord, кто в сети</string>
+    <string name="pile">Фото друзей</string>
+    <string name="pile_long">Фото друзей в Discord, кто в сети</string>
     <string name="ami_discord">Друг в Discord</string>
     <string name="ami_discord_statut">Друг в Discord и его статус</string>
     <string name="tiroir">Список приложений</string>
@@ -318,11 +320,13 @@
     <string name="amis_masques">Скрыты, пока история просмотра выключена.</string>
     <string name="discord_connexion">Подключение к Discord…</string>
     <string name="personne">Никого нет в сети.</string>
+    <string name="personne_titre">Никого нет в сети</string>
+    <string name="amis_tous">Все друзья</string>
     <string name="amis_connectes">В сети</string>
     <string name="ami_garder">Нажмите на друга, чтобы его фото и статус были в быстром доступе.</string>
     <string name="afficher_autres">Показать остальных (%1$d)</string>
     <string name="reglage">Настройка</string>
-    <string name="amis_photos">Фото рядом с часами</string>
+    <string name="amis_photos">Стопка фото в быстром доступе</string>
     <string name="amis_confidentialite">Discord показывает вас в сети, пока открыт главный экран, и ещё минуту после. Список остаётся в памяти. На планшет записывается только идентификатор выбранного друга.</string>
     <string name="dans_acces">%1$s, в быстром доступе</string>
     <string name="acces_retirer">%1$s, %2$s. Убрать из быстрого доступа</string>

@@ -33,7 +33,7 @@ Foi criado para um Pixel C com LineageOS 22.2 (Android 15). É um projeto pessoa
 - A exibição pode ser personalizada com prévia: a plataforma ou o vídeo como título, o texto de cada linha, o logo ou o pôster, o selo e o tempo.
 - Também os vídeos vistos no Firefox, se você ativar: uma aba ou um web app, com o nome do site quando o título da página o informa. O título de uma aba privada nunca é mostrado.
 - Você escolhe quais apps mostrar. Apps discretos, títulos excluídos e o modo privado nunca são mostrados.
-- Seus amigos conectados, se você ativar: uma lista com foto e status, um atalho para um amigo à sua escolha e três fotos com o número de amigos conectados ao lado da hora. É só para ver, sem mensagens nem chamadas. O Discord mostra você online enquanto a tela inicial está visível. Ele não informa a outros apps o que seus amigos fazem (o jogo, a música).
+- Seus amigos conectados, se você ativar: uma lista com foto e status, um atalho para um amigo à sua escolha e um botão duplo que empilha as fotos de quem está online. Ao tocar nele, um balão mostra o nome, o nome de usuário, o status e, se a pessoa também usa o Night Owl, o que ela está assistindo. É só para ver, sem mensagens nem chamadas. O Discord mostra você online enquanto a tela inicial está visível. Ele não informa a outros apps o resto da atividade deles (o jogo, a música).
 
 **Organizar seus apps**
 
@@ -60,7 +60,7 @@ Foi criado para um Pixel C com LineageOS 22.2 (Android 15). É um projeto pessoa
 - Oito idiomas: inglês, francês, espanhol, português, hindi, indonésio, russo e chinês simplificado. O app segue o idioma do tablet, e o Android 13 ou mais recente permite escolher um só para este app. As traduções foram feitas por uma IA e não foram revisadas por falantes nativos: correções são bem-vindas.
 - Quatro layouts, nove temas de cor, incluindo o do Android, e três tamanhos de texto.
 - Uma cor principal que segue o tema, o dia da semana (sete cores à escolha) ou a imagem grande.
-- Os atalhos no topo da tela: dezoito botões à escolha, reordenados arrastando.
+- Os atalhos no topo da tela: dezenove botões à escolha, reordenados arrastando.
 - Os apps fixados na barra de baixo.
 - A ordem, o nome e a visibilidade de cada fileira, a forma e o tamanho dos logos, os textos mostrados.
 - Uma página de status dos serviços: app instalado, catálogo recebido, acompanhamento da reprodução ativado.
@@ -144,7 +144,7 @@ Ele contata diretamente estes servidores, que portanto veem seu endereço IP:
 | Twitch (`static-cdn.jtvnw.net`) | O nome dos canais que você adicionou | A cada dois minutos enquanto a tela inicial está visível. Nunca no modo privado |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | As coordenadas da cidade escolhida, ou o nome que você busca | Relógio de dia, a cada 30 minutos. A previsão pode ser desativada |
 | Discord (`discord.com` e seus servidores) | Sua autorização, depois o app que você usa, o tipo de aparelho (tablet ou celular), o título e o progresso se você permitir, e o endereço das imagens. O próprio Discord as baixa de PreMiD (`cdn.rcd.gg`), GitHub ou Metahub. Você também aparece online | Só se você conectar sua conta, durante um vídeo e por dez minutos depois de uma pausa |
-| Discord, para seus amigos (`discord.com`, `cdn.discordapp.com`) | Seu acesso e o endereço das fotos mostradas. O Discord devolve a lista dos seus amigos e o status deles, guardados só na memória. O identificador do amigo escolhido fica nas configurações. Você também aparece online | Só se você ativar "Ver meus amigos", enquanto a tela inicial está visível e por um minuto depois. Nunca no modo privado |
+| Discord, para seus amigos (`discord.com`, `cdn.discordapp.com`) | Seu acesso e o endereço das fotos mostradas. O Discord devolve a lista dos seus amigos, o status deles e o que assistem com o Night Owl, guardados só na memória. O identificador do amigo escolhido fica nas configurações. Você também aparece online | Só se você ativar "Ver meus amigos", enquanto a tela inicial está visível e por um minuto depois. Nunca no modo privado |
 | O site de um web app que você adiciona | O endereço que você digitou | Ao adicioná-lo e depois ao abrir "Nome e ícone" para ele |
 | O site de uma plataforma de streaming, ou o que você informar | Uma visita à página inicial | Ao abrir "Nome e ícone" para ela, ou se você pedir. O endereço fica no tablet |
 

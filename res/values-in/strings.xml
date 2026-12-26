@@ -214,6 +214,8 @@
     <string name="presence_montre">Discord Rich Presence, menampilkan %1$s</string>
     <string name="amis_discord">Teman Discord</string>
     <string name="amis_connectes_acces">Teman Discord yang online</string>
+    <string name="pile">Foto teman</string>
+    <string name="pile_long">Foto teman Discord yang online</string>
     <string name="ami_discord">Seorang teman Discord</string>
     <string name="ami_discord_statut">Seorang teman Discord dan statusnya</string>
     <string name="tiroir">Panel aplikasi</string>
@@ -312,11 +314,13 @@
     <string name="amis_masques">Disembunyikan selama riwayat tontonan nonaktif.</string>
     <string name="discord_connexion">Menghubungkan ke Discord…</string>
     <string name="personne">Tidak ada yang online.</string>
+    <string name="personne_titre">Tidak ada yang online</string>
+    <string name="amis_tous">Semua temanku</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Ketuk seorang teman untuk menyimpan foto dan statusnya di akses cepat.</string>
     <string name="afficher_autres">Tampilkan %1$d lainnya</string>
     <string name="reglage">Setelan</string>
-    <string name="amis_photos">Foto di samping jam</string>
+    <string name="amis_photos">Foto bertumpuk di akses cepat</string>
     <string name="amis_confidentialite">Discord menampilkanmu online selama layar utama terbuka, dan satu menit sesudahnya. Daftar tetap di memori. Tidak ada yang ditulis ke tablet selain ID teman yang dipilih.</string>
     <string name="dans_acces">%1$s, di akses cepat</string>
     <string name="acces_retirer">%1$s, %2$s. Hapus dari akses cepat</string>

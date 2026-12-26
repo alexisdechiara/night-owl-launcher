@@ -33,7 +33,7 @@ It was designed for a Pixel C running LineageOS 22.2 (Android 15). This is a per
 - The display can be customized with a preview: the platform or the video as the title, the text of each line, the logo or the poster, the badge and the time.
 - Videos played in Firefox too, if you turn it on: a tab or a web app, with the name of the site when the page title gives it. The title of a private tab is never shown.
 - You choose which apps to show. Private apps, excluded titles and private mode are never shown.
-- Your online friends, if you turn it on: a list with their picture and status, a shortcut for one friend of your choice, and three pictures with the number of friends online next to the time. It is display only, with no messages or calls. Discord shows you as online while the home screen is visible. It does not share what your friends are doing (their game, their music) with other apps.
+- Your online friends, if you turn it on: a list with their picture and status, a shortcut for one friend of your choice, and a double button that stacks the pictures of those online. Touching it opens a bubble with their name, username, status and, if they use Night Owl too, what they are watching. It is display only, with no messages or calls. Discord shows you as online while the home screen is visible. It does not share the rest of their activity (their game, their music) with other apps.
 
 **Organizing your apps**
 
@@ -60,7 +60,7 @@ It was designed for a Pixel C running LineageOS 22.2 (Android 15). This is a per
 - Eight languages: English, French, Spanish, Portuguese, Hindi, Indonesian, Russian and simplified Chinese. The app follows the tablet's language, and Android 13 or later lets you pick one for this app only. The translations were made by an AI and have not been reviewed by native speakers: corrections are welcome.
 - Four layouts, nine colour themes including Android's own, three text sizes.
 - A main colour that follows the theme, the day of the week (seven colours to choose) or the large image.
-- Shortcuts at the top of the screen: eighteen buttons to choose from, reordered by dragging.
+- Shortcuts at the top of the screen: nineteen buttons to choose from, reordered by dragging.
 - The apps pinned to the bottom bar.
 - The order, name and visibility of each row, the shape and size of the logos, the texts shown.
 - A status page for services: app installed, catalog received, playback tracking on.
@@ -144,7 +144,7 @@ It contacts these servers directly, so they see your IP address:
 | Twitch (`static-cdn.jtvnw.net`) | The name of the channels you added | Every two minutes while the home screen is visible. Never in private mode |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | The coordinates of the chosen city, or the name you search for | Daytime clock, every 30 minutes. The weather can be turned off |
 | Discord (`discord.com` and its servers) | Your consent, then the app you are using, the type of device (tablet or phone), the title and progress if you allow it, and the address of the images. Discord downloads them itself from PreMiD (`cdn.rcd.gg`), GitHub or Metahub. You also appear online | Only if you connect your account, during a video and for ten minutes after a pause |
-| Discord, for your friends (`discord.com`, `cdn.discordapp.com`) | Your access, and the address of the pictures shown. Discord returns your friends list and their status, kept in memory only. The ID of the chosen friend stays in the settings. You also appear online | Only if you turn on "See my friends", while the home screen is visible and for one minute after. Never in private mode |
+| Discord, for your friends (`discord.com`, `cdn.discordapp.com`) | Your access, and the address of the pictures shown. Discord returns your friends list, their status and what they are watching with Night Owl, kept in memory only. The ID of the chosen friend stays in the settings. You also appear online | Only if you turn on "See my friends", while the home screen is visible and for one minute after. Never in private mode |
 | The site of a web app you add | The address you typed | When you add it, then when you open "Name and icon" for it |
 | The site of a streaming platform, or the one you give | A visit to its home page | When you open "Name and icon" for it, or on request. The address is kept on the tablet |
 

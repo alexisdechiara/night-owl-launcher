@@ -33,7 +33,7 @@ Se diseñó para una Pixel C con LineageOS 22.2 (Android 15). Es un proyecto per
 - La presentación se personaliza con vista previa: la plataforma o el vídeo como título, el texto de cada línea, el logo o el póster, el distintivo y el tiempo.
 - También los vídeos vistos en Firefox, si lo activas: una pestaña o una aplicación web, con el nombre del sitio cuando lo indica el título de la página. El título de una pestaña privada nunca se muestra.
 - Tú eliges qué apps mostrar. Las apps discretas, los títulos excluidos y el modo privado nunca se muestran.
-- Tus amigos conectados, si lo activas: una lista con su foto y su estado, un acceso rápido para un amigo que elijas y tres fotos con el número de amigos conectados junto a la hora. Es solo para ver, sin mensajes ni llamadas. Discord te muestra en línea mientras el inicio está en pantalla. No comunica a otras apps qué hacen tus amigos (su juego, su música).
+- Tus amigos conectados, si lo activas: una lista con su foto y su estado, un acceso rápido para un amigo que elijas y un botón doble que apila las fotos de los conectados. Al tocarlo se abre una burbuja con su nombre, su nombre de usuario, su estado y, si también usan Night Owl, lo que están viendo. Es solo para ver, sin mensajes ni llamadas. Discord te muestra en línea mientras el inicio está en pantalla. No comunica a otras apps el resto de su actividad (su juego, su música).
 
 **Organizar tus apps**
 
@@ -60,7 +60,7 @@ Se diseñó para una Pixel C con LineageOS 22.2 (Android 15). Es un proyecto per
 - Ocho idiomas: inglés, francés, español, portugués, hindi, indonesio, ruso y chino simplificado. La app sigue el idioma de la tablet, y Android 13 o posterior permite elegir uno solo para esta app. Las traducciones las hizo una IA y no las han revisado hablantes nativos: las correcciones son bienvenidas.
 - Cuatro composiciones, nueve temas de color, incluido el de Android, y tres tamaños de texto.
 - Un color principal que sigue el tema, el día de la semana (siete colores a elegir) o la imagen grande.
-- Los accesos rápidos de la parte superior: dieciocho botones a elegir, que se ordenan arrastrando.
+- Los accesos rápidos de la parte superior: diecinueve botones a elegir, que se ordenan arrastrando.
 - Las apps fijadas en la barra inferior.
 - El orden, el nombre y la visibilidad de cada fila, la forma y el tamaño de los logos, los textos mostrados.
 - Una página de estado de los servicios: app instalada, catálogo recibido, seguimiento de la reproducción activado.
@@ -144,7 +144,7 @@ Contacta directamente con estos servidores, que por tanto ven tu dirección IP:
 | Twitch (`static-cdn.jtvnw.net`) | El nombre de los canales que has añadido | Cada dos minutos mientras el inicio está visible. Nunca en modo privado |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Las coordenadas de la ciudad elegida, o el nombre que buscas | Reloj de día, cada 30 minutos. El tiempo se puede desactivar |
 | Discord (`discord.com` y sus servidores) | Tu autorización, luego la app que usas, el tipo de dispositivo (tablet o teléfono), el título y el progreso si lo permites, y la dirección de las imágenes. Discord las descarga de PreMiD (`cdn.rcd.gg`), GitHub o Metahub. También apareces en línea | Solo si conectas tu cuenta, durante un vídeo y diez minutos tras una pausa |
-| Discord, para tus amigos (`discord.com`, `cdn.discordapp.com`) | Tu acceso y la dirección de las fotos mostradas. Discord devuelve la lista de tus amigos y su estado, guardados solo en memoria. El identificador del amigo elegido queda en los ajustes. También apareces en línea | Solo si activas «Ver a mis amigos», mientras el inicio está visible y un minuto después. Nunca en modo privado |
+| Discord, para tus amigos (`discord.com`, `cdn.discordapp.com`) | Tu acceso y la dirección de las fotos mostradas. Discord devuelve la lista de tus amigos, su estado y lo que ven con Night Owl, guardados solo en memoria. El identificador del amigo elegido queda en los ajustes. También apareces en línea | Solo si activas «Ver a mis amigos», mientras el inicio está visible y un minuto después. Nunca en modo privado |
 | El sitio de una aplicación web que añades | La dirección que has escrito | Al añadirla y luego al abrir «Nombre e icono» para ella |
 | El sitio de una plataforma de streaming, o el que indiques | Una visita a su página de inicio | Al abrir «Nombre e icono» para ella, o si lo pides. La dirección se queda en la tablet |
 

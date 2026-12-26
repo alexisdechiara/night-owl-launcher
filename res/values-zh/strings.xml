@@ -214,6 +214,8 @@
     <string name="presence_montre">Discord Rich Presence，正在显示 %1$s</string>
     <string name="amis_discord">Discord 好友</string>
     <string name="amis_connectes_acces">在线的 Discord 好友</string>
+    <string name="pile">好友头像</string>
+    <string name="pile_long">在线 Discord 好友的头像</string>
     <string name="ami_discord">指定好友</string>
     <string name="ami_discord_statut">一位 Discord 好友及其状态</string>
     <string name="tiroir">应用抽屉</string>
@@ -312,11 +314,13 @@
     <string name="amis_masques">观看记录关闭时隐藏。</string>
     <string name="discord_connexion">正在连接 Discord…</string>
     <string name="personne">没有人在线。</string>
+    <string name="personne_titre">没有人在线</string>
+    <string name="amis_tous">所有好友</string>
     <string name="amis_connectes">在线</string>
     <string name="ami_garder">点按好友，即可将其头像和状态保留在快捷方式中。</string>
     <string name="afficher_autres">显示其他 %1$d 人</string>
     <string name="reglage">设置</string>
-    <string name="amis_photos">在时间旁显示头像</string>
+    <string name="amis_photos">在快捷方式中叠放头像</string>
     <string name="amis_confidentialite">显示主屏幕期间及之后一分钟内，Discord 会显示你在线。列表只保留在内存中。除了所选好友的 ID，不会向平板写入任何内容。</string>
     <string name="dans_acces">%1$s，在快捷方式中</string>
     <string name="acces_retirer">%1$s，%2$s。从快捷方式移除</string>

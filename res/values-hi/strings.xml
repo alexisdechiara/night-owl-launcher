@@ -215,6 +215,8 @@
     <string name="presence_montre">Discord Rich Presence, %1$s दिखा रहा है</string>
     <string name="amis_discord">Discord दोस्त</string>
     <string name="amis_connectes_acces">ऑनलाइन Discord दोस्त</string>
+    <string name="pile">दोस्तों की फ़ोटो</string>
+    <string name="pile_long">ऑनलाइन Discord दोस्तों की फ़ोटो</string>
     <string name="ami_discord">एक Discord दोस्त</string>
     <string name="ami_discord_statut">एक Discord दोस्त और उसका स्टेटस</string>
     <string name="tiroir">ऐप ड्रॉर</string>
@@ -314,11 +316,13 @@
     <string name="amis_masques">देखने का इतिहास बंद रहने तक छिपे हैं।</string>
     <string name="discord_connexion">Discord से कनेक्ट हो रहा है…</string>
     <string name="personne">कोई ऑनलाइन नहीं है।</string>
+    <string name="personne_titre">कोई ऑनलाइन नहीं है</string>
+    <string name="amis_tous">मेरे सभी दोस्त</string>
     <string name="amis_connectes">ऑनलाइन</string>
     <string name="ami_garder">किसी दोस्त पर टैप करें, ताकि उसकी फ़ोटो और स्टेटस शॉर्टकट में रहें।</string>
     <string name="afficher_autres">बाकी %1$d दिखाएँ</string>
     <string name="reglage">सेटिंग</string>
-    <string name="amis_photos">समय के पास फ़ोटो</string>
+    <string name="amis_photos">शॉर्टकट में एक के ऊपर एक फ़ोटो</string>
     <string name="amis_confidentialite">होम स्क्रीन दिखने के दौरान और उसके एक मिनट बाद तक Discord आपको ऑनलाइन दिखाता है। सूची मेमोरी में रहती है। चुने गए दोस्त की आईडी के अलावा टैबलेट पर कुछ नहीं लिखा जाता।</string>
     <string name="dans_acces">%1$s, शॉर्टकट में</string>
     <string name="acces_retirer">%1$s, %2$s. शॉर्टकट से हटाएँ</string>
