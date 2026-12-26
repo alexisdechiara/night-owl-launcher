@@ -41,8 +41,8 @@ final class Horloge extends FrameLayout {
         super(c);
         this.hote = hote;
         android.content.SharedPreferences r = Prive.de(c).reglages();
-        java.util.Set<String> sans = r.getStringSet("masquees", Collections.emptySet()), discretes = r.getStringSet("discretes", Collections.emptySet());
-        // Seulement ce qui peut s'ouvrir : une appli absente, masquée ou discrète ne propose rien.
+        java.util.Set<String> sans = Plat.retirees(r), discretes = r.getStringSet("discretes", Collections.emptySet());
+        // Seulement ce qui peut s'ouvrir : une appli absente, retirée ou discrète ne propose rien.
         for (Titre t : Catalogue.de(c).tous()) { Plat p = Plat.de(t.plat); String s = p == null ? null : p.installe(c); if (s != null && !sans.contains(p.cle) && !discretes.contains(s)) idees.add(t); }
         Collections.shuffle(idees);
         construire();
