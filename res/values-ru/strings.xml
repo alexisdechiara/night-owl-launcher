@@ -11,10 +11,7 @@
     <string name="plus_tard">Позже</string>
     <string name="ouvrir_reglage">Открыть настройку</string>
     <string name="personnaliser">Настройка</string>
-    <string name="masquer">Скрыть</string>
     <string name="montrer">Показать</string>
-    <string name="activer">Включить</string>
-    <string name="active">Включено</string>
     <string name="arreter">Остановить</string>
     <string name="lancer">Запустить</string>
     <string name="effacer">Стереть</string>
@@ -560,7 +557,7 @@
     <string name="encore_autoriser">Разрешить ночную проверку</string>
     <string name="encore_autoriser_texte">В открывшемся списке нажмите «%1$s» и включите службу. Android описывает это как широкий доступ. Главный экран использует его, только чтобы показать вопрос поверх видео и погасить экран. Читать экран он не просит.</string>
     <string name="services_connexions">Сервисы и подключения</string>
-    <string name="services_aide">Нажмите на сервис, чтобы открыть его и войти. Android скрывает аккаунты других приложений: нажмите «Аккаунт», чтобы отметить, вошли ли вы.</string>
+    <string name="services_aide">Нажмите на сервис, чтобы открыть его и войти. Android скрывает аккаунты других приложений: включите переключатель, чтобы отметить, что вы вошли.</string>
     <string name="catalogues">Каталоги фильмов</string>
     <string name="catalogues_en_cours">Обновляются</string>
     <string name="catalogues_jamais">Ещё не получены</string>
@@ -581,7 +578,6 @@
     </plurals>
     <string name="avec_lien">%1$s, с прямой ссылкой: %2$d</string>
     <string name="connecte">Вход выполнен</string>
-    <string name="compte_question">Аккаунт?</string>
     <string name="services_autres">Другие сервисы для установки</string>
     <string name="services_autres_aide">«Установить» открывает страницу в магазине приложений. После установки приложение само появится на главном экране.</string>
     <string name="sans_recommandations">%1$s, без рекомендаций</string>

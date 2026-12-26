@@ -11,10 +11,7 @@
     <string name="plus_tard">बाद में</string>
     <string name="ouvrir_reglage">सेटिंग खोलें</string>
     <string name="personnaliser">पसंद के मुताबिक बनाएँ</string>
-    <string name="masquer">छिपाएँ</string>
     <string name="montrer">दिखाएँ</string>
-    <string name="activer">चालू करें</string>
-    <string name="active">चालू है</string>
     <string name="arreter">रोकें</string>
     <string name="lancer">शुरू करें</string>
     <string name="effacer">मिटाएँ</string>
@@ -554,7 +551,7 @@
     <string name="encore_autoriser">रात की जाँच की अनुमति दें</string>
     <string name="encore_autoriser_texte">खुलने वाली सूची में “%1$s” पर टैप करें, फिर उसे चालू करें। Android इसे व्यापक ऐक्सेस बताता है। होम स्क्रीन इसका इस्तेमाल सिर्फ़ वीडियो के ऊपर सवाल दिखाने और स्क्रीन बंद करने के लिए करती है। यह स्क्रीन पढ़ने की अनुमति नहीं माँगती।</string>
     <string name="services_connexions">सेवाएँ और कनेक्शन</string>
-    <string name="services_aide">किसी सेवा को खोलने और साइन इन करने के लिए उस पर टैप करें। Android दूसरे ऐप्लिकेशन के खाते छिपाता है: अपनी स्थिति दर्ज करने के लिए “खाता” पर टैप करें।</string>
+    <string name="services_aide">किसी सेवा को खोलने और साइन इन करने के लिए उस पर टैप करें। Android दूसरे ऐप्लिकेशन के खाते छिपाता है: आप साइन इन हैं, यह दर्ज करने के लिए स्विच चालू करें।</string>
     <string name="catalogues">फ़िल्मों के कैटलॉग</string>
     <string name="catalogues_en_cours">रीफ़्रेश हो रहे हैं</string>
     <string name="catalogues_jamais">कभी नहीं मिले</string>
@@ -573,7 +570,6 @@
     </plurals>
     <string name="avec_lien">%1$s, %2$d सीधे लिंक के साथ</string>
     <string name="connecte">साइन इन है</string>
-    <string name="compte_question">खाता?</string>
     <string name="services_autres">इंस्टॉल करने लायक दूसरी सेवाएँ</string>
     <string name="services_autres_aide">“इंस्टॉल करें” आपके ऐप स्टोर में पेज खोलता है। इंस्टॉल होने के बाद ऐप अपने-आप होम स्क्रीन पर आ जाता है।</string>
     <string name="sans_recommandations">%1$s, सुझावों के बिना</string>

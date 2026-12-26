@@ -11,10 +11,7 @@
     <string name="plus_tard">稍后</string>
     <string name="ouvrir_reglage">打开设置</string>
     <string name="personnaliser">自定义</string>
-    <string name="masquer">隐藏</string>
     <string name="montrer">显示</string>
-    <string name="activer">开启</string>
-    <string name="active">已开启</string>
     <string name="arreter">停止</string>
     <string name="lancer">开始</string>
     <string name="effacer">清除</string>
@@ -551,7 +548,7 @@
     <string name="encore_autoriser">允许夜间提醒</string>
     <string name="encore_autoriser_texte">在打开的列表中点按“%1$s”并开启。Android 会将其说明为广泛的权限。主屏幕只用它在视频上方显示问题并关闭屏幕，不会请求读取屏幕内容。</string>
     <string name="services_connexions">服务和连接</string>
-    <string name="services_aide">点按服务即可打开并登录。Android 会隐藏其他应用的帐号：点按“帐号”可记录你的登录情况。</string>
+    <string name="services_aide">点按服务即可打开并登录。Android 会隐藏其他应用的帐号：打开开关即可记录你已登录。</string>
     <string name="catalogues">影片片库</string>
     <string name="catalogues_en_cours">正在刷新</string>
     <string name="catalogues_jamais">从未收到</string>
@@ -569,7 +566,6 @@
     </plurals>
     <string name="avec_lien">%1$s，其中 %2$d 部有直达链接</string>
     <string name="connecte">已登录</string>
-    <string name="compte_question">帐号？</string>
     <string name="services_autres">其他可安装的服务</string>
     <string name="services_autres_aide">“安装”会在应用商店中打开相应页面。安装后，应用会自动出现在主屏幕上。</string>
     <string name="sans_recommandations">%1$s，无推荐</string>

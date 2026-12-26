@@ -1802,7 +1802,7 @@ public final class Home extends Activity {
             boolean oui = i == pris;
             TextView t = Ui.bouton(this, noms[i], oui ? Ui.CHOIX : Ui.SURFACE, oui ? Ui.ENCRE_CHOIX : Ui.ENCRE, 48, 16, v -> reglerDiscord(suite.apply(x)));
             t.setPadding(0, 0, 0, 0);
-            t.setSelected(oui); t.setContentDescription(Mots.de(R.string.valeur_de, nom, noms[i]));
+            t.setSelected(oui); t.setContentDescription(Mots.de(R.string.valeur_de, nom, noms[i])); Perso.radio(t, oui);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
             q.leftMargin = i == 0 ? 0 : Ui.dp(this, 8);
             l.addView(t, q);
@@ -1938,7 +1938,7 @@ public final class Home extends Activity {
             suivreAmis(); remplirRonds();
             if (refaireAmis != null) refaireAmis.run();
         }), Ui.lp(this, Ui.M, Ui.W, 0, 8));
-        if (voulus) c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.amis_photos), reglages.getBoolean("discordPile", true), o -> { reglages.edit().putBoolean("discordPile", o).apply(); garnirPile(); }), Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        if (voulus) c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.amis_photos), reglages.getBoolean("discordPile", true), o -> { reglages.edit().putBoolean("discordPile", o).apply(); garnirPile(); if (refaireAmis != null) refaireAmis.run(); }), Ui.lp(this, Ui.M, Ui.W, 0, 0));
         texteDiscord(c, Mots.de(R.string.amis_confidentialite));
     }
 
@@ -2022,7 +2022,7 @@ public final class Home extends Activity {
                 refaire.run();
             });
             b.setBackground(Ui.appui(this, i == pris ? Ui.CHOIX : Ui.SURFACE, 20));
-            b.setPadding(0, 0, 0, 0); b.setSelected(i == pris);
+            b.setPadding(0, 0, 0, 0); b.setSelected(i == pris); Perso.radio(b, i == pris);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
             q.leftMargin = i % 4 == 0 ? 0 : Ui.dp(this, 10);
             l.addView(b, q);

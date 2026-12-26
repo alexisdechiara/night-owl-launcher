@@ -11,10 +11,7 @@
     <string name="plus_tard">Más tarde</string>
     <string name="ouvrir_reglage">Abrir el ajuste</string>
     <string name="personnaliser">Personalizar</string>
-    <string name="masquer">Ocultar</string>
     <string name="montrer">Mostrar</string>
-    <string name="activer">Activar</string>
-    <string name="active">Activado</string>
     <string name="arreter">Detener</string>
     <string name="lancer">Iniciar</string>
     <string name="effacer">Borrar</string>
@@ -554,7 +551,7 @@
     <string name="encore_autoriser">Permitir la vigilancia nocturna</string>
     <string name="encore_autoriser_texte">En la lista que se abre, toca «%1$s» y actívalo. Android lo presenta como un acceso amplio. La pantalla de inicio solo lo usa para mostrar la pregunta sobre el vídeo y apagar la pantalla. No pide leer la pantalla.</string>
     <string name="services_connexions">Servicios y conexiones</string>
-    <string name="services_aide">Toca un servicio para abrirlo e iniciar sesión. Android oculta las cuentas de las demás apps: toca «Cuenta» para anotar cómo lo tienes.</string>
+    <string name="services_aide">Toca un servicio para abrirlo e iniciar sesión. Android oculta las cuentas de las demás apps: activa el interruptor para anotar que has iniciado sesión.</string>
     <string name="catalogues">Catálogos de películas</string>
     <string name="catalogues_en_cours">Actualizando</string>
     <string name="catalogues_jamais">Nunca recibidos</string>
@@ -573,7 +570,6 @@
     </plurals>
     <string name="avec_lien">%1$s, %2$d con enlace directo</string>
     <string name="connecte">Con sesión</string>
-    <string name="compte_question">¿Cuenta?</string>
     <string name="services_autres">Otros servicios para instalar</string>
     <string name="services_autres_aide">«Instalar» abre la ficha en tu tienda de apps. Una vez instalada, la app aparece sola en la pantalla de inicio.</string>
     <string name="sans_recommandations">%1$s, sin recomendaciones</string>

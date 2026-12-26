@@ -11,10 +11,7 @@
     <string name="plus_tard">Plus tard</string>
     <string name="ouvrir_reglage">Ouvrir le réglage</string>
     <string name="personnaliser">Personnaliser</string>
-    <string name="masquer">Masquer</string>
     <string name="montrer">Montrer</string>
-    <string name="activer">Activer</string>
-    <string name="active">Activé</string>
     <string name="arreter">Arrêter</string>
     <string name="lancer">Lancer</string>
     <string name="effacer">Effacer</string>
@@ -554,7 +551,7 @@
     <string name="encore_autoriser">Autoriser la veille de nuit</string>
     <string name="encore_autoriser_texte">Dans la liste qui s\'ouvre, touche « %1$s », puis active-la. Android l\'annonce comme un accès large. L\'accueil s\'en sert seulement pour afficher la question par-dessus la vidéo et éteindre l\'écran. Il ne demande pas à lire l\'écran.</string>
     <string name="services_connexions">Services et connexions</string>
-    <string name="services_aide">Touche un service pour l\'ouvrir et t\'y connecter. Android cache les comptes des autres applis : touche « Compte » pour noter où tu en es.</string>
+    <string name="services_aide">Touche un service pour l\'ouvrir et t\'y connecter. Android cache les comptes des autres applis : allume l\'interrupteur pour noter que tu es connecté.</string>
     <string name="catalogues">Catalogues des films</string>
     <string name="catalogues_en_cours">Actualisation en cours</string>
     <string name="catalogues_jamais">Jamais reçus</string>
@@ -573,7 +570,6 @@
     </plurals>
     <string name="avec_lien">%1$s, %2$d avec lien direct</string>
     <string name="connecte">Connecté</string>
-    <string name="compte_question">Compte ?</string>
     <string name="services_autres">Autres services à installer</string>
     <string name="services_autres_aide">« Installer » ouvre la fiche dans ton magasin d\'applis. Une fois installée, l\'appli arrive toute seule sur l\'accueil.</string>
     <string name="sans_recommandations">%1$s, sans recommandations</string>

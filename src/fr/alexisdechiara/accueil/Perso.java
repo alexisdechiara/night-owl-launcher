@@ -303,7 +303,7 @@ final class Perso extends FrameLayout {
             TextView n = Ui.texte(c, Mots.de((int) x[1]), 15, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1);
             n.setSingleLine();
             b.addView(n, Ui.lp(c, Ui.W, Ui.W, 0, 8));
-            choisissable(b, Mots.de(R.string.couleurs, Mots.de((int) x[1])), pris, v -> changer(r.edit().putString("theme", (String) x[0])));
+            choisissable(b, Mots.de(R.string.couleurs, Mots.de((int) x[1])), pris, v -> changer(r.edit().putString("theme", (String) x[0]))); radio(b, pris);
             l.addView(b, new LinearLayout.LayoutParams(0, Ui.W, 1));
         }
         // La dernière ligne garde l'alignement des autres.
@@ -403,6 +403,7 @@ final class Perso extends FrameLayout {
         }
         b.addView(Ui.texte(home, nom, 17, pris ? Ui.ENCRE_CHOIX : Ui.ENCRE, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, pack.isEmpty() ? 0 : 14, 0));
         choisissable(b, Mots.de(R.string.pack_nom, nom), pris, v -> { changer(r.edit().putString("packIcones", pack)); home.iconesChangees(); home.suivrePack(); });
+        radio(b, pris);
         l.addView(b, Ui.lp(home, Ui.M, Ui.W, 0, l.getChildCount() == 0 ? 0 : 8));
     }
 
@@ -413,7 +414,7 @@ final class Perso extends FrameLayout {
         List<String> cles = new ArrayList<>(m.keySet()), noms = new ArrayList<>(m.values());
         aide(p, Mots.de(R.string.rangees_aide));
         Set<String> sans = new HashSet<>(r.getStringSet("rangeesMasquees", Collections.emptySet()));
-        liste(p, cles, noms, "ordreRangees", k -> renommer(k, m.get(k)), sans, Mots.de(R.string.masquer), k -> {
+        liste(p, cles, noms, "ordreRangees", k -> renommer(k, m.get(k)), sans, null, k -> {
             if (!sans.remove(k)) sans.add(k);
             changer(r.edit().putStringSet("rangeesMasquees", sans));
         });
@@ -450,9 +451,9 @@ final class Perso extends FrameLayout {
         Context c = home;
         titre(p, Mots.de(R.string.accueil_vie_privee));
         boolean defaut = home.parDefaut();
-        service(p, null, Mots.de(R.string.accueil_defaut), defaut ? Mots.de(R.string.accueil_defaut_oui) : Mots.de(R.string.accueil_defaut_non), defaut ? Mots.de(R.string.changer) : Mots.de(R.string.definir), false, v -> home.choisirAccueil());
-        service(p, null, Mots.de(R.string.historique), Mots.de(R.string.historique_detail), Mots.de(R.string.effacer), false, v -> home.effacerTout());
-        if (home.aDesDiscretes()) service(p, null, Mots.de(R.string.applis_discretes), Mots.de(R.string.discretes_detail), Mots.de(R.string.ouvrir), false, v -> home.applisDiscretes());
+        service(p, null, Mots.de(R.string.accueil_defaut), defaut ? Mots.de(R.string.accueil_defaut_oui) : Mots.de(R.string.accueil_defaut_non), defaut ? Mots.de(R.string.changer) : Mots.de(R.string.definir), v -> home.choisirAccueil());
+        service(p, null, Mots.de(R.string.historique), Mots.de(R.string.historique_detail), Mots.de(R.string.effacer), v -> home.effacerTout());
+        if (home.aDesDiscretes()) service(p, null, Mots.de(R.string.applis_discretes), Mots.de(R.string.discretes_detail), Mots.de(R.string.ouvrir), v -> home.applisDiscretes());
         aide(p, Mots.de(R.string.sources));
 
         p.addView(Ui.bouton(c, Mots.de(R.string.reinitialiser), Ui.SURFACE, Ui.ENCRE, 52, 18, v ->
@@ -489,7 +490,7 @@ final class Perso extends FrameLayout {
         titre(p, Mots.de(R.string.services_connexions));
         aide(p, Mots.de(R.string.services_aide));
         suivi = Suivi.actif(c);
-        service(p, null, Mots.de(R.string.catalogues), actualise ? Mots.de(R.string.catalogues_en_cours) : k.date() == 0 ? Mots.de(R.string.catalogues_jamais) : Mots.de(R.string.catalogues_recus, Mots.jourEtHeure(k.date())), Mots.de(R.string.actualiser), false, v -> {
+        service(p, null, Mots.de(R.string.catalogues), actualise ? Mots.de(R.string.catalogues_en_cours) : k.date() == 0 ? Mots.de(R.string.catalogues_jamais) : Mots.de(R.string.catalogues_recus, Mots.jourEtHeure(k.date())), Mots.de(R.string.actualiser), v -> {
             if (actualise) return;
             actualise = true; remplir();
             k.forcer(bien -> {
@@ -499,7 +500,10 @@ final class Perso extends FrameLayout {
                 home.rebatir(); remplir();
             });
         });
-        service(p, null, Mots.de(R.string.suivi_lectures), suivi ? Mots.de(R.string.suivi_oui) : Mots.de(R.string.suivi_non), suivi ? Mots.de(R.string.active) : Mots.de(R.string.activer), suivi, v -> home.expliquerSuivi());
+        p.addView(ligneInterrupteur(c, Mots.de(R.string.suivi_lectures), Mots.de(suivi ? R.string.suivi_oui : R.string.suivi_non), suivi, o -> {
+            // Seul Android peut l'accorder ou le retirer : l'interrupteur garde l'état réel jusqu'au retour des réglages.
+            home.expliquerSuivi(); remplir();
+        }), Ui.lp(c, Ui.M, Ui.W, 0, 8));
         List<Plat> absentes = new ArrayList<>(), ici = home.plateformes();
         Set<String> retirees = Plat.retirees(r);
         for (Plat x : home.ordre()) {
@@ -513,15 +517,17 @@ final class Perso extends FrameLayout {
                 : d == 0 ? Mots.nombre(R.plurals.installee_titres, n, n)
                 : Mots.de(R.string.avec_lien, Mots.nombre(R.plurals.installee_titres, n, n), d);
             boolean ok = r.getBoolean("compte." + x.cle, false);
-            service(p, x, home.nom(x), s, ok ? Mots.de(R.string.connecte) : Mots.de(R.string.compte_question), ok, v -> changer(r.edit().putBoolean("compte." + x.cle, !ok)));
+            String nom = home.nom(x);
+            LinearLayout e = service(p, x, nom, ok ? Mots.de(R.string.connecte) + " · " + s : s, null, null);
+            e.addView(interrupteurSeul(c, Mots.de(R.string.compte) + " " + nom, ok, o -> changer(r.edit().putBoolean("compte." + x.cle, o))));
         }
         if (absentes.isEmpty()) return;
         titre(p, Mots.de(R.string.services_autres));
         aide(p, Mots.de(R.string.services_autres_aide));
-        for (Plat x : absentes) service(p, x, x.nom, Mots.de(x.catalogue == null ? R.string.sans_recommandations : R.string.avec_recommandations, idee(x)), Mots.de(R.string.installer), false, v -> home.magasin(x.paquets[0]));
+        for (Plat x : absentes) service(p, x, x.nom, Mots.de(x.catalogue == null ? R.string.sans_recommandations : R.string.avec_recommandations, idee(x)), Mots.de(R.string.installer), v -> home.magasin(x.paquets[0]));
     }
 
-    private void service(LinearLayout p, Plat x, String nom, String etat, String bouton, boolean ok, View.OnClickListener l) {
+    private LinearLayout service(LinearLayout p, Plat x, String nom, String etat, String bouton, View.OnClickListener l) {
         LinearLayout e = Ui.pile(home, false);
         e.setGravity(Gravity.CENTER_VERTICAL);
         if (x != null) {
@@ -534,12 +540,13 @@ final class Perso extends FrameLayout {
         t.addView(Ui.texte(home, etat, 15, Ui.DOUX, 1));
         e.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
         if (bouton != null) {
-            TextView b = Ui.bouton(home, bouton, ok ? Ui.SOLEIL : Ui.SURFACE, ok ? Ui.FOND : Ui.ENCRE, 48, 16, l);
+            TextView b = Ui.bouton(home, bouton, Ui.SURFACE, Ui.ENCRE, 48, 16, l);
             b.setPadding(Ui.dp(home, 16), 0, Ui.dp(home, 16), 0);
-            b.setContentDescription(bouton + " " + nom); b.setSelected(ok);
+            b.setContentDescription(bouton + " " + nom);
             e.addView(b);
         }
         p.addView(e, Ui.lp(home, Ui.M, Ui.W, 0, 16));
+        return e;
     }
 
     private void titre(LinearLayout p, String s) {
@@ -589,6 +596,15 @@ final class Perso extends FrameLayout {
         v.setContentDescription(nom); v.setSelected(pris); v.setClickable(true); v.setFocusable(true); v.setOnClickListener(l);
     }
 
+    /** Un choix parmi plusieurs : TalkBack l'annonce comme un bouton radio, coché ou non. */
+    static void radio(View v, boolean pris) {
+        v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View w, android.view.accessibility.AccessibilityNodeInfo i) {
+                super.onInitializeAccessibilityNodeInfo(w, i); i.setClassName("android.widget.RadioButton"); i.setCheckable(true); i.setChecked(pris); i.setSelected(false);
+            }
+        });
+    }
+
     private final java.util.Map<Integer, android.graphics.Bitmap> vignettes = new java.util.HashMap<>();
 
     /** Une illustration en petit, à la lumière du moment : la moitié droite, où se passe la scène. */
@@ -615,7 +631,7 @@ final class Perso extends FrameLayout {
         }
         b.addView(v, Ui.lp(home, Ui.M, plein ? 130 : large() < 600 ? 72 : 84, 0, 0));
         b.addView(Ui.texte(home, nom, 16, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, 0, 8));
-        choisissable(b, Mots.de(R.string.illustration_nom, nom), pris, x -> choisir.run());
+        choisissable(b, Mots.de(R.string.illustration_nom, nom), pris, x -> choisir.run()); radio(b, pris);
         return b;
     }
 
@@ -777,7 +793,7 @@ final class Perso extends FrameLayout {
             TextView t = Ui.texte(home, noms[i], 15, oui ? Ui.ENCRE_CHOIX : Ui.ENCRE, oui ? 3 : 1);
             t.setGravity(Gravity.CENTER); t.setMaxLines(2);
             b.addView(t, Ui.lp(home, Ui.M, 40, 0, 4));
-            choisissable(b, nom + " " + noms[i], oui, v -> changer(e.pour(x)));
+            choisissable(b, nom + " " + noms[i], oui, v -> changer(e.pour(x))); radio(b, oui);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
             q.leftMargin = i == 0 ? 0 : Ui.dp(home, 8);
             l.addView(b, q);
@@ -822,7 +838,7 @@ final class Perso extends FrameLayout {
         LinearLayout b = Ui.pile(home, true);
         b.addView(new Croquis(home, cle, pris), Ui.lp(home, Ui.M, 116, 0, 0));
         b.addView(Ui.texte(home, nom, 17, pris ? Ui.ENCRE : Ui.DOUX, pris ? 3 : 1), Ui.lp(home, Ui.W, Ui.W, 0, 8));
-        choisissable(b, Mots.de(R.string.disposition_nom, nom), pris, v -> changer(r.edit().putString("dispo", cle)));
+        choisissable(b, Mots.de(R.string.disposition_nom, nom), pris, v -> changer(r.edit().putString("dispo", cle))); radio(b, pris);
         return b;
     }
 
@@ -832,45 +848,102 @@ final class Perso extends FrameLayout {
         bascule(p, nom, r.getBoolean(cle, defaut), o -> changer(r.edit().putBoolean(cle, o)));
     }
 
-    /** Une ligne avec un interrupteur ; toute la ligne se touche. */
+    /** Une ligne avec un interrupteur ; toute la ligne se touche. Il ne bascule pas seul : suite change le réglage et refait la page, ou annule. */
     private void bascule(LinearLayout p, String nom, boolean oui, java.util.function.Consumer<Boolean> suite) { p.addView(ligneInterrupteur(home, nom, oui, suite), Ui.lp(home, Ui.M, Ui.W, 0, 6)); }
 
-    static View ligneInterrupteur(Context home, String nom, boolean oui, java.util.function.Consumer<Boolean> suite) {
+    static View ligneInterrupteur(Context home, String nom, boolean oui, java.util.function.Consumer<Boolean> suite) { return ligneInterrupteur(home, nom, null, oui, suite); }
+
+    /** etat : une ligne d'explication sous le nom, ou null. */
+    static View ligneInterrupteur(Context home, String nom, String etat, boolean oui, java.util.function.Consumer<Boolean> suite) {
         LinearLayout l = Ui.pile(home, false);
         l.setGravity(Gravity.CENTER_VERTICAL);
-        l.setMinimumHeight(Ui.dp(home, 56));
-        TextView t = Ui.texte(home, nom, 18, Ui.ENCRE, 1);
+        l.setMinimumHeight(Ui.dp(home, etat == null ? 56 : 72));
+        LinearLayout t = Ui.pile(home, true);
         t.setPadding(0, 0, Ui.dp(home, 16), 0);
+        t.addView(Ui.texte(home, nom, 18, Ui.ENCRE, 1));
+        if (etat != null) t.addView(Ui.texte(home, etat, 15, Ui.DOUX, 1), Ui.lp(home, Ui.W, Ui.W, 0, 3));
         l.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
-        l.addView(new Interrupteur(home, oui), Ui.lp(home, 52, 32, 0, 0));
-        l.setClickable(true); l.setFocusable(true); l.setContentDescription(nom);
         l.setBackground(Ui.appui(home, Ui.CARTE, 12));
-        l.setOnClickListener(v -> suite.accept(!oui));
+        return basculable(l, new Interrupteur(home, nom, oui), 52, etat == null ? nom : nom + ", " + etat, suite);
+    }
+
+    /** L'interrupteur seul, pour une ligne qui fait déjà autre chose quand on la touche. Le trait sépare les deux zones. */
+    static View interrupteurSeul(Context home, String nom, boolean oui, java.util.function.Consumer<Boolean> suite) {
+        LinearLayout l = Ui.pile(home, false);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setMinimumHeight(Ui.dp(home, 48));
+        View trait = new View(home);
+        trait.setBackgroundColor(Ui.DOUX & 0xFFFFFF | 0x40000000);
+        l.addView(trait, Ui.lp(home, 1, 32, 0, 0));
+        return basculable(l, new Interrupteur(home, nom, oui), 68, nom, suite);
+    }
+
+    private static View basculable(LinearLayout l, Interrupteur i, float large, String lu, java.util.function.Consumer<Boolean> suite) {
+        // Le dessin garde 52 dp ; le reste de la largeur éloigne l'interrupteur du trait.
+        l.addView(i, Ui.lp(l.getContext(), 52, 32, large - 52, 0));
+        l.setClickable(true); l.setFocusable(true); l.setContentDescription(lu);
+        l.setOnClickListener(v -> { i.toucher(); suite.accept(!i.oui); });
         l.setAccessibilityDelegate(new View.AccessibilityDelegate() {
-            @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo i) {
-                super.onInitializeAccessibilityNodeInfo(v, i); i.setClassName("android.widget.Switch"); i.setCheckable(true); i.setChecked(oui);
+            @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo n) {
+                super.onInitializeAccessibilityNodeInfo(v, n); n.setClassName("android.widget.Switch"); n.setCheckable(true); n.setChecked(i.oui);
             }
         });
         return l;
     }
 
-    /** L'interrupteur de Material 3, aux couleurs du thème. */
+    /** L'interrupteur de Material 3, aux couleurs du thème. Le pouce glisse, et grossit sous le doigt. */
     private static final class Interrupteur extends View {
+        /** Un réglage refait la page : le nouvel interrupteur part de la position de celui qu'on vient de toucher. */
+        private static String touche;
+        private static long quand;
+        private static boolean versOui;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.animation.ArgbEvaluator teinte = new android.animation.ArgbEvaluator();
+        private final String nom;
         private final boolean oui;
-        Interrupteur(Context c, boolean oui) { super(c); this.oui = oui; }
+        private boolean appuye;
+        /** De 0, éteint, à 1, allumé. */
+        private float place;
+
+        Interrupteur(Context c, String nom, boolean oui) {
+            super(c);
+            this.nom = nom; this.oui = oui; place = oui ? 1 : 0;
+            setDuplicateParentStateEnabled(true);
+            if (nom.equals(touche) && android.os.SystemClock.uptimeMillis() - quand < 300) { touche = null; if (oui == versOui) { place = oui ? 0 : 1; glisser(); } }
+        }
+
+        void toucher() { touche = nom; versOui = !oui; quand = android.os.SystemClock.uptimeMillis(); }
+
+        private void glisser() {
+            android.animation.ValueAnimator a = android.animation.ValueAnimator.ofFloat(place, oui ? 1 : 0);
+            a.setDuration(200); a.setInterpolator(new android.view.animation.PathInterpolator(.2f, 0, 0, 1));
+            a.addUpdateListener(x -> { place = (float) x.getAnimatedValue(); invalidate(); });
+            a.start();
+        }
+
+        @Override protected void drawableStateChanged() {
+            super.drawableStateChanged();
+            boolean a = false;
+            for (int e : getDrawableState()) a |= e == android.R.attr.state_pressed;
+            if (a != appuye) { appuye = a; invalidate(); }
+        }
+
+        private int entre(int non, int oui) { return (int) teinte.evaluate(place, non, oui); }
 
         @Override protected void onDraw(Canvas k) {
             float l = getWidth(), h = getHeight(), u = h / 32f;
-            p.setStyle(Paint.Style.FILL); p.setColor(oui ? Ui.SOLEIL : Ui.SURFACE);
+            p.setStyle(Paint.Style.FILL); p.setColor(entre(Ui.SURFACE, Ui.SOLEIL));
             k.drawRoundRect(0, 0, l, h, h / 2, h / 2, p);
-            if (!oui) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * u); p.setColor(Ui.DOUX); k.drawRoundRect(u, u, l - u, h - u, h / 2 - u, h / 2 - u, p); p.setStyle(Paint.Style.FILL); }
-            p.setColor(oui ? Ui.FOND : Ui.DOUX);
-            float x = oui ? l - h / 2 : h / 2;
-            k.drawCircle(x, h / 2, (oui ? 12 : 8) * u, p);
-            if (!oui) return;
-            p.setColor(Ui.SOLEIL); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * u); p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * u); p.setColor(entre(Ui.DOUX, Ui.SOLEIL));
+            k.drawRoundRect(u, u, l - u, h - u, h / 2 - u, h / 2 - u, p);
+            p.setStyle(Paint.Style.FILL); p.setColor(entre(Ui.DOUX, Ui.FOND));
+            float x = h / 2 + (l - h) * place;
+            k.drawCircle(x, h / 2, (appuye ? 14 : 8 + 4 * place) * u, p);
+            if (place < .5f) return;
+            p.setColor(Ui.SOLEIL); p.setAlpha((int) (255 * (place * 2 - 1)));
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * u); p.setStrokeCap(Paint.Cap.ROUND);
             k.drawLine(x - 4.5f * u, h / 2 + .3f * u, x - 1.5f * u, h / 2 + 3.3f * u, p); k.drawLine(x - 1.5f * u, h / 2 + 3.3f * u, x + 4.8f * u, h / 2 - 3.2f * u, p);
+            p.setAlpha(255);
         }
     }
 
@@ -901,7 +974,7 @@ final class Perso extends FrameLayout {
         home.runOnUiThread(() -> android.widget.Toast.makeText(home, m, android.widget.Toast.LENGTH_LONG).show());
     }
 
-    /** Ordre et visibilité : on attrape la poignée pour déplacer ; TalkBack garde « Monter » et « Descendre ». */
+    /** Ordre et visibilité : on attrape la poignée pour déplacer ; TalkBack garde « Monter » et « Descendre ». verbe nomme le bouton de droite ; null y met un interrupteur. */
     private void liste(LinearLayout p, List<String> cles, List<String> noms, String ordre, java.util.function.Consumer<String> toucher, Set<String> sans, String verbe, java.util.function.Consumer<String> basculer) {
         LinearLayout b = Ui.pile(home, true);
         for (int i = 0; i < cles.size(); i++) {
@@ -918,9 +991,12 @@ final class Perso extends FrameLayout {
             l.setOnLongClickListener(v -> attraper(l, b, ordre));
             l.addView(poignee(nom, l, b, cles, x, ordre), 0, Ui.lp(home, 48, 48, 0, 0));
             ((LinearLayout.LayoutParams) t.getLayoutParams()).leftMargin = Ui.dp(home, 8);
-            TextView o = Ui.bouton(home, cache ? Mots.de(R.string.montrer) : verbe, cache ? Ui.SOLEIL : Ui.SURFACE, cache ? Ui.FOND : Ui.ENCRE, 48, 16, v -> basculer.accept(cle));
-            o.setPadding(0, 0, 0, 0); o.setContentDescription((cache ? Mots.de(R.string.montrer) : verbe) + " " + nom);
-            l.addView(o, Ui.lp(home, 100, Ui.W, 10, 0));
+            if (verbe == null) l.addView(interrupteurSeul(home, nom, !cache, o -> basculer.accept(cle)), Ui.lp(home, Ui.W, Ui.W, 10, 0));
+            else {
+                TextView o = Ui.bouton(home, verbe, Ui.SURFACE, Ui.ENCRE, 48, 16, v -> basculer.accept(cle));
+                o.setPadding(0, 0, 0, 0); o.setContentDescription(verbe + " " + nom);
+                l.addView(o, Ui.lp(home, 100, Ui.W, 10, 0));
+            }
             b.addView(l, Ui.lp(home, Ui.M, Ui.W, 0, i == 0 ? 0 : 8));
         }
         p.addView(b, Ui.lp(home, Ui.M, Ui.W, 0, 16));
