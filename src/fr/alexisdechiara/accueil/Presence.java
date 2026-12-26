@@ -133,7 +133,12 @@ final class Presence {
         if (!p.suivi) return new Affichage.Brute(paquet, p.cle, nom, a, b, "");
         Titre x = s.trouver(p, a, b);
         if (prive.exclu(x.id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
-        return new Affichage.Brute(paquet, p.cle, nom, x.titre(), Suivi.parEpisode(x, b) ? a : b, affiche(x.id));
+        String id = x.id;
+        SharedPreferences r = prive.reglages();
+        // Le nom n'est cherché en ligne que si son affiche doit partir sur Discord.
+        if (affiche(id).isEmpty() && r.getBoolean("discordTitre", true) && Affichage.image(r) == Affichage.AFFICHE) id = Affiches.identifiant(x.titre(), Suivi::maintenant);
+        if (prive.exclu(id)) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
+        return new Affichage.Brute(paquet, p.cle, nom, x.titre(), Suivi.parEpisode(x, b) ? a : b, affiche(id));
     }
 
     static String affiche(String id) { return id.matches("tt\\d+") ? "https://images.metahub.space/poster/medium/" + id + "/img" : ""; }

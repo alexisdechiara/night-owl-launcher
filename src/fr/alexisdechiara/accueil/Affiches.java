@@ -1,0 +1,73 @@
+package fr.alexisdechiara.accueil;
+
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.util.LruCache;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** L'affiche d'un titre absent des tendances, cherchée par son nom pour Discord. Rien n'est écrit sur le disque : ce serait un historique en clair. */
+final class Affiches {
+    private static final long RESSAI = 10 * 60_000L;
+    private static final ExecutorService FIL = Executors.newSingleThreadExecutor();
+    /** L'identifiant IMDb de chaque nom, vide si la recherche n'a rien donné. Sur le fil principal seulement. */
+    private static final LruCache<String, String> CONNUS = new LruCache<>(60);
+    private static final LruCache<String, Long> ESSAIS = new LruCache<>(60);
+
+    /** L'identifiant IMDb s'il est connu, sinon vide : la recherche part et suite est appelée si elle aboutit. */
+    static String identifiant(String nom, Runnable suite) {
+        String connu = CONNUS.get(nom);
+        if (connu != null) return connu;
+        Long essai = ESSAIS.get(nom);
+        long t = System.currentTimeMillis();
+        if (nom.length() < 2 || essai != null && t - essai < RESSAI) return "";
+        ESSAIS.put(nom, t);
+        FIL.execute(() -> {
+            try {
+                String id = wikidata(nom);
+                if (!existe(id)) id = cinemeta(nom);
+                String x = existe(id) ? id : "";
+                new Handler(Looper.getMainLooper()).post(() -> { CONNUS.put(nom, x); if (!x.isEmpty()) suite.run(); });
+            } catch (Exception e) { Log.w("Accueil", "affiche : " + e.getClass().getSimpleName()); /* sans le titre, pour ne pas l'écrire dans le journal */ }
+        });
+        return "";
+    }
+
+    /** Le nom exact, en français ou en anglais. Entre homonymes, le plus connu : celui qui a le plus de pages Wikipédia. */
+    private static String wikidata(String nom) throws Exception {
+        String s = nom.replace("\\", "\\\\").replace("\"", "\\\"").replaceAll("[\\r\\n]+", " ");
+        String q = "SELECT ?imdb ?n WHERE { VALUES ?t { \"" + s + "\"@fr \"" + s + "\"@en } ?i rdfs:label ?t ; wdt:P345 ?imdb ; wikibase:sitelinks ?n ."
+            + " FILTER(STRSTARTS(?imdb, \"tt\")) } ORDER BY DESC(?n) LIMIT 1";
+        JSONArray b;
+        try { b = new JSONObject(Catalogue.lire("https://query.wikidata.org/sparql", "query=" + URLEncoder.encode(q, "UTF-8"))).getJSONObject("results").getJSONArray("bindings"); }
+        catch (java.io.IOException e) { return ""; } // Cinemeta peut encore répondre
+        return b.length() == 0 ? "" : b.getJSONObject(0).getJSONObject("imdb").getString("value");
+    }
+
+    private static String cinemeta(String nom) throws Exception {
+        for (String type : new String[] {"series", "movie"}) {
+            JSONArray l = new JSONObject(Catalogue.lire("https://v3-cinemeta.strem.io/catalog/" + type + "/top/search=" + URLEncoder.encode(nom, "UTF-8").replace("+", "%20") + ".json", null)).optJSONArray("metas");
+            for (int i = 0; l != null && i < l.length(); i++) if (meme(nom, l.getJSONObject(i).optString("name"))) return l.getJSONObject(i).optString("id");
+        }
+        return "";
+    }
+
+    static boolean meme(String a, String b) { return normal(a).equals(normal(b)) && !normal(a).isEmpty(); }
+    private static String normal(String s) { return s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
+
+    /** Discord montre une image cassée si l'adresse ne mène à rien : mieux vaut alors le logo. */
+    private static boolean existe(String id) throws Exception {
+        String a = Presence.affiche(id);
+        if (a.isEmpty()) return false;
+        HttpURLConnection h = (HttpURLConnection) new URL(a).openConnection();
+        try { h.setRequestMethod("HEAD"); h.setConnectTimeout(12000); h.setReadTimeout(12000); return h.getResponseCode() == 200; }
+        finally { h.disconnect(); }
+    }
+}

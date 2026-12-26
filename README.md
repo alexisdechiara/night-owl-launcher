@@ -26,7 +26,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 
 **Le montrer sur Discord**
 
-- Discord Rich Presence, éteint au départ : tes amis voient l'appli que tu utilises et l'appareil (« Twitch via Xtra sur tablette », par exemple), son logo, un badge de tablette ou de smartphone et, si tu veux, le titre et la progression. L'accès rapide prend le logo de l'appli montrée, sinon celui de Discord, et ouvre les réglages.
+- Discord Rich Presence, éteint au départ : tes amis voient l'appli que tu utilises et l'appareil (« Twitch via Xtra sur tablette », par exemple), un badge de tablette ou de smartphone et, si tu veux, le titre, son affiche et la progression. Sans affiche, le logo de la plateforme prend sa place. L'accès rapide prend le logo de l'appli montrée, sinon celui de Discord, et ouvre les réglages.
 - L'affichage se personnalise avec un aperçu : la plateforme ou la vidéo en titre, le texte de chaque ligne, le logo ou l'affiche, le badge et le temps.
 - Tu choisis les applis à montrer. Les applis discrètes, les titres exclus et le mode privé ne sont jamais montrés.
 
@@ -123,8 +123,8 @@ Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 | Serveur | Ce qui est envoyé | Quand |
 |---|---|---|
 | OmniCatalogs et Streaming Catalogs (`*.baby-beamup.club`) | La plateforme demandée. Le second sert de secours | À l'ouverture de l'accueil, au plus toutes les 12 heures, ou à la demande |
-| Wikidata (`query.wikidata.org`) | Les identifiants IMDb des titres reçus | Quand de nouveaux titres arrivent, puis chaque semaine pour ceux qui restent incomplets |
-| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand | Quand il manque l'année et la durée |
+| Wikidata (`query.wikidata.org`) | Les identifiants IMDb des titres reçus. Pour Discord, le nom du titre en cours s'il n'est pas dans les tendances | Quand de nouveaux titres arrivent, puis chaque semaine pour ceux qui restent incomplets. Pour Discord, une fois par titre, si l'affiche est montrée |
+| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Pour Discord, le nom du titre en cours si Wikidata ne le connaît pas | Quand il manque l'année et la durée. Pour Discord, une fois par titre |
 | Metahub (`images.metahub.space`) | L'identifiant des titres dont l'image s'affiche | À l'affichage, puis l'image est gardée |
 | Twitch (`static-cdn.jtvnw.net`) | Le nom des chaînes que tu as ajoutées | Toutes les deux minutes, accueil affiché. Jamais en mode privé |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Les coordonnées de la ville choisie, ou le nom que tu cherches | Horloge de jour, toutes les 30 minutes. La météo peut être éteinte |

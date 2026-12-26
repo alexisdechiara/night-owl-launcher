@@ -1555,7 +1555,8 @@ public final class Home extends Activity {
             c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 10 : 0));
         }
         int image = Affichage.image(reglages);
-        rangeeDiscord(c, "Grande image", new String[] {"Logo", "Affiche"}, image, i -> reglages.edit().putInt("discordImage", i));
+        rangeeDiscord(c, "Grande image", new String[] {"Affiche", "Logo"}, image, i -> reglages.edit().putInt("discordImage", i));
+        if (image == Affichage.AFFICHE) texteDiscord(c, "Sans affiche connue, comme sur Twitch ou YouTube, le logo prend sa place. Pour la trouver, le titre est cherché chez Wikidata et Cinemeta.");
         if (image == Affichage.AFFICHE) rangeeDiscord(c, "Badge", new String[] {"Appareil", "Logo", "Aucun"}, Affichage.badge(reglages), i -> reglages.edit().putInt("discordBadge", i));
         else rangeeDiscord(c, "Badge", new String[] {"Appareil", "Aucun"}, Affichage.badge(reglages) == Affichage.AUCUN ? 1 : 0, i -> reglages.edit().putInt("discordBadge", i == 0 ? Affichage.APPAREIL : Affichage.AUCUN));
         rangeeDiscord(c, "Temps", new String[] {"Progression", "Écoulé", "Aucun"}, Affichage.temps(reglages), i -> reglages.edit().putInt("discordTemps", i));

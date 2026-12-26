@@ -8,7 +8,7 @@ final class Affichage {
     static final String[] CLES = {"discordNom", "discordDetails", "discordEtat"};
     /** Les modèles tout prêts : la plateforme en titre, ou la vidéo en titre. */
     static final String[][] STYLES = {{"{appli} {appareil}", "{titre}", "{info}"}, {"{titre} {appareil}", "{info}", "{appli}"}};
-    static final int LOGO = 0, AFFICHE = 1;
+    static final int AFFICHE = 0, LOGO = 1;
     static final int APPAREIL = 0, PLATEFORME = 1, AUCUN = 2;
     static final int BARRE = 0, ECOULE = 1, SANS = 2;
 
@@ -29,7 +29,7 @@ final class Affichage {
 
     static String modele(SharedPreferences r, int ligne) { return r.getString(CLES[ligne], STYLES[0][ligne]); }
 
-    static int image(SharedPreferences r) { return r.getInt("discordImage", LOGO); }
+    static int image(SharedPreferences r) { return r.getInt("discordImage", AFFICHE); }
 
     /** Le logo en badge n'a de sens qu'à côté de l'affiche. */
     static int badge(SharedPreferences r) {
