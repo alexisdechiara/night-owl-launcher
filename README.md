@@ -49,7 +49,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - Une horloge à toucher depuis l'accueil, aussi disponible comme écran de veille. Elle devient très sombre la nuit.
 - Un mode détente avec huit sons d'ambiance (pluie, vagues, vent, feu de bois, bruits brun, rose et blanc, ventilateur), un arrêt automatique et un filtre qui retire une fréquence choisie, pour les acouphènes. Ce n'est pas un traitement. Les sons sont calculés sur la tablette, sans fichier audio ni connexion.
 - Crunchyroll et Prime Video ne transmettent pas le nom de la série : si tu l'autorises, l'accueil le lit dans leur lecteur vidéo.
-- Netflix ne dit pas quelle série passe. L'accueil la reconnaît à son image, une fois son nom connu.
+- Netflix ne dit pas quelle série passe. Avec la même autorisation, l'accueil lit son nom sur la fiche ou le bouton de lecture, puis la reconnaît à son image. Sans elle, tu peux écrire le nom une fois.
 - L'œil en haut à droite ouvre les réglages des titres à reprendre, en bêta. Il est coloré quand les titres sont notés, barré en mode privé : l'historique est alors caché et rien n'est noté.
 
 **Personnaliser**
@@ -117,7 +117,7 @@ Ce module est facultatif. Il utilise le Social SDK de Discord, qui est propriét
 | Modifier les réglages protégés | Basculer l'éclairage nocturne d'un toucher | Non, seulement par `adb`. Sans elle, le bouton ouvre le réglage d'Android |
 | Accès aux notifications | Connaître le titre en cours de lecture, pour « Reprendre » et pour Discord. Android n'offre pas d'accès plus réduit. L'appli ne lit pas les notifications | Non, éteint au départ |
 | Accessibilité | Afficher « Tu regardes encore ? » par-dessus la vidéo et éteindre l'écran. Ce service ne reçoit pas le contenu de l'écran | Non, éteint au départ |
-| Accessibilité, second service (bêta) | Lire le nom de la série et l'épisode dans le lecteur vidéo de Crunchyroll et de Prime Video, qui ne les transmettent pas. Aucune autre appli n'est lue, et rien ne l'est en mode privé | Non, éteint au départ |
+| Accessibilité, second service (bêta) | Lire le nom de la série et l'épisode dans Netflix (accueil et fiches) et dans le lecteur vidéo de Crunchyroll et de Prime Video, qui ne les transmettent pas. Aucune autre appli n'est lue, et rien ne l'est en mode privé | Non, éteint au départ |
 
 Les trois dernières se donnent à la main dans les réglages d'Android. Si Android les bloque parce que l'appli vient d'un APK, ouvre les infos de l'appli, puis le menu en haut à droite, et choisis « Autoriser les paramètres restreints ».
 
@@ -131,7 +131,7 @@ Elle contacte directement ces serveurs, qui voient donc ton adresse IP :
 |---|---|---|
 | OmniCatalogs et Streaming Catalogs (`*.baby-beamup.club`) | La plateforme demandée. Le second sert de secours | À l'ouverture de l'accueil, au plus toutes les 12 heures, ou à la demande |
 | Wikidata (`query.wikidata.org`) | Les identifiants IMDb des titres reçus. Le nom des titres de « Reprendre » et de « Ma liste » absents des tendances, et du titre en cours pour Discord | Quand de nouveaux titres arrivent, puis chaque semaine pour ceux qui restent incomplets. Une fois par titre et par démarrage pour trouver son image |
-| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Le nom de ces mêmes titres si Wikidata ne les connaît pas. Le nom que tu écris pour nommer une série Netflix, puis son identifiant pour corriger le numéro de l'épisode | Quand il manque l'année et la durée. Une fois par titre et par démarrage pour son image et ses saisons |
+| Cinemeta (`v3-cinemeta.strem.io`) | L'identifiant du titre affiché en grand. Le nom de ces mêmes titres si Wikidata ne les connaît pas. Le nom d'une série Netflix, lu à l'écran ou écrit par toi, puis son identifiant pour corriger le numéro de l'épisode | Quand il manque l'année et la durée. Une fois par titre et par démarrage pour son image et ses saisons |
 | Metahub (`images.metahub.space`) | L'identifiant des titres dont l'image s'affiche | À l'affichage, puis l'image est gardée, sauf celle d'un titre cherché par son nom |
 | Twitch (`static-cdn.jtvnw.net`) | Le nom des chaînes que tu as ajoutées | Toutes les deux minutes, accueil affiché. Jamais en mode privé |
 | Open-Meteo (`api.open-meteo.com`, `geocoding-api.open-meteo.com`) | Les coordonnées de la ville choisie, ou le nom que tu cherches | Horloge de jour, toutes les 30 minutes. La météo peut être éteinte |
