@@ -53,6 +53,7 @@ It was designed for a Pixel C running LineageOS 22.2 (Android 15). This is a per
 - Crunchyroll and Prime Video do not share the name of the series: if you allow it, the home screen reads it in their video player.
 - Netflix does not say which series is playing. With the same permission, the home screen reads its name on the details page or the play button, then recognizes the series by its image. Without it, you can type the name once.
 - The eye at the top right opens the watch history settings, in beta. It is coloured when titles are recorded and crossed out in private mode: the history is then hidden and nothing is recorded.
+- The same panel shows the history: where you stopped, and a name, an image and an episode you can correct. Corrections are remembered when the title comes back.
 
 **Customizing**
 

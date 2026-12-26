@@ -39,6 +39,12 @@ final class Prive {
     private final Set<String> jamais = new HashSet<>();
     /** « plateforme:empreinte de l'image » vers la série que tu as nommée (voir Series). */
     private final Map<String, Titre> series = new LinkedHashMap<>();
+    /** Tes corrections de nom ou d'image : « plateforme:identifiant » ou « plateforme=nom » détecté, vers le bon titre. */
+    private final Map<String, Titre> corriges = new LinkedHashMap<>();
+    /** Tes corrections d'épisode : « titre|épisode transmis » vers le bon épisode, et « titre#saison » vers « saison,décalage » pour les suivants. */
+    private final Map<String, String> numeros = new LinkedHashMap<>();
+    private static final int HISTORIQUE = 60, CORRECTIONS = 400;
+    private long ecrit;
     long dernierLancement;
 
     static synchronized Prive de(Context c) {
@@ -80,6 +86,9 @@ final class Prive {
         for (int i = 0; i < j.length(); i++) jamais.add(j.getString(i));
         JSONObject s = o.optJSONObject("series");
         if (s != null) for (Iterator<String> i = s.keys(); i.hasNext();) { String k = i.next(); series.putIfAbsent(k, Titre.de(s.getJSONObject(k))); }
+        JSONObject c = o.optJSONObject("corriges"), e = o.optJSONObject("numeros");
+        if (c != null) for (Iterator<String> i = c.keys(); i.hasNext();) { String k = i.next(); corriges.putIfAbsent(k, Titre.de(c.getJSONObject(k))); }
+        if (e != null) for (Iterator<String> i = e.keys(); i.hasNext();) { String k = i.next(); numeros.putIfAbsent(k, e.getString(k)); }
         dernierLancement = Math.max(dernierLancement, o.optLong("dernier"));
     }
 
@@ -94,11 +103,14 @@ final class Prive {
             for (String x : jamais) j.put(x);
             JSONObject n = new JSONObject();
             for (Map.Entry<String, Titre> e : series.entrySet()) n.put(e.getKey(), e.getValue().json());
-            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("series", n).put("dernier", dernierLancement)
+            JSONObject c = new JSONObject();
+            for (Map.Entry<String, Titre> e : corriges.entrySet()) c.put(e.getKey(), e.getValue().json());
+            byte[] d = chiffrer(new JSONObject().put("vus", a).put("liste", b).put("jamais", j).put("series", n).put("corriges", c).put("numeros", new JSONObject(numeros)).put("dernier", dernierLancement)
                 .toString().getBytes(StandardCharsets.UTF_8));
             s = fichier.startWrite();
             s.write(d);
             fichier.finishWrite(s);
+            ecrit = System.currentTimeMillis();
             List<String> ids = new ArrayList<>();
             for (Titre t : vus) ids.add(t.id);
             for (Titre t : liste) ids.add(t.id);
@@ -144,20 +156,109 @@ final class Prive {
     }
 
     /** Note un titre ouvert. Sans effet en mode privé, hors des plateformes suivies, ou si le titre est exclu. */
-    synchronized void noter(Titre t, String episode) {
+    synchronized void noter(Titre t, String episode) { noter(t, episode, "", 0, 0); }
+
+    /** brut est l'épisode tel qu'il a été transmis, episode ce qu'il faut montrer. */
+    synchronized void noter(Titre t, String episode, String brut, long position, long duree) {
         Plat p = Plat.de(t.plat);
         if (mode() || p == null || !p.suivi || jamais.contains(t.id)) return;
         Titre n = Titre.de(t.json());
         int i = place(vus, t.id);
-        if (i >= 0) n.episode = vus.remove(i).episode;
+        n.brut = brut; n.position = position; n.duree = duree;
+        if (i >= 0) {
+            Titre a = vus.remove(i);
+            n.episode = a.episode;
+            // Ouvert depuis l'accueil : on ne sait encore rien de plus que la dernière fois.
+            if (episode == null || episode.isEmpty()) { n.brut = a.brut; if (duree == 0) { n.position = a.position; n.duree = a.duree; } }
+        }
         if (episode != null && !episode.isEmpty()) n.episode = episode;
         n.vu = System.currentTimeMillis();
         // Avant, l'épisode Netflix était pris pour le nom de la série.
         vus.removeIf(x -> x.plat.equals(n.plat) && x.id.startsWith("local:") && Series.episode(x.nom) && x.nom.equals(episode));
         vus.add(0, n);
-        while (vus.size() > 20) vus.remove(vus.size() - 1);
+        while (vus.size() > HISTORIQUE) vus.remove(vus.size() - 1);
         dernierLancement = n.vu;
         ecrire();
+    }
+
+    /** Où en est la lecture. Écrit au plus une fois par minute. */
+    synchronized void avancer(Titre t, long position, long duree) {
+        int i = mode() ? -1 : place(vus, t.id);
+        if (i < 0 || position <= 0) return;
+        vus.get(i).position = position; vus.get(i).duree = duree; vus.get(i).vu = System.currentTimeMillis();
+        if (System.currentTimeMillis() - ecrit > 55_000) ecrire();
+    }
+
+    // ---- Tes corrections, qui passent avant ce que l'accueil détecte
+
+    private static String parNom(String plat, String nom) { return plat + "=" + Affiches.normal(nom); }
+
+    /** Le titre détecté, remplacé par ta correction s'il y en a une. */
+    synchronized Titre corrige(Titre t) {
+        Titre c = corriges.get(t.plat + ":" + t.id);
+        if (c == null && !Series.inconnue(t)) c = corriges.get(parNom(t.plat, t.nom));
+        return c == null ? t : Titre.de(c.json());
+    }
+
+    /** L'épisode à montrer : ta correction, sinon auto. */
+    synchronized String numero(Titre t, String brut, String auto) {
+        String k = t.plat + ":" + t.id, s = numeros.get(k + "|" + brut);
+        if (s != null) return s;
+        Series.Episode e = Series.Episode.de(brut);
+        s = e.numero == 0 ? null : numeros.get(k + "#" + e.saison);
+        if (s == null) return auto;
+        String[] r = s.split(",");
+        int n = e.numero + Integer.parseInt(r[1]);
+        return n < 1 ? auto : new Series.Episode(Integer.parseInt(r[0]), n, e.titre).toString();
+    }
+
+    /** Retient cet épisode. Si le numéro change, les suivants de la même saison sont décalés d'autant. */
+    synchronized void corrigerEpisode(Titre t, Series.Episode bon) {
+        int i = place(vus, t.id);
+        if (i < 0) return;
+        Titre x = vus.get(i);
+        String k = x.plat + ":" + x.id, brut = x.brut.isEmpty() ? x.episode : x.brut;
+        Series.Episode avant = Series.Episode.de(brut), vu = Series.Episode.de(x.episode);
+        if (!brut.isEmpty()) numeros.put(k + "|" + brut, bon.toString());
+        if (avant.numero > 0 && bon.numero > 0 && !bon.memeNumero(vu)) numeros.put(k + "#" + avant.saison, bon.saison + "," + (bon.numero - avant.numero));
+        while (numeros.size() > CORRECTIONS) numeros.remove(numeros.keySet().iterator().next());
+        x.episode = bon.toString();
+        ecrire();
+    }
+
+    synchronized boolean corrigee(Titre t) {
+        for (Titre c : corriges.values()) if (c.id.equals(t.id) && c.plat.equals(t.plat)) return true;
+        for (String k : numeros.keySet()) if (deTitre(k, t)) return true;
+        return false;
+    }
+
+    private static boolean deTitre(String cle, Titre t) { String k = t.plat + ":" + t.id; return cle.startsWith(k + "|") || cle.startsWith(k + "#"); }
+
+    synchronized void oublierCorrections(Titre t) {
+        corriges.values().removeIf(c -> c.id.equals(t.id) && c.plat.equals(t.plat));
+        series.values().removeIf(c -> c.id.equals(t.id) && c.plat.equals(t.plat));
+        numeros.keySet().removeIf(k -> deTitre(k, t));
+        ecrire();
+    }
+
+    /** Vide l'historique. « Ma liste », les titres exclus et tes corrections restent. */
+    synchronized void viderHistorique() { vus.clear(); ecrire(); }
+
+    /** Une correction faite à la main : elle vaut aussi quand la même chose sera détectée de nouveau. */
+    synchronized void corriger(Titre ancien, Titre nom) {
+        for (Map.Entry<String, Titre> e : corriges.entrySet()) if (e.getValue().id.equals(ancien.id) && e.getValue().plat.equals(ancien.plat)) e.setValue(nom);
+        corriges.put(ancien.plat + ":" + ancien.id, nom);
+        if (!Series.inconnue(ancien)) corriges.put(parNom(ancien.plat, ancien.nom), nom);
+        // Revenir au nom d'origine n'est plus une correction.
+        corriges.entrySet().removeIf(e -> e.getKey().equals(nom.plat + ":" + nom.id) && e.getValue().nom.equals(ancien.nom));
+        while (corriges.size() > CORRECTIONS) corriges.remove(corriges.keySet().iterator().next());
+        Map<String, String> suivis = new LinkedHashMap<>();
+        for (Iterator<Map.Entry<String, String>> i = numeros.entrySet().iterator(); i.hasNext();) {
+            Map.Entry<String, String> e = i.next();
+            if (deTitre(e.getKey(), ancien)) { suivis.put(nom.plat + ":" + nom.id + e.getKey().substring((ancien.plat + ":" + ancien.id).length()), e.getValue()); i.remove(); }
+        }
+        numeros.putAll(suivis);
+        nommer(ancien, nom);
     }
 
     /** Retire de « Reprendre » une entrée remplacée par une autre. */
@@ -177,11 +278,6 @@ final class Prive {
         return Series.nouvelle(p, empreinte);
     }
 
-    synchronized boolean nommee(Titre t) {
-        for (Titre s : series.values()) if (s.id.equals(t.id) && s.plat.equals(t.plat)) return true;
-        return false;
-    }
-
     /** Donne son nom à une série, ou le corrige. Ce qui était noté sous l'ancien nom suit. */
     synchronized void nommer(Titre ancien, Titre nom) {
         if (Series.inconnue(ancien)) series.put(ancien.plat + ":" + Series.empreinteDe(ancien.id), nom);
@@ -190,7 +286,7 @@ final class Prive {
             int i = place(l, ancien.id);
             if (i < 0) continue;
             Titre n = Titre.de(nom.json());
-            n.episode = l.get(i).episode; n.vu = l.get(i).vu;
+            n.episode = l.get(i).episode; n.vu = l.get(i).vu; n.brut = l.get(i).brut; n.position = l.get(i).position; n.duree = l.get(i).duree;
             l.set(i, n);
             for (int k = l.size() - 1; k >= 0; k--) if (k != i && l.get(k).id.equals(n.id)) { l.remove(k); if (k < i) i--; }
         }
@@ -215,7 +311,7 @@ final class Prive {
     }
 
     synchronized void toutEffacer() {
-        vus.clear(); liste.clear(); jamais.clear(); series.clear(); Series.menage(dossier(), new ArrayList<>()); dernierLancement = 0; illisible = false;
+        vus.clear(); liste.clear(); jamais.clear(); series.clear(); corriges.clear(); numeros.clear(); Series.menage(dossier(), new ArrayList<>()); dernierLancement = 0; illisible = false;
         fichier.delete();
         new File(fichier.getBaseFile().getPath() + ".perdu").delete();
     }

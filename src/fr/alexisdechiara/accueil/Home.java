@@ -490,7 +490,7 @@ public final class Home extends Activity {
             Plat p = Plat.de(c);
             if (p == null && cache) continue;
             if (c.equals("chaines")) { if (twitch()) { noms.add(e.getValue()); cles.add(c); l.add(chaines()); } continue; }
-            List<Titre> t = p != null ? catalogue.de(p) : c.equals("reprendre") ? visibles(prive.vus) : c.equals("liste") ? visibles(prive.liste) : pourToi();
+            List<Titre> t = p != null ? catalogue.de(p) : c.equals("reprendre") ? reprendre() : c.equals("liste") ? visibles(prive.liste) : pourToi();
             if (!t.isEmpty()) { noms.add(e.getValue()); cles.add(c); l.add(t); }
         }
         StringBuilder s = new StringBuilder();
@@ -498,8 +498,11 @@ public final class Home extends Activity {
         String v = voulue();
         if (v.equals("derniere")) poser(visibles(prive.vus).get(0), v);
         else if (!v.isEmpty()) decor(v);
-        else if (choisi == null || !scene.isEmpty() || force && !tousVisibles(l, choisi)) choisir(premier(l));
-        else choisir(choisi);
+        else {
+            // Le titre montré a pu changer de nom, d'épisode ou disparaître depuis : Suivi le reconnaît parfois après coup. Un titre touché ou cherché reste tant qu'il n'est pas retiré.
+            Titre x = choisi == null || !scene.isEmpty() ? null : retrouver(l, choisi);
+            choisir(x != null ? x : choisi == null || !scene.isEmpty() || force || !choisiMain ? premier(l) : choisi);
+        }
         if (!force && s.toString().equals(signature)) return;
         signature = s.toString();
         rangees.removeAllViews();
@@ -511,12 +514,16 @@ public final class Home extends Activity {
         rangees.post(this::charger);
     }
 
-    private static boolean tousVisibles(List<List<Titre>> l, Titre t) {
-        for (List<Titre> x : l) for (Titre y : x) if (y.id.equals(t.id) && y.plat.equals(t.plat)) return true;
-        return false;
+    private static Titre retrouver(List<List<Titre>> l, Titre t) {
+        for (List<Titre> x : l) if (x.contains(t)) return t;
+        for (List<Titre> x : l) for (Titre y : x) if (y.id.equals(t.id) && y.plat.equals(t.plat)) return y;
+        return null;
     }
 
     private static Titre premier(List<List<Titre>> l) { for (List<Titre> x : l) if (!x.isEmpty() && !x.get(0).id.startsWith("twitch:")) return x.get(0); return null; }
+
+    /** L'historique garde plus de titres que la rangée n'en montre. */
+    private List<Titre> reprendre() { List<Titre> l = visibles(prive.vus); return l.size() > 20 ? l.subList(0, 20) : l; }
 
     private List<Titre> visibles(List<Titre> l) {
         List<Titre> r = new ArrayList<>();
@@ -704,7 +711,7 @@ public final class Home extends Activity {
         if (reglages.getBoolean("tags", true)) c.addView(d, Ui.lp(this, Ui.W, Ui.W, 0, ecrits ? 6 : 9));
         c.setFocusable(true);
         c.setContentDescription(t.titre() + ", " + nom(p) + ", " + sous);
-        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
+        c.setOnClickListener(v -> { choisiMain = true; if (reglages.getBoolean("direct", false)) { lancer(t); return; } choisir(t); if (Series.inconnue(t)) nommer(t, false); else if (sansAffiche() || defile.getScrollY() > Ui.dp(this, 120)) fiche(t); });
         c.setOnLongClickListener(v -> { menuTitre(t, reprise); return true; });
         return c;
     }
@@ -736,6 +743,7 @@ public final class Home extends Activity {
     private final Runnable revoir = () -> {
         if (isDestroyed()) return;
         charger();
+        rafraichirTitres();
         if (choisi != null && choisi.id.startsWith("local:") && (scene.isEmpty() || scene.equals("derniere")) && !sansAffiche()) grande(choisi);
     };
 
@@ -1390,19 +1398,23 @@ public final class Home extends Activity {
         refaireTitres = () -> { if (p.isAttachedToWindow()) { p.removeAllViews(); garnirTitres(p); } };
     }
 
-    /** Les plateformes installées dont le nom de la série se lit à l'écran (voir Ecran). */
-    private void lectureEcran(LinearLayout p) {
+    /** Une amélioration, jamais nécessaire : le nom lu à l'écran dans les plateformes installées qui ne le transmettent pas (voir Ecran). */
+    private void reconnaissance(LinearLayout p) {
         List<String> noms = new ArrayList<>();
         for (String x : Ecran.PLATEFORMES) { Plat n = Plat.de(x); if (n.installe(this) != null && !discrete(n)) noms.add(n.nom); }
         if (noms.isEmpty()) return;
-        LinearLayout c = carteDetente(p, Mots.de(R.string.nom_series));
-        String l = Mots.enumerer(noms);
-        boolean oui = Ecran.actif(this), netflix = noms.contains("Netflix");
-        texteDiscord(c, (oui ? Mots.de(R.string.ecran_autorise, l) : Mots.nombre(R.plurals.ecran_propose, noms.size(), l)) + (netflix ? " " + Mots.de(R.string.ecran_netflix) : ""));
-        if (!oui) c.addView(Ui.bouton(this, Mots.de(R.string.ecran_lire), Ui.SOLEIL, Ui.FOND, 48, 17, v -> new AlertDialog.Builder(this).setTitle(Mots.de(R.string.ecran_lire_titre))
-            .setMessage(Mots.de(R.string.ecran_lire_texte, Mots.de(R.string.ecran), Mots.de(netflix ? R.string.ecran_lire_netflix : R.string.ecran_lire_lecteur)))
-            .setPositiveButton(Mots.de(R.string.ouvrir_reglage), (x, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton(Mots.de(R.string.annuler), null).show()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        LinearLayout c = carteDetente(p, Mots.de(R.string.ecran_amelioration));
+        boolean netflix = noms.contains("Netflix");
+        c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.ecran_switch), Ecran.actif(this), o -> {
+            if (!o) { if (!Ecran.couper()) reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS); getWindow().getDecorView().postDelayed(this::rafraichirTitres, 400); return; }
+            new AlertDialog.Builder(this).setTitle(Mots.de(R.string.ecran_titre))
+                .setMessage(Mots.de(R.string.ecran_lire_texte, Mots.de(R.string.ecran), Mots.de(netflix ? R.string.ecran_lire_netflix : R.string.ecran_lire_lecteur)))
+                .setPositiveButton(Mots.de(R.string.ouvrir_reglage), (x, w) -> reglageAndroid(Settings.ACTION_ACCESSIBILITY_SETTINGS)).setNegativeButton(Mots.de(R.string.annuler), null).show();
+        }), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        texteDiscord(c, Mots.nombre(R.plurals.ecran_aide, noms.size(), Mots.enumerer(noms)));
     }
+
+    private boolean toutHistorique;
 
     private void garnirTitres(LinearLayout p) {
         LinearLayout l = Ui.pile(this, false);
@@ -1417,17 +1429,124 @@ public final class Home extends Activity {
         p.addView(Ui.texte(this, Mots.de(R.string.titres_aide), 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
 
         boolean coupe = prive.mode();
-        LinearLayout c = carteDetente(p, coupe ? Mots.de(R.string.desactives) : Mots.de(R.string.actives));
+        LinearLayout c = Ui.pile(this, true);
+        c.setBackground(Ui.forme(this, Ui.CARTE, 24)); c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
+        p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 24));
+        c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.titres_noter), !coupe, o -> basculerPrive()));
         texteDiscord(c, coupe ? Mots.de(R.string.titres_coupes) : Mots.de(R.string.titres_notes));
-        c.addView(Ui.bouton(this, coupe ? Mots.de(R.string.reactiver) : Mots.de(R.string.desactiver), coupe ? Ui.SOLEIL : Ui.SURFACE, coupe ? Ui.FOND : Ui.ENCRE, 56, 19, v -> basculerPrive()), Ui.lp(this, Ui.W, Ui.W, 0, 14));
         if (coupe) return;
-
-        c = carteDetente(p, Mots.de(R.string.titre_en_cours));
-        boolean suivi = Suivi.actif(this);
-        texteDiscord(c, suivi ? Mots.de(R.string.suivi_autorise) : Mots.de(R.string.suivi_absent));
-        if (!suivi) c.addView(Ui.bouton(this, Mots.de(R.string.autoriser), Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
-        lectureEcran(p);
+        if (!Suivi.actif(this)) {
+            texteDiscord(c, Mots.de(R.string.suivi_absent));
+            c.addView(Ui.bouton(this, Mots.de(R.string.autoriser), Ui.SOLEIL, Ui.FOND, 48, 17, v -> expliquerSuivi()), Ui.lp(this, Ui.W, Ui.W, 0, 12));
+        }
+        historique(p);
+        reconnaissance(p);
     }
+
+    // ---- L'historique et ses corrections
+
+    private void historique(LinearLayout p) {
+        List<Titre> l = visibles(prive.vus);
+        LinearLayout c = carteDetente(p, Mots.de(R.string.historique));
+        if (l.isEmpty()) { texteDiscord(c, Mots.de(R.string.historique_vide)); return; }
+        int n = toutHistorique ? l.size() : Math.min(5, l.size());
+        for (int i = 0; i < n; i++) c.addView(ligneHistorique(l.get(i)), Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 8 : 4));
+        LinearLayout b = Ui.pile(this, false);
+        if (l.size() > 5) b.addView(Ui.bouton(this, toutHistorique ? Mots.de(R.string.reduire) : Mots.de(R.string.historique_tout, l.size()), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { toutHistorique = !toutHistorique; refaireTitres.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 0));
+        b.addView(Ui.bouton(this, Mots.de(R.string.historique_effacer), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> new AlertDialog.Builder(this).setTitle(Mots.de(R.string.historique_effacer_question))
+            .setMessage(Mots.de(R.string.historique_effacer_texte))
+            .setPositiveButton(Mots.de(R.string.effacer), (d, w) -> { prive.viderHistorique(); choisi = null; titresChanges(); }).setNegativeButton(Mots.de(R.string.annuler), null).show()), Ui.lp(this, Ui.W, Ui.W, l.size() > 5 ? 10 : 0, 0));
+        c.addView(b, Ui.lp(this, Ui.W, Ui.W, 0, 14));
+    }
+
+    private void titresChanges() { remplir(true); rafraichirTitres(); }
+
+    private void rafraichirTitres() { if (refaireTitres != null && !isDestroyed()) refaireTitres.run(); }
+
+    private String episode(Titre t) { return t.brut.isEmpty() ? t.episode : prive.numero(t, t.brut, Series.corriger(t, t.brut, this::rafraichirTitres)); }
+
+    private View ligneHistorique(Titre t) {
+        LinearLayout l = Ui.pile(this, false);
+        l.setGravity(Gravity.CENTER_VERTICAL); l.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
+        ImageView v = new ImageView(this);
+        v.setScaleType(ImageView.ScaleType.CENTER_CROP); v.setBackgroundColor(Ui.SURFACE); Ui.arrondir(v, 10);
+        Img.charger(v, image(t), false, true);
+        l.addView(v, Ui.lp(this, 60, 88, 0, 0));
+        LinearLayout x = Ui.pile(this, true);
+        x.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
+        x.addView(Ui.texte(this, t.annee.isEmpty() ? t.titre() : t.titre() + " (" + t.annee + ")", 19, Ui.ENCRE, 2));
+        String e = episode(t);
+        if (!e.isEmpty()) x.addView(Ui.texte(this, e, 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+        x.addView(Ui.texte(this, nom(Plat.de(t.plat)) + ", " + moment(t.vu) + (prive.corrigee(t) ? ", " + Mots.de(R.string.corrige_par_toi) : ""), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+        if (t.position > 0) {
+            boolean total = t.duree > 0 && t.position <= t.duree;
+            x.addView(Ui.texte(this, total ? Mots.de(R.string.arrete_sur, minutes(t.position), minutes(t.duree)) : Mots.de(R.string.arrete_a, minutes(t.position)), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 4));
+            if (total) {
+                LinearLayout barre = Ui.pile(this, false);
+                barre.setBackground(Ui.forme(this, Ui.SURFACE, 2)); barre.setWeightSum(1);
+                View fait = new View(this);
+                fait.setBackground(Ui.forme(this, Ui.SOLEIL, 2));
+                barre.addView(fait, new LinearLayout.LayoutParams(0, Ui.M, (float) t.position / t.duree));
+                x.addView(barre, Ui.lp(this, Ui.M, 4, 0, 6));
+            }
+        }
+        l.addView(x, new LinearLayout.LayoutParams(0, Ui.W, 1));
+        TextView m = Ui.bouton(this, Mots.de(R.string.modifier_court), Ui.SURFACE, Ui.ENCRE, 48, 16, w -> modifier(t));
+        m.setContentDescription(Mots.de(R.string.modifier_titre, t.titre()));
+        l.addView(m);
+        return l;
+    }
+
+    private static String minutes(long ms) { return Mots.duree((int) Math.max(1, Math.round(ms / 60_000.0))); }
+
+    private static String moment(long t) {
+        long j = java.time.temporal.ChronoUnit.DAYS.between(java.time.Instant.ofEpochMilli(t).atZone(java.time.ZoneId.systemDefault()).toLocalDate(), java.time.LocalDate.now());
+        String h = Mots.heure(t);
+        return j <= 0 ? Mots.de(R.string.aujourdhui_a, h) : j == 1 ? Mots.de(R.string.hier_a, h) : Mots.de(R.string.le_a, Mots.jourMois(t), h);
+    }
+
+    private void modifier(Titre t) {
+        List<String> n = new ArrayList<>();
+        List<Runnable> r = new ArrayList<>();
+        n.add(Series.inconnue(t) ? Mots.de(R.string.nom_donner) : Mots.de(R.string.nom_changer)); r.add(() -> nommer(t, false));
+        if (!Series.inconnue(t)) { n.add(Mots.de(R.string.image_changer)); r.add(() -> nommer(t, true)); }
+        n.add(Mots.de(R.string.episode_changer)); r.add(() -> modifierEpisode(t));
+        if (prive.corrigee(t)) { n.add(Mots.de(R.string.corrections_oublier)); r.add(() -> { prive.oublierCorrections(t); titresChanges(); dire(Mots.de(R.string.corrections_oubliees)); }); }
+        n.add(Mots.de(R.string.historique_retirer)); r.add(() -> { prive.retirer(t, false); titresChanges(); });
+        n.add(Mots.de(R.string.ne_plus_noter)); r.add(() -> { prive.retirer(t, true); titresChanges(); });
+        choix(t.titre(), n.toArray(new String[0]), i -> r.get(i).run());
+    }
+
+    private void modifierEpisode(Titre t) {
+        Series.Episode a = Series.Episode.de(episode(t));
+        LinearLayout f = Ui.pile(this, true);
+        f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0);
+        android.widget.EditText s = champ(f, Mots.de(R.string.saison), a.saison == 0 ? "" : "" + a.saison, true), e = champ(f, Mots.de(R.string.episode), a.numero == 0 ? "" : "" + a.numero, true), n = champ(f, Mots.de(R.string.episode_titre), a.titre, false);
+        android.widget.ScrollView d = new android.widget.ScrollView(this);
+        d.addView(f);
+        AlertDialog x = new AlertDialog.Builder(this).setTitle(t.titre()).setMessage(Mots.de(R.string.episode_changer_texte))
+            .setView(d).setNegativeButton(Mots.de(R.string.annuler), null).setPositiveButton(Mots.de(R.string.enregistrer), (w, i) -> {
+                int ns = nombre(s), ne = nombre(e);
+                // Une saison seule ne veut rien dire : l'épisode est alors gardé.
+                prive.corrigerEpisode(t, new Series.Episode(ns, ne == 0 && ns > 0 ? a.numero : ne, n.getText().toString()));
+                Suivi.maintenant();
+                titresChanges();
+            }).create();
+        Ui.valider(x, n, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+    }
+
+    private android.widget.EditText champ(LinearLayout p, String nom, String valeur, boolean nombre) {
+        TextView t = Ui.texte(this, nom, 15, Ui.DOUX, 1);
+        p.addView(t, Ui.lp(this, Ui.W, Ui.W, 0, 10));
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(); e.setInputType(nombre ? android.text.InputType.TYPE_CLASS_NUMBER : android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        if (nombre) e.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(4)});
+        e.setText(valeur); e.setContentDescription(nom);
+        p.addView(e, Ui.lp(this, Ui.M, Ui.W, 0, 0));
+        return e;
+    }
+
+    private static int nombre(TextView v) { String s = v.getText().toString().trim(); return s.isEmpty() ? 0 : Integer.parseInt(s); }
 
     void reglageAndroid(String action) {
         try { startActivity(new Intent(action)); } catch (android.content.ActivityNotFoundException e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
@@ -1729,6 +1848,11 @@ public final class Home extends Activity {
         int temps = Affichage.temps(reglages);
         Presence.Lecture l = Affichage.composer(this, reglages, b, t, 0);
         boolean affiche = l.image.equals(b.affiche);
+        // Le temps de la vraie lecture quand il y en a une, sinon un exemple.
+        Presence.Lecture vraie = Presence.courante();
+        boolean minutee = vraie != null && vraie.debut > 0 && vraie.paquet.equals(b.paquet) && (temps != Affichage.BARRE || vraie.fin > vraie.debut);
+        long total = minutee && vraie.fin > vraie.debut ? vraie.fin - vraie.debut : 3_000_000, ecoule = minutee ? Math.max(0, t - vraie.debut) : 754_000;
+        if (temps == Affichage.BARRE) ecoule = Math.min(ecoule, total);
         LinearLayout c = Ui.pile(this, true);
         c.setBackground(Ui.forme(this, 0xFF242429, 16));
         int m = Ui.dp(this, 16);
@@ -1760,18 +1884,18 @@ public final class Home extends Activity {
         d.addView(ligneApercu(l.nom, 17, 0xFFFFFFFF, 3));
         if (!l.details.isEmpty()) d.addView(ligneApercu(l.details, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
         if (!l.etat.isEmpty()) d.addView(ligneApercu(l.etat, 15, 0xFFDFE0E2, 1), Ui.lp(this, Ui.M, Ui.W, 0, 4));
-        if (temps == Affichage.ECOULE) d.addView(ligneApercu("12:34", 14, 0xFF7BC98F, 1), Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        if (temps == Affichage.ECOULE) d.addView(ligneApercu(temps(ecoule), 14, 0xFF7BC98F, 1), Ui.lp(this, Ui.M, Ui.W, 0, 6));
         if (temps == Affichage.BARRE) {
             LinearLayout z = Ui.pile(this, false);
             z.setGravity(Gravity.CENTER_VERTICAL);
-            z.addView(Ui.texte(this, "12:34", 13, 0xFFC7C8CE, 1));
+            z.addView(Ui.texte(this, temps(ecoule), 13, 0xFFC7C8CE, 1));
             View fait = new View(this), reste = new View(this);
             fait.setBackground(Ui.forme(this, 0xFFFFFFFF, 2)); reste.setBackground(Ui.forme(this, 0xFF50515A, 2));
-            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), 1); q.leftMargin = Ui.dp(this, 8);
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), ecoule); q.leftMargin = Ui.dp(this, 8);
             z.addView(fait, q);
-            q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), 3); q.rightMargin = Ui.dp(this, 8);
+            q = new LinearLayout.LayoutParams(0, Ui.dp(this, 4), total - ecoule); q.rightMargin = Ui.dp(this, 8);
             z.addView(reste, q);
-            z.addView(Ui.texte(this, "50:00", 13, 0xFFC7C8CE, 1));
+            z.addView(Ui.texte(this, temps(total), 13, 0xFFC7C8CE, 1));
             d.addView(z, Ui.lp(this, Ui.M, Ui.W, 0, 8));
         }
         LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
@@ -1779,6 +1903,11 @@ public final class Home extends Activity {
         r.addView(d, q);
         c.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 12));
         return c;
+    }
+
+    private static String temps(long ms) {
+        long s = ms / 1000;
+        return s < 3600 ? String.format(Locale.ROOT, "%d:%02d", s / 60, s % 60) : String.format(Locale.ROOT, "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60);
     }
 
     private TextView ligneApercu(String s, float taille, int couleur, int genre) {
@@ -2138,45 +2267,50 @@ public final class Home extends Activity {
         n.add(prive.dansListe(t.id) ? Mots.de(R.string.liste_retirer) : Mots.de(R.string.liste_ajouter));
         if (reprise) { n.add(Mots.de(R.string.reprendre_retirer)); n.add(Mots.de(R.string.ne_plus_noter)); }
         if (prive.mode()) return;
-        boolean nom = Series.inconnue(t) || prive.nommee(t);
-        if (nom) n.add(Series.inconnue(t) ? Mots.de(R.string.serie_nommer) : Mots.de(R.string.serie_corriger));
+        if (reprise) n.add(Series.inconnue(t) ? Mots.de(R.string.serie_nommer) : Mots.de(R.string.infos_modifier));
         choix(t.titre(), n.toArray(new String[0]), i -> {
-            if (nom && i == n.size() - 1) { nommer(t); return; }
+            if (reprise && i == 3) { if (Series.inconnue(t)) nommer(t, false); else modifier(t); return; }
             if (i == 0) prive.basculerListe(t); else prive.retirer(t, i == 2);
             remplir(true);
         });
     }
 
-    /** Netflix ne dit pas quelle série passe : on le demande une fois, puis son image suffit (voir Series). */
-    private void nommer(Titre t) {
+    /** Cherche le bon titre par son nom. Avec image, seule l'image change. Le choix est retenu quand le titre revient (voir Prive.corriger). */
+    private void nommer(Titre t, boolean image) {
+        boolean inconnue = Series.inconnue(t);
         android.widget.EditText e = new android.widget.EditText(this);
-        e.setSingleLine(); e.setHint(Mots.de(R.string.serie_nom)); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setSingleLine(); e.setHint(Mots.de(R.string.nom)); e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        if (!inconnue) { e.setText(t.titre()); e.selectAll(); }
         FrameLayout f = new FrameLayout(this);
         f.setPadding(Ui.dp(this, 24), Ui.dp(this, 8), Ui.dp(this, 24), 0); f.addView(e);
-        AlertDialog a = new AlertDialog.Builder(this).setTitle(Mots.de(R.string.serie_question))
-            .setMessage(t.episode.isEmpty() ? Mots.de(R.string.serie_texte, nom(Plat.de(t.plat))) : Mots.de(R.string.serie_texte_episode, nom(Plat.de(t.plat)), t.episode))
-            .setView(f).setNegativeButton(Mots.de(R.string.plus_tard), null).setPositiveButton(Mots.de(R.string.chercher), (d, w) -> {
+        AlertDialog a = new AlertDialog.Builder(this).setTitle(inconnue ? Mots.de(R.string.serie_question) : image ? Mots.de(R.string.image_changer) : Mots.de(R.string.nom_changer))
+            .setMessage(!inconnue ? Mots.de(image ? R.string.image_changer_texte : R.string.nom_changer_texte)
+                : t.episode.isEmpty() ? Mots.de(R.string.serie_texte, nom(Plat.de(t.plat))) : Mots.de(R.string.serie_texte_episode, nom(Plat.de(t.plat)), t.episode))
+            .setView(f).setNegativeButton(Mots.de(R.string.annuler), null).setPositiveButton(Mots.de(R.string.chercher), (d, w) -> {
                 String s = e.getText().toString().trim();
                 if (s.isEmpty()) return;
-                Affiches.chercher(s, l -> { if (!isDestroyed()) choisirSerie(t, s, l); });
+                Affiches.chercher(s, true, l -> { if (!isDestroyed()) choisirSerie(t, s, l, image); });
             }).create();
         Ui.valider(a, e, android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
     }
 
-    private void choisirSerie(Titre t, String s, List<Titre> l) {
-        if (l == null) dire(Mots.de(R.string.serie_hors_ligne));
+    private void choisirSerie(Titre t, String s, List<Titre> l, boolean image) {
+        if (l == null) dire(Mots.de(image ? R.string.recherche_hors_ligne : R.string.serie_hors_ligne));
+        else if (image && l.isEmpty()) dire(Mots.de(R.string.aucun_titre));
         List<Titre> r = l == null ? new ArrayList<>() : l;
+        if (image && r.isEmpty()) return;
         List<String> n = new ArrayList<>();
-        for (Titre x : r) n.add(x.annee.isEmpty() ? x.nom : x.nom + " (" + x.annee + ")");
-        n.add(Mots.de(R.string.serie_garder, s));
-        choix(Mots.de(R.string.serie_choisir), n.toArray(new String[0]), i -> {
+        for (Titre x : r) { String m = x.nom + (x.annee.isEmpty() ? "" : " (" + x.annee + ")"); n.add(x.serie ? m : Mots.de(R.string.choix_film, m)); }
+        if (!image) n.add(Mots.de(R.string.serie_garder, s));
+        choix(Mots.de(image ? R.string.image_choisir : R.string.serie_choisir), n.toArray(new String[0]), i -> {
             Titre x = i < r.size() ? r.get(i) : new Titre();
-            if (i == r.size()) { x.nom = s; x.id = "local:" + t.plat + ":" + s.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", ""); }
-            x.plat = t.plat; x.serie = true;
-            prive.nommer(t, x);
+            if (i == r.size()) { x.nom = s; x.id = "local:" + t.plat + ":" + Affiches.normal(s); x.serie = t.serie; }
+            if (image) { x.nom = t.titre(); x.annee = t.annee; }
+            x.plat = t.plat;
+            prive.corriger(t, x);
             Suivi.maintenant();
             if (choisi != null && choisi.id.equals(t.id)) { choisiMain = false; choisi = null; }
-            remplir(true);
+            titresChanges();
         });
     }
 

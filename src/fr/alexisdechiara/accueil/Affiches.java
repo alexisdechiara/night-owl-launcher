@@ -104,18 +104,20 @@ final class Affiches {
         return "";
     }
 
-    /** Les séries qui portent à peu près ce nom, pour que tu choisisses la bonne. suite reçoit null sans connexion. */
-    static void chercher(String nom, java.util.function.Consumer<List<Titre>> suite) {
+    /** Les séries qui portent à peu près ce nom, et aussi les films si demandé, pour que tu choisisses. suite reçoit null sans connexion. */
+    static void chercher(String nom, boolean films, java.util.function.Consumer<List<Titre>> suite) {
         FIL.execute(() -> {
             List<Titre> r = new ArrayList<>();
             try {
-                JSONArray l = catalogue("series", nom);
-                for (int i = 0; l != null && i < l.length() && r.size() < 8; i++) {
-                    JSONObject o = l.getJSONObject(i);
-                    if (!o.optString("id").matches("tt\\d+") || o.optString("name").isEmpty()) continue;
-                    Titre t = new Titre();
-                    t.id = o.getString("id"); t.nom = o.getString("name"); t.annee = o.optString("releaseInfo").replaceFirst("\\D.*$", ""); t.serie = true;
-                    r.add(t);
+                for (String type : films ? new String[] {"series", "movie"} : new String[] {"series"}) {
+                    JSONArray l = catalogue(type, nom);
+                    for (int i = 0, n = 0; l != null && i < l.length() && n < (films ? 5 : 8); i++) {
+                        JSONObject o = l.getJSONObject(i);
+                        if (!o.optString("id").matches("tt\\d+") || o.optString("name").isEmpty()) continue;
+                        Titre t = new Titre();
+                        t.id = o.getString("id"); t.nom = o.getString("name"); t.annee = o.optString("releaseInfo").replaceFirst("\\D.*$", ""); t.serie = type.equals("series");
+                        r.add(t); n++;
+                    }
                 }
             } catch (Exception e) { Log.w("Accueil", "recherche : " + e.getClass().getSimpleName()); r = null; }
             List<Titre> f = r;

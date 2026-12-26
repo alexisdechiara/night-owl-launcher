@@ -56,6 +56,9 @@ public final class Mots extends Application {
     /** "Saturday 26 December", in the order each language uses. */
     static String date(Date d) { return majuscule(selon("EEEEdMMMM", d)); }
 
+    /** "26 December". */
+    static String jourMois(long t) { return selon("dMMMM", new Date(t)); }
+
     /** Day of the week, 0 for Monday. */
     static String jour(int i, boolean court) {
         Calendar c = Calendar.getInstance();
