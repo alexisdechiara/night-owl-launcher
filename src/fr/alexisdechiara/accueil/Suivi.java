@@ -72,16 +72,22 @@ public final class Suivi extends NotificationListenerService {
             Bitmap image = image(d);
             // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
             if (a.isEmpty() || Series.sansNom(a, b) && image == null) continue;
-            Titre t = trouver(p, a, b, image);
+            Titre trouve = trouver(p, a, b, image), t = prive.corrige(trouve);
+            long position = Presence.position(e), duree = d == null ? 0 : d.getLong(MediaMetadata.METADATA_KEY_DURATION);
             // Le nom lu à l'écran arrive après le titre transmis : ce n'est pas une nouvelle lecture pour autant.
             String lecture = p.cle + (transmis.isEmpty() ? a + b : transmis + info(d));
             if (!lecture.equals(dernier)) { dernier = lecture; dernierNote = ""; discrete = prive.mode(); }
             if (discrete || prive.mode()) continue;
-            String numero = Series.corriger(t, b, Suivi::maintenant);
+            if (Series.inconnue(t) && !prive.exclu(t.id)) {
+                String nom = Ecran.serie(t.id);
+                if (!nom.isEmpty()) Series.nommer(prive, t, nom, b, Suivi::maintenant);
+            }
+            String brut = Series.episode(b) || lu == null && !parEpisode(trouve, b) ? b : a;
+            String numero = prive.numero(t, brut, Series.corriger(t, brut, Suivi::maintenant));
             // Noté une deuxième fois si la série vient d'être nommée, ou son numéro corrigé.
-            if ((t.id + numero).equals(dernierNote)) continue;
+            if ((t.id + numero).equals(dernierNote)) { prive.avancer(t, position, duree); continue; }
             dernierNote = t.id + numero;
-            prive.noter(t, Series.episode(b) ? numero : lu != null || parEpisode(t, b) ? a : b);
+            prive.noter(t, numero, brut, position, duree);
             // Avant que la série soit lue, l'épisode a pu être noté comme un titre à part.
             if (lu != null && !transmis.isEmpty() && !prive.exclu(t.id)) prive.oublier(local(p, transmis), t.id);
             if (Series.inconnue(t) && !prive.exclu(t.id)) Series.garder(prive.dossier(), t.id, image);
