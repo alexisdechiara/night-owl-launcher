@@ -133,6 +133,7 @@ final class Presence {
         String a = Suivi.titre(d), b = Suivi.info(d);
         Ecran.Lu lu = p.suivi ? Ecran.pour(p, a) : null;
         if (lu != null) { a = lu.episode; b = lu.serie; }
+        if (Suivi.normal(a).equals(Suivi.normal(b))) b = "";
         String nom = nom(s, p, paquet);
         if (a.isEmpty()) return new Affichage.Brute(paquet, p.cle, nom, "", "", "");
         if (!p.suivi) return new Affichage.Brute(paquet, p.cle, nom, a, b, "");

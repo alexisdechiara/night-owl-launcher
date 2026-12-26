@@ -69,6 +69,8 @@ public final class Suivi extends NotificationListenerService {
             String transmis = titre(d), a = transmis, b = info(d);
             Ecran.Lu lu = Ecran.pour(p, a);
             if (lu != null) { a = lu.episode; b = lu.serie; }
+            // Un film Crunchyroll porte deux fois le même nom, comme série et comme épisode.
+            if (normal(a).equals(normal(b))) b = "";
             Bitmap image = image(d);
             // Netflix envoie parfois son image un peu après le titre : sans elle, la série resterait inconnue.
             if (a.isEmpty() || Series.sansNom(a, b) && image == null) continue;
