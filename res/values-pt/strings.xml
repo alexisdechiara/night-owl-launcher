@@ -177,7 +177,7 @@
     <string name="retirer_web_texte">Para tê-lo de volta, será preciso adicioná-lo de novo pelo navegador.</string>
     <string name="est_retire">%1$s foi removido. Você pode trazê-lo de volta em Personalizar.</string>
     <string name="web_defaut">Primeiro escolha esta tela inicial como padrão: o Android só oferece os web apps para ela.</string>
-    <string name="web_ajouter">Adicionar um web app</string>
+    <string name="web_ajouter">Adicionar web app</string>
     <string name="web_texte">1. Digite o endereço e toque em Abrir.\n2. No menu do navegador, escolha “Adicionar à tela inicial” ou “Instalar”, às vezes dentro de “Mais”.\n3. Volte aqui e confirme.\n\nNo Firefox, suas extensões também funcionam nesses web apps, como o bloqueador de anúncios uBlock Origin.</string>
     <string name="aucun_navigateur">Nenhum navegador encontrado.</string>
     <string name="aucun_magasin">Nenhuma loja de apps encontrada.</string>
@@ -586,7 +586,7 @@
     <string name="acces_reste">Este botão fica: ele abre estas configurações.</string>
     <string name="a_ajouter">Para adicionar</string>
     <string name="liste_fermer">Fechar a lista</string>
-    <string name="plateforme_ajouter">Adicionar uma plataforma</string>
+    <string name="plateforme_ajouter">Adicionar plataforma</string>
     <string name="plateforme_aide">Um app adicionado aqui abre com um toque. Se ele não estiver nos catálogos, não terá tendências, nem recomendações, nem “Continuar assistindo”.</string>
     <string name="sur_accueil">%1$s está na tela inicial.</string>
     <string name="idee_arte">Grátis, filmes e documentários</string>

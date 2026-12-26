@@ -1701,11 +1701,11 @@ public final class Home extends Activity {
             l.setGravity(Gravity.CENTER_VERTICAL);
             l.setMinimumHeight(Ui.dp(this, 56)); l.setBackground(Ui.appui(this, Ui.CARTE, 12));
             l.addView(Ui.texte(this, noms[i], 18, Ui.ENCRE, 1), Ui.lp(this, 96, Ui.W, 0, 0));
-            TextView t = Ui.texte(this, m[i].isEmpty() ? Mots.de(R.string.vide) : m[i], 17, Ui.DOUX, 1);
+            TextView t = Ui.texte(this, m[i].isEmpty() ? Mots.de(R.string.vide) : Affichage.lisible(m[i]), 17, Ui.DOUX, 1);
             t.setGravity(Gravity.END);
             l.addView(t, new LinearLayout.LayoutParams(0, Ui.W, 1));
-            l.setClickable(true); l.setFocusable(true); l.setContentDescription(Mots.de(R.string.modifier, noms[i], m[i]));
-            l.setOnClickListener(v -> ecrireDiscord(k, noms[k], m[k]));
+            l.setClickable(true); l.setFocusable(true); l.setContentDescription(Mots.de(R.string.modifier, noms[i], Affichage.lisible(m[i])));
+            l.setOnClickListener(v -> ecrireDiscord(k, noms[k], Affichage.lisible(m[k])));
             c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, i == 0 ? 10 : 0));
         }
         int image = Affichage.image(reglages);
@@ -1821,7 +1821,7 @@ public final class Home extends Activity {
         String[] mots = {"{appli}", "{appareil}", "{titre}", "{info}"}, clairs = {Mots.de(R.string.appli), Mots.de(R.string.appareil), Mots.de(R.string.titre), Mots.de(R.string.episode)};
         LinearLayout l = Ui.pile(this, false);
         for (int i = 0; i < mots.length; i++) {
-            String s = mots[i];
+            String s = Affichage.lisible(mots[i]);
             TextView t = Ui.bouton(this, clairs[i], Ui.SURFACE, Ui.ENCRE, 48, 15, v -> { int a = Math.max(0, e.getSelectionStart()), b = Math.max(a, e.getSelectionEnd()); e.getText().replace(a, b, s); });
             t.setPadding(0, 0, 0, 0); t.setContentDescription(Mots.de(R.string.inserer, clairs[i]));
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
@@ -1829,8 +1829,8 @@ public final class Home extends Activity {
             l.addView(t, q);
         }
         f.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 8));
-        Ui.valider(new AlertDialog.Builder(this).setTitle(nom).setMessage(Mots.de(R.string.modele_aide, "{info}")).setView(f)
-            .setPositiveButton(Mots.de(R.string.enregistrer), (d, w) -> reglerDiscord(reglages.edit().putString(Affichage.CLES[ligne], e.getText().toString().trim())))
+        Ui.valider(new AlertDialog.Builder(this).setTitle(nom).setMessage(Mots.de(R.string.modele_aide, Affichage.lisible("{info}"))).setView(f)
+            .setPositiveButton(Mots.de(R.string.enregistrer), (d, w) -> reglerDiscord(reglages.edit().putString(Affichage.CLES[ligne], Affichage.brut(e.getText().toString().trim()))))
             .setNeutralButton(Mots.de(R.string.d_origine), (d, w) -> reglerDiscord(reglages.edit().remove(Affichage.CLES[ligne])))
             .setNegativeButton(Mots.de(R.string.annuler), null).create(), e, android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
     }

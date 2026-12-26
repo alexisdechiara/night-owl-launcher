@@ -214,7 +214,7 @@
     <string name="presence_montre">Discord Rich Presence，正在显示 %1$s</string>
     <string name="amis_discord">Discord 好友</string>
     <string name="amis_connectes_acces">在线的 Discord 好友</string>
-    <string name="ami_discord">一位 Discord 好友</string>
+    <string name="ami_discord">指定好友</string>
     <string name="ami_discord_statut">一位 Discord 好友及其状态</string>
     <string name="tiroir">应用抽屉</string>
     <string name="parametres_android">Android 设置</string>

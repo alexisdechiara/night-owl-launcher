@@ -179,7 +179,7 @@
     <string name="retirer_web_texte">Чтобы вернуть, нужно будет снова добавить из браузера.</string>
     <string name="est_retire">%1$s убрано. Вернуть можно в разделе «Настройка».</string>
     <string name="web_defaut">Сначала выберите этот главный экран по умолчанию: только ему Android предлагает веб-приложения.</string>
-    <string name="web_ajouter">Добавить веб-приложение</string>
+    <string name="web_ajouter">Веб-приложение</string>
     <string name="web_texte">1. Введите адрес и нажмите «Открыть».\n2. В меню браузера выберите «Добавить на главный экран» или «Установить», иногда это в разделе «Ещё».\n3. Вернитесь сюда и подтвердите.\n\nВ Firefox ваши расширения работают и в этих веб-приложениях, например блокировщик рекламы uBlock Origin.</string>
     <string name="aucun_navigateur">Браузер не найден.</string>
     <string name="aucun_magasin">Магазин приложений не найден.</string>

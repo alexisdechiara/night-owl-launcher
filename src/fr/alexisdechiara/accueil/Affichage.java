@@ -7,6 +7,23 @@ import android.content.SharedPreferences;
 final class Affichage {
     static final String[] CLES = {"discordNom", "discordDetails", "discordEtat"};
     /** Les modèles tout prêts : la plateforme en titre, ou la vidéo en titre. */
+    private static final String[] REPERES = {"{appli}", "{appareil}", "{titre}", "{info}"};
+    private static final int[] NOMS = {R.string.appli, R.string.appareil, R.string.titre, R.string.episode};
+
+    private static String nomme(int i) { return "{" + Mots.de(NOMS[i]).toLowerCase(Mots.locale()) + "}"; }
+
+    /** A template with its placeholders in the app's language. Settings always keep the original ones, so changing language breaks nothing. */
+    static String lisible(String modele) {
+        for (int i = 0; i < REPERES.length; i++) modele = modele.replace(REPERES[i], nomme(i));
+        return modele;
+    }
+
+    /** The template to save, from what was typed. */
+    static String brut(String lu) {
+        for (int i = 0; i < REPERES.length; i++) lu = lu.replace(nomme(i), REPERES[i]);
+        return lu;
+    }
+
     static final String[][] STYLES = {{"{appli} {appareil}", "{titre}", "{info}"}, {"{titre} {appareil}", "{info}", "{appli}"}};
     static final int AFFICHE = 0, LOGO = 1;
     static final int APPAREIL = 0, PLATEFORME = 1, AUCUN = 2;
