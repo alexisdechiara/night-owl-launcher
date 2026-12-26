@@ -215,6 +215,28 @@
     <string name="pile_long">在线 Discord 好友的头像</string>
     <string name="ami_discord">指定好友</string>
     <string name="ami_discord_statut">一位 Discord 好友及其状态</string>
+    <string name="directs_twitch">Twitch 直播</string>
+    <string name="directs_twitch_long">Twitch 上正在直播的频道</string>
+    <string name="directs_aucun">没有人在直播</string>
+    <string name="directs_vide">添加频道，即可在这里查看谁在直播。</string>
+    <string name="fin_soiree">今晚尾声</string>
+    <string name="fin_soiree_long">距离暂停的时间，以及还能看什么</string>
+    <string name="pause_dans">%1$s后暂停</string>
+    <string name="minuteur_changer">更改定时器</string>
+    <string name="finir_film">可以看完《%1$s》。</string>
+    <string name="finir_episode">可以看完这一集。</string>
+    <string name="episode_trop_long">时间不够看完整的一集。</string>
+    <string name="manque_film">还差 %1$s 才能看完《%2$s》。</string>
+    <string name="manque_episode">还差 %1$s 才能看完这一集。</string>
+    <plurals name="directs_nombre">
+        <item quantity="other">%1$d 个直播中</item>
+    </plurals>
+    <plurals name="episodes_entiers">
+        <item quantity="other">可以看完整的 %1$d 集。</item>
+    </plurals>
+    <plurals name="finir_puis">
+        <item quantity="other">可以看完这一集，再看 %1$d 集。</item>
+    </plurals>
     <string name="tiroir">应用抽屉</string>
     <string name="parametres_android">Android 设置</string>
     <string name="parametres_android_long">Android 设置</string>

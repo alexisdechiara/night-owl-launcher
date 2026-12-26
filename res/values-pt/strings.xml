@@ -216,6 +216,31 @@
     <string name="pile_long">Fotos dos amigos do Discord online</string>
     <string name="ami_discord">Um amigo do Discord</string>
     <string name="ami_discord_statut">Um amigo do Discord e seu status</string>
+    <string name="directs_twitch">Twitch ao vivo</string>
+    <string name="directs_twitch_long">Canais ao vivo na Twitch</string>
+    <string name="directs_aucun">Ninguém está ao vivo</string>
+    <string name="directs_vide">Adicione seus canais para ver aqui quem está ao vivo.</string>
+    <string name="fin_soiree">Fim da noite</string>
+    <string name="fin_soiree_long">Tempo até a pausa e o que cabe nele</string>
+    <string name="pause_dans">Pausa em %1$s</string>
+    <string name="minuteur_changer">Mudar o timer</string>
+    <string name="finir_film">Dá para terminar “%1$s”.</string>
+    <string name="finir_episode">Dá para terminar seu episódio.</string>
+    <string name="episode_trop_long">Não há tempo para um episódio inteiro.</string>
+    <string name="manque_film">Vão faltar %1$s para terminar “%2$s”.</string>
+    <string name="manque_episode">Vão faltar %1$s para terminar seu episódio.</string>
+    <plurals name="directs_nombre">
+        <item quantity="one">%1$d ao vivo</item>
+        <item quantity="other">%1$d ao vivo</item>
+    </plurals>
+    <plurals name="episodes_entiers">
+        <item quantity="one">Dá para ver %1$d episódio inteiro.</item>
+        <item quantity="other">Dá para ver %1$d episódios inteiros.</item>
+    </plurals>
+    <plurals name="finir_puis">
+        <item quantity="one">Dá para terminar seu episódio e ver mais %1$d.</item>
+        <item quantity="other">Dá para terminar seu episódio e ver mais %1$d.</item>
+    </plurals>
     <string name="tiroir">Gaveta de apps</string>
     <string name="parametres_android">Configurações do Android</string>
     <string name="parametres_android_long">Configurações do Android</string>

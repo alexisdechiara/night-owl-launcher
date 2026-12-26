@@ -89,6 +89,7 @@ public final class Home extends Activity {
             else if (scene.equals("fond")) decor("fond");
             tourner();
             actualiserChaines();
+            garnirDirects(); garnirSoiree(); garnirBulle();
             h.removeCallbacks(this);
             h.postDelayed(this, 60_000 - System.currentTimeMillis() % 60_000 + 50);
         }
@@ -588,7 +589,7 @@ public final class Home extends Activity {
         return l;
     }
 
-    private void actualiserChaines() { if (twitch() && !prive.mode()) Direct.actualiser(nomsChaines(), () -> { if (!isDestroyed() && calque == null) remplir(false); }); }
+    private void actualiserChaines() { if (twitch() && !prive.mode()) Direct.actualiser(nomsChaines(), () -> { if (isDestroyed()) return; if (calque == null) remplir(false); garnirBulle(); }); }
 
     private void rangeeChaines(String nom, List<Titre> l, boolean premiere) {
         TextView n = Ui.texte(this, nom, 22, Ui.ENCRE, 3);
@@ -1296,14 +1297,14 @@ public final class Home extends Activity {
                 epingles.addView(v, Ui.lp(this, tailleDock(), tailleDock(), (epingles.getChildCount() == 1 ? 26.5f : 23) * echelleDock(), 0));
             } catch (PackageManager.NameNotFoundException e) { /* désinstallée entre-temps */ }
         }
-        portraitAmi = null; pileAmis = null;
-        for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
+        portraitAmi = null; pileAmis = null; tuileDirects = null; tuileSoiree = null;
+        for (String c : accesChoisis()) if (c.equals("ami")) poserAmi(); else if (c.equals("pile")) poserPile(); else if (c.equals("directs")) poserDirects(); else if (c.equals("finsoiree")) poserSoiree(); else { Acces a = acces(c); habillerRond(rondIcone(a.icone, a.nom, a.allume, v -> a.action.run()), a.appli); }
         if (!barreBas() && !accesChoisis().contains("applis")) rondIcone(R.drawable.ic_plus, Mots.de(R.string.toutes_applis), false, v -> autres(false));
     }
 
     // ---- Accès rapides, en haut à droite. L'ordre et le choix se font dans Personnaliser.
 
-    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "hasard", "applis", "android", "discord", "amis", "pile", "ami"};
+    static final String[] ACCES = {"detente", "minuteur", "prive", "regler", "filtre", "muet", "volume", "affichage", "wifi", "bluetooth", "horloge", "twitch", "directs", "finsoiree", "hasard", "applis", "android", "discord", "amis", "pile", "ami"};
 
     static final class Acces {
         final String court, nom; final int icone; final boolean allume; final Runnable action;
@@ -1344,6 +1345,8 @@ public final class Home extends Activity {
             case "bluetooth": return new Acces("Bluetooth", Mots.de(R.string.bluetooth_reglages), R.drawable.ic_bluetooth, false, () -> reglageAndroid(Settings.ACTION_BLUETOOTH_SETTINGS));
             case "horloge": return new Acces(Mots.de(R.string.horloge), Mots.de(R.string.horloge_grande), R.drawable.ic_horloge, false, this::veille);
             case "twitch": return new Acces(Mots.de(R.string.suivis_twitch), Mots.de(R.string.mes_suivis), R.drawable.ic_direct, false, this::suivis);
+            case "directs": return new Acces(Mots.de(R.string.directs_twitch), Mots.de(R.string.directs_twitch_long), R.drawable.ic_directs, false, this::suivis);
+            case "finsoiree": return new Acces(Mots.de(R.string.fin_soiree), Mots.de(R.string.fin_soiree_long), R.drawable.ic_soiree, false, () -> soiree(false));
             case "hasard": return new Acces(Mots.de(R.string.film_hasard), Mots.de(R.string.film_hasard_proposer), R.drawable.ic_de, false, () -> {
                 List<Titre> l = pourToi();
                 if (l.isEmpty()) { dire(Mots.de(R.string.catalogues_pas_recus)); return; }
@@ -1982,8 +1985,6 @@ public final class Home extends Activity {
     private Runnable refaireAmis;
     private Ami.Portrait portraitAmi;
     private FrameLayout pileAmis;
-    private android.widget.PopupWindow bulle;
-    private android.graphics.Rect ancreBulle;
     private boolean horsLigne;
 
     private boolean amisVoulus() { return reglages.getBoolean("discordAmis", false) && Discord.connecte(this); }
@@ -2013,14 +2014,7 @@ public final class Home extends Activity {
 
     /** Le bouton double : autant de photos d'amis connectés que possible sur deux cases. Le toucher ouvre la bulle. */
     private void poserPile() {
-        boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
-        float t = bas ? tailleDock() : 48, trou = bas ? 23 * echelleDock() : 12;
-        pileAmis = new FrameLayout(this);
-        pileAmis.setBackground(Ui.appui(this, Ui.SURFACE, t / 2));
-        pileAmis.setFocusable(true);
-        pileAmis.setOnClickListener(v -> bulleAmis());
-        LinearLayout ou = bas ? outils : ronds;
-        ou.addView(pileAmis, Ui.lp(this, 2 * t + trou, t, ou.getChildCount() == 0 && !bas ? 0 : trou, 0));
+        pileAmis = poserDouble(this::bulleAmis);
         garnirPile();
     }
 
@@ -2037,14 +2031,11 @@ public final class Home extends Activity {
         if (pileAmis == null) return;
         pileAmis.removeAllViews();
         List<Ami> l = connectes();
-        boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
-        float t = bas ? tailleDock() : 48, large = 2 * t + (bas ? 23 * echelleDock() : 12);
+        float t = hautDouble(), large = largeDouble();
         float p = t * .84f, marge = (t - p) / 2, place = large - 2 * marge - p;
         pileAmis.setContentDescription(amisVoulus() && !prive.mode() && Discord.enLigne() ? Mots.de(R.string.amis_nombre, nombre(l.size())) : Mots.de(R.string.amis_discord));
         if (l.isEmpty()) {
-            ImageView v = new ImageView(this);
-            v.setImageResource(R.drawable.ic_amis); v.setColorFilter(Ui.DOUX);
-            pileAmis.addView(v, Ui.fp(Ui.dp(this, t * .54f), Ui.dp(this, t * .54f), Gravity.CENTER));
+            iconeDouble(pileAmis, R.drawable.ic_amis);
             return;
         }
         // Chaque photo garde environ sa moitié droite visible, celle qui porte le badge.
@@ -2061,54 +2052,18 @@ public final class Home extends Activity {
         }
     }
 
-    /** Une bulle ancrée au bouton, façon infobulle riche de Material : elle se ferme en touchant ailleurs. */
     private void bulleAmis() {
         if (!amisVoulus() || prive.mode()) { amis(); return; }
-        fermerBulle();
-        int[] o = new int[2];
-        pileAmis.getLocationInWindow(o);
-        ancreBulle = new android.graphics.Rect(o[0], o[1], o[0] + pileAmis.getWidth(), o[1] + pileAmis.getHeight());
-        android.widget.PopupWindow b = new android.widget.PopupWindow(this);
-        b.setBackgroundDrawable(Ui.forme(this, Ui.CARTE, 16));
-        b.setElevation(Ui.dp(this, 6));
-        b.setFocusable(true); b.setOutsideTouchable(true);
-        b.setAnimationStyle(android.R.style.Animation_Dialog);
-        b.setOnDismissListener(() -> { if (bulle == b) bulle = null; });
-        b.setContentView(new android.widget.ScrollView(this)); // Android ignore un nouveau contenu une fois la bulle montrée : seul le sien change
-        bulle = b;
-        garnirBulle();
-        WindowInsetsController c = b.getContentView().getWindowInsetsController(); // la fenêtre de la bulle ne doit pas ramener la barre d'état
-        if (c != null) { c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); c.hide(WindowInsets.Type.statusBars()); }
+        ouvrirBulle(pileAmis, this::contenuAmis);
     }
 
-    private void fermerBulle() { if (bulle != null) bulle.dismiss(); }
-
-    private void garnirBulle() {
-        if (bulle == null) return;
-        if (!amisVoulus() || prive.mode()) { fermerBulle(); return; }
+    private LinearLayout contenuAmis() {
+        if (!amisVoulus() || prive.mode()) return null;
         List<Ami> la = connectes();
-        LinearLayout p = Ui.pile(this, true);
-        p.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 8));
-        TextView t = Ui.texte(this, Discord.enLigne() ? nombre(la.size()) : Mots.de(R.string.discord_connexion), 18, Ui.ENCRE, 3);
-        t.setAccessibilityHeading(true);
-        p.addView(t);
+        LinearLayout p = pageBulle(Discord.enLigne() ? nombre(la.size()) : Mots.de(R.string.discord_connexion));
         for (Ami a : la) p.addView(ligneBulle(a), Ui.lp(this, Ui.M, Ui.W, 0, 12));
-        p.addView(Ui.bouton(this, Mots.de(R.string.amis_tous), Ui.CARTE, Ui.SOLEIL, 48, 16, v -> { fermerBulle(); amis(); }), Ui.lp(this, Ui.W, Ui.W, -14, 6));
-        android.widget.ScrollView d = (android.widget.ScrollView) bulle.getContentView();
-        d.removeAllViews(); d.addView(p);
-
-        // Sous le bouton s'il y a la place, sinon au-dessus.
-        int large = Ui.dp(this, 320), ecart = Ui.dp(this, 8), bord = Ui.dp(this, 16);
-        android.graphics.Insets s = racine.getRootWindowInsets() == null ? android.graphics.Insets.NONE : racine.getRootWindowInsets().getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-        d.measure(View.MeasureSpec.makeMeasureSpec(large, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED);
-        View fenetre = racine.getRootView();
-        int dessous = fenetre.getHeight() - s.bottom - bord - ancreBulle.bottom - ecart, dessus = ancreBulle.top - ecart - s.top - bord;
-        boolean enBas = d.getMeasuredHeight() <= dessous || dessous >= dessus;
-        int haut = Math.min(d.getMeasuredHeight(), enBas ? dessous : dessus);
-        int x = Math.max(s.left + bord, Math.min(ancreBulle.centerX() - large / 2, fenetre.getWidth() - s.right - bord - large));
-        int y = enBas ? ancreBulle.bottom + ecart : ancreBulle.top - ecart - haut;
-        if (bulle.isShowing()) bulle.update(x, y, large, haut);
-        else { bulle.setWidth(large); bulle.setHeight(haut); bulle.showAtLocation(racine, Gravity.TOP | Gravity.LEFT, x, y); }
+        actionBulle(p, Mots.de(R.string.amis_tous), this::amis);
+        return p;
     }
 
     private View ligneBulle(Ami a) {
@@ -2134,6 +2089,283 @@ public final class Home extends Activity {
         l.setFocusable(true);
         l.setContentDescription(a.nom + ", " + sous + (a.regarde.isEmpty() ? "" : ", " + Mots.de(R.string.regarde, a.regarde)));
         return l;
+    }
+
+    // ---- Tuiles de deux cases : un coup d'œil sur la tuile, le détail dans une bulle
+
+    private FrameLayout tuileDirects, tuileSoiree;
+    private android.widget.PopupWindow bulle;
+    private android.graphics.Rect ancreBulle;
+    /** Refait le contenu de la bulle ouverte. Rend null quand elle n'a plus rien à montrer. */
+    private java.util.function.Supplier<LinearLayout> contenuBulle;
+
+    private float hautDouble() { return barreBas() && reglages.getBoolean("outilsBas", false) ? tailleDock() : 48; }
+    private float trouDouble() { return barreBas() && reglages.getBoolean("outilsBas", false) ? 23 * echelleDock() : 12; }
+    private float largeDouble() { return 2 * hautDouble() + trouDouble(); }
+
+    private FrameLayout poserDouble(Runnable toucher) {
+        boolean bas = barreBas() && reglages.getBoolean("outilsBas", false);
+        FrameLayout f = new FrameLayout(this);
+        f.setBackground(Ui.appui(this, Ui.SURFACE, hautDouble() / 2));
+        f.setFocusable(true);
+        f.setOnClickListener(v -> toucher.run());
+        LinearLayout ou = bas ? outils : ronds;
+        ou.addView(f, Ui.lp(this, largeDouble(), hautDouble(), ou.getChildCount() == 0 && !bas ? 0 : trouDouble(), 0));
+        return f;
+    }
+
+    /** Rien à montrer : l'icône seule. */
+    private void iconeDouble(FrameLayout f, int icone) {
+        ImageView v = new ImageView(this);
+        v.setImageResource(icone); v.setColorFilter(Ui.DOUX);
+        int c = Ui.dp(this, hautDouble() * .54f);
+        f.addView(v, Ui.fp(c, c, Gravity.CENTER));
+    }
+
+    /** Une bulle ancrée au bouton, façon infobulle riche de Material : elle se ferme en touchant ailleurs. */
+    private void ouvrirBulle(View ancre, java.util.function.Supplier<LinearLayout> contenu) {
+        fermerBulle();
+        int[] o = new int[2];
+        ancre.getLocationInWindow(o);
+        ancreBulle = new android.graphics.Rect(o[0], o[1], o[0] + ancre.getWidth(), o[1] + ancre.getHeight());
+        android.widget.PopupWindow b = new android.widget.PopupWindow(this);
+        b.setBackgroundDrawable(Ui.forme(this, Ui.CARTE, 16));
+        b.setElevation(Ui.dp(this, 6));
+        b.setFocusable(true); b.setOutsideTouchable(true);
+        b.setAnimationStyle(android.R.style.Animation_Dialog);
+        b.setOnDismissListener(() -> { if (bulle == b) bulle = null; });
+        b.setContentView(new android.widget.ScrollView(this)); // Android ignore un nouveau contenu une fois la bulle montrée : seul le sien change
+        bulle = b; contenuBulle = contenu;
+        garnirBulle();
+        WindowInsetsController c = b.getContentView().getWindowInsetsController(); // la fenêtre de la bulle ne doit pas ramener la barre d'état
+        if (c != null) { c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); c.hide(WindowInsets.Type.statusBars()); }
+    }
+
+    private void fermerBulle() { if (bulle != null) bulle.dismiss(); }
+
+    private LinearLayout pageBulle(String titre) {
+        LinearLayout p = Ui.pile(this, true);
+        p.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 8));
+        TextView t = Ui.texte(this, titre, 18, Ui.ENCRE, 3);
+        t.setAccessibilityHeading(true);
+        p.addView(t);
+        return p;
+    }
+
+    private void actionBulle(LinearLayout p, String nom, Runnable action) {
+        p.addView(Ui.bouton(this, nom, Ui.CARTE, Ui.SOLEIL, 48, 16, v -> { fermerBulle(); action.run(); }), Ui.lp(this, Ui.W, Ui.W, -14, 6));
+    }
+
+    private void garnirBulle() {
+        if (bulle == null) return;
+        LinearLayout p = contenuBulle.get();
+        if (p == null) { fermerBulle(); return; }
+        android.widget.ScrollView d = (android.widget.ScrollView) bulle.getContentView();
+        d.removeAllViews(); d.addView(p);
+
+        // Sous le bouton s'il y a la place, sinon au-dessus.
+        int large = Ui.dp(this, 320), ecart = Ui.dp(this, 8), bord = Ui.dp(this, 16);
+        android.graphics.Insets s = racine.getRootWindowInsets() == null ? android.graphics.Insets.NONE : racine.getRootWindowInsets().getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+        d.measure(View.MeasureSpec.makeMeasureSpec(large, View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED);
+        View fenetre = racine.getRootView();
+        int dessous = fenetre.getHeight() - s.bottom - bord - ancreBulle.bottom - ecart, dessus = ancreBulle.top - ecart - s.top - bord;
+        boolean enBas = d.getMeasuredHeight() <= dessous || dessous >= dessus;
+        int haut = Math.min(d.getMeasuredHeight(), enBas ? dessous : dessus);
+        int x = Math.max(s.left + bord, Math.min(ancreBulle.centerX() - large / 2, fenetre.getWidth() - s.right - bord - large));
+        int y = enBas ? ancreBulle.bottom + ecart : ancreBulle.top - ecart - haut;
+        if (bulle.isShowing()) bulle.update(x, y, large, haut);
+        else { bulle.setWidth(large); bulle.setHeight(haut); bulle.showAtLocation(racine, Gravity.TOP | Gravity.LEFT, x, y); }
+    }
+
+    // Directs Twitch : les chaînes ajoutées à l'accueil. L'image publique ne donne ni titre, ni jeu, ni nombre de spectateurs.
+
+    private void poserDirects() {
+        tuileDirects = poserDouble(() -> { if (!twitch() || prive.mode()) suivis(); else ouvrirBulle(tuileDirects, this::contenuDirects); });
+        garnirDirects();
+    }
+
+    private List<String> directs() {
+        List<String> l = new ArrayList<>();
+        if (twitch() && !prive.mode()) for (String c : nomsChaines()) if (Direct.enDirect(c)) l.add(c);
+        return l;
+    }
+
+    private String nombreDirects(int n) {
+        if (n > 0) return Mots.nombre(R.plurals.directs_nombre, n, n);
+        for (String c : nomsChaines()) if (!Direct.connue(c)) return Mots.de(R.string.statut_inconnu);
+        return Mots.de(R.string.directs_aucun);
+    }
+
+    private ImageView vignette(String chaine, float rayon) {
+        ImageView v = new ImageView(this);
+        v.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        v.setBackgroundColor(Ui.FOND);
+        v.setImageBitmap(Direct.vignette(chaine));
+        Ui.arrondir(v, rayon);
+        return v;
+    }
+
+    private void garnirDirects() {
+        if (tuileDirects == null) return;
+        tuileDirects.removeAllViews();
+        List<String> l = directs();
+        tuileDirects.setContentDescription(!twitch() || prive.mode() ? Mots.de(R.string.directs_twitch) : Mots.de(R.string.valeur_de, "Twitch", nombreDirects(l.size())));
+        if (l.isEmpty()) { iconeDouble(tuileDirects, R.drawable.ic_directs); return; }
+        float t = hautDouble(), h = t * .6f, w = t * .84f, debut = t * .22f, compte = t * .56f, fin = t * .12f;
+        int n = Math.min(3, l.size());
+        float pas = n == 1 ? 0 : Math.min(t * .28f, (largeDouble() - debut - compte - fin - w) / (n - 1));
+        for (int i = n - 1; i >= 0; i--) { // la première se pose en dernier, au-dessus
+            FrameLayout cadre = new FrameLayout(this);
+            int bord = Ui.dp(this, 1.5f);
+            cadre.setPadding(bord, bord, bord, bord); cadre.setBackground(Ui.forme(this, Ui.SURFACE, 8));
+            cadre.addView(vignette(l.get(i), 6.5f), Ui.fp(Ui.M, Ui.M, 0));
+            FrameLayout.LayoutParams q = Ui.fp(Ui.dp(this, w), Ui.dp(this, h), Gravity.CENTER_VERTICAL | Gravity.LEFT);
+            q.leftMargin = Ui.dp(this, debut + pas * i);
+            tuileDirects.addView(cadre, q);
+        }
+        LinearLayout c = Ui.pile(this, false);
+        c.setGravity(Gravity.CENTER);
+        View point = new View(this);
+        point.setBackground(Ui.forme(this, ROUGE_DIRECT, 3.5f));
+        c.addView(point, Ui.lp(this, 7, 7, 0, 0));
+        c.addView(Ui.texte(this, String.valueOf(l.size()), 15, Ui.ENCRE, 3), Ui.lp(this, Ui.W, Ui.W, 4, 0));
+        FrameLayout.LayoutParams m = Ui.fp(Ui.dp(this, compte), Ui.M, Gravity.RIGHT);
+        m.rightMargin = Ui.dp(this, fin);
+        tuileDirects.addView(c, m);
+    }
+
+    /** Plus clair que celui des badges : ici, il se pose directement sur la tuile. */
+    private static final int ROUGE_DIRECT = 0xFFFF5A5F;
+
+    private LinearLayout contenuDirects() {
+        if (!twitch() || prive.mode()) return null;
+        List<String> l = directs();
+        boolean vide = nomsChaines().isEmpty();
+        LinearLayout p = pageBulle(vide ? Mots.de(R.string.directs_twitch) : nombreDirects(l.size()));
+        if (vide) {
+            p.addView(Ui.texte(this, Mots.de(R.string.directs_vide), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+            actionBulle(p, Mots.de(R.string.chaine_ajouter), this::ajouterChaines);
+            return p;
+        }
+        for (String c : l) {
+            LinearLayout r = Ui.pile(this, false);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setBackground(Ui.appui(this, Ui.CARTE, 10));
+            r.addView(vignette(c, 8), Ui.lp(this, 96, 54, 0, 0));
+            LinearLayout d = Ui.pile(this, true);
+            TextView n = Ui.texte(this, c, 17, Ui.ENCRE, 2);
+            n.setSingleLine(); n.setEllipsize(TextUtils.TruncateAt.END);
+            d.addView(n);
+            LinearLayout e = Ui.pile(this, false);
+            e.setGravity(Gravity.CENTER_VERTICAL);
+            View point = new View(this);
+            point.setBackground(Ui.forme(this, ROUGE_DIRECT, 4));
+            e.addView(point, Ui.lp(this, 8, 8, 0, 0));
+            e.addView(Ui.texte(this, Mots.de(R.string.en_direct), 15, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 6, 0));
+            d.addView(e, Ui.lp(this, Ui.W, Ui.W, 0, 4));
+            LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
+            q.leftMargin = Ui.dp(this, 12);
+            r.addView(d, q);
+            r.setFocusable(true);
+            r.setContentDescription(c + ", " + Mots.de(R.string.en_direct));
+            r.setOnClickListener(v -> { fermerBulle(); ouvrirChaine(c); });
+            p.addView(r, Ui.lp(this, Ui.M, Ui.W, 0, 12));
+        }
+        actionBulle(p, Mots.de(R.string.mes_suivis), this::suivis);
+        return p;
+    }
+
+    // Fin de soirée : le temps avant la pause du minuteur, et ce qui tient dedans
+
+    private void poserSoiree() {
+        tuileSoiree = poserDouble(() -> { if (Minuteur.fin(this) == 0) soiree(false); else ouvrirBulle(tuileSoiree, this::contenuSoiree); });
+        garnirSoiree();
+    }
+
+    private static int minutesAvant(long fin) { return (int) Math.max(1, (fin - System.currentTimeMillis() + 59_999) / 60_000); }
+
+    private void garnirSoiree() {
+        if (tuileSoiree == null) return;
+        tuileSoiree.removeAllViews();
+        long fin = Minuteur.fin(this);
+        if (fin == 0) {
+            tuileSoiree.setContentDescription(Mots.de(R.string.fin_soiree) + ", " + Mots.de(R.string.pas_de_minuteur));
+            iconeDouble(tuileSoiree, R.drawable.ic_lune);
+            return;
+        }
+        String reste = Mots.duree(minutesAvant(fin));
+        tuileSoiree.setContentDescription(Mots.de(R.string.pause_dans, reste));
+        float t = hautDouble(), a = t * .66f, marge = (t - a) / 2;
+        FrameLayout rond = new FrameLayout(this);
+        rond.addView(new Anneau(this, Minuteur.part(this)), Ui.fp(Ui.M, Ui.M, 0));
+        ImageView lune = new ImageView(this);
+        lune.setImageResource(R.drawable.ic_lune); lune.setColorFilter(Ui.ENCRE);
+        rond.addView(lune, Ui.fp(Ui.dp(this, a * .5f), Ui.dp(this, a * .5f), Gravity.CENTER));
+        FrameLayout.LayoutParams q = Ui.fp(Ui.dp(this, a), Ui.dp(this, a), Gravity.CENTER_VERTICAL | Gravity.LEFT);
+        q.leftMargin = Ui.dp(this, marge);
+        tuileSoiree.addView(rond, q);
+        TextView x = Ui.texte(this, reste, 15, Ui.ENCRE, 3);
+        x.setGravity(Gravity.CENTER); x.setMaxLines(1);
+        x.setAutoSizeTextTypeUniformWithConfiguration(9, Math.max(10, Math.round(x.getTextSize() / getResources().getDisplayMetrics().density)), 1, android.util.TypedValue.COMPLEX_UNIT_DIP); // « 11 h 45 » en grands caractères
+        FrameLayout.LayoutParams m = Ui.fp(Ui.dp(this, largeDouble() - marge - a - 4 - t * .2f), Ui.M, Gravity.RIGHT);
+        m.rightMargin = Ui.dp(this, t * .2f);
+        tuileSoiree.addView(x, m);
+    }
+
+    private LinearLayout contenuSoiree() {
+        long fin = Minuteur.fin(this), t = System.currentTimeMillis();
+        if (fin == 0) return null;
+        LinearLayout p = pageBulle(Mots.de(R.string.pause_dans, Mots.duree(minutesAvant(fin))));
+        // Un titre laissé il y a longtemps n'est sans doute pas celui de ce soir. Sans sa durée, seul le temps restant est sûr.
+        Titre v = prive.mode() || prive.vus.isEmpty() ? null : prive.vus.get(0);
+        boolean connu = v != null && t - v.vu < 6 * 3600_000L && v.duree > 0 && v.position <= v.duree;
+        boolean serie = connu && (v.serie || !v.episode.isEmpty());
+        Soiree s = connu ? new Soiree(fin - t, v.position, v.duree, serie) : null;
+        if (s != null && (serie || s.reste > 0)) {
+            if (serie) { // la phrase nomme déjà un film
+                TextView n = Ui.texte(this, episode(v).isEmpty() ? v.titre() : v.titre() + " · " + episode(v), 15, Ui.DOUX, 1);
+                n.setMaxLines(2); n.setEllipsize(TextUtils.TruncateAt.END);
+                p.addView(n, Ui.lp(this, Ui.W, Ui.W, 0, 6));
+            }
+            p.addView(Ui.texte(this, tient(s, v, serie), 16, Ui.ENCRE, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
+        } else s = null;
+        LinearLayout barre = Ui.pile(this, false);
+        if (s == null) {
+            float part = Minuteur.part(this);
+            segment(barre, 1 - part, Ui.SURFACE); segment(barre, part, Ui.SOLEIL);
+        } else {
+            segment(barre, Math.min(s.reste, fin - t), Ui.SOLEIL);
+            int suite = Ui.SOLEIL & 0xFFFFFF | 0x99000000;
+            if (s.episodes > 8) segment(barre, s.episodes * v.duree, suite); // trop fins pour être comptés
+            else for (int i = 0; i < s.episodes; i++) segment(barre, v.duree, suite);
+            segment(barre, s.libre, Ui.SURFACE);
+        }
+        barre.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        p.addView(barre, Ui.lp(this, Ui.M, 10, 0, 14));
+        LinearLayout heures = Ui.pile(this, false);
+        if (s != null) heures.addView(Ui.texte(this, Mots.heure(t), 14, Ui.DOUX, 1));
+        TextView a = Ui.texte(this, Mots.de(R.string.pause_a, Mots.heure(fin)), 14, Ui.DOUX, 1);
+        a.setGravity(Gravity.END);
+        heures.addView(a, new LinearLayout.LayoutParams(0, Ui.W, 1));
+        p.addView(heures, Ui.lp(this, Ui.M, Ui.W, 0, 6));
+        actionBulle(p, Mots.de(R.string.minuteur_changer), () -> soiree(false));
+        return p;
+    }
+
+    private void segment(LinearLayout barre, float poids, int couleur) {
+        if (poids <= 0) return;
+        View v = new View(this);
+        v.setBackground(Ui.forme(this, couleur, 3));
+        LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.M, poids);
+        if (barre.getChildCount() > 0) q.leftMargin = Ui.dp(this, 3);
+        barre.addView(v, q);
+    }
+
+    private static String tient(Soiree s, Titre t, boolean serie) {
+        if (s.manque > 0) return serie ? Mots.de(R.string.manque_episode, minutes(s.manque)) : Mots.de(R.string.manque_film, minutes(s.manque), t.titre());
+        if (!serie) return Mots.de(R.string.finir_film, t.titre());
+        if (s.reste == 0) return s.episodes == 0 ? Mots.de(R.string.episode_trop_long) : Mots.nombre(R.plurals.episodes_entiers, s.episodes, s.episodes);
+        return s.episodes == 0 ? Mots.de(R.string.finir_episode) : Mots.nombre(R.plurals.finir_puis, s.episodes, s.episodes);
     }
 
     private void amis() {

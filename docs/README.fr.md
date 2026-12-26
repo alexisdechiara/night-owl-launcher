@@ -60,7 +60,8 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 - Huit langues : anglais, français, espagnol, portugais, hindi, indonésien, russe et chinois simplifié. L'appli suit la langue de la tablette, et Android 13 ou plus récent permet d'en choisir une pour cette appli seulement. Les traductions sont faites par une IA et n'ont pas été relues par des locuteurs natifs : les corrections sont bienvenues.
 - Quatre dispositions, neuf jeux de couleurs dont celui d'Android, trois tailles de texte.
 - Une couleur principale qui suit le thème, le jour de la semaine (sept couleurs à choisir) ou la grande image.
-- Les accès rapides en haut de l'écran : dix-neuf boutons au choix, rangés en les faisant glisser.
+- Les accès rapides en haut de l'écran : vingt et un boutons au choix, rangés en les faisant glisser.
+- Deux boutons doubles avec une bulle : « Directs Twitch » empile les images des chaînes ajoutées qui sont en direct, et « Fin de soirée » montre le temps avant la pause du minuteur, avec les épisodes qui tiennent encore dedans. Quand la plateforme ne donne pas la durée de la vidéo, seul le temps restant s'affiche.
 - Les applis épinglées dans la barre du bas.
 - L'ordre, le nom et la présence de chaque rangée, la forme et la taille des logos, les textes affichés.
 - Un état des services : appli installée, catalogue reçu, suivi actif.

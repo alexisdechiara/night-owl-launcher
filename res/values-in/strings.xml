@@ -215,6 +215,28 @@
     <string name="pile_long">Foto teman Discord yang online</string>
     <string name="ami_discord">Seorang teman Discord</string>
     <string name="ami_discord_statut">Seorang teman Discord dan statusnya</string>
+    <string name="directs_twitch">Live Twitch</string>
+    <string name="directs_twitch_long">Channel yang live di Twitch</string>
+    <string name="directs_aucun">Tidak ada yang live</string>
+    <string name="directs_vide">Tambahkan channel untuk melihat siapa yang live di sini.</string>
+    <string name="fin_soiree">Akhir malam</string>
+    <string name="fin_soiree_long">Waktu sebelum jeda dan apa yang masih muat</string>
+    <string name="pause_dans">Jeda dalam %1$s</string>
+    <string name="minuteur_changer">Ubah timer</string>
+    <string name="finir_film">Kamu bisa menyelesaikan “%1$s”.</string>
+    <string name="finir_episode">Kamu bisa menyelesaikan episodemu.</string>
+    <string name="episode_trop_long">Waktunya tidak cukup untuk satu episode penuh.</string>
+    <string name="manque_film">Kurang %1$s untuk menyelesaikan “%2$s”.</string>
+    <string name="manque_episode">Kurang %1$s untuk menyelesaikan episodemu.</string>
+    <plurals name="directs_nombre">
+        <item quantity="other">%1$d live</item>
+    </plurals>
+    <plurals name="episodes_entiers">
+        <item quantity="other">Kamu bisa menonton %1$d episode penuh.</item>
+    </plurals>
+    <plurals name="finir_puis">
+        <item quantity="other">Kamu bisa menyelesaikan episodemu dan menonton %1$d lagi.</item>
+    </plurals>
     <string name="tiroir">Panel aplikasi</string>
     <string name="parametres_android">Setelan Android</string>
     <string name="parametres_android_long">Setelan Android</string>

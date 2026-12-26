@@ -216,6 +216,31 @@
     <string name="pile_long">Photos des amis Discord connectés</string>
     <string name="ami_discord">Un ami Discord</string>
     <string name="ami_discord_statut">Un ami Discord et son statut</string>
+    <string name="directs_twitch">Directs Twitch</string>
+    <string name="directs_twitch_long">Chaînes en direct sur Twitch</string>
+    <string name="directs_aucun">Personne n\'est en direct</string>
+    <string name="directs_vide">Ajoute tes chaînes pour voir ici qui est en direct.</string>
+    <string name="fin_soiree">Fin de soirée</string>
+    <string name="fin_soiree_long">Temps avant la pause, et ce qui tient dedans</string>
+    <string name="pause_dans">Pause dans %1$s</string>
+    <string name="minuteur_changer">Changer le minuteur</string>
+    <string name="finir_film">Tu peux finir «\u00A0%1$s\u00A0».</string>
+    <string name="finir_episode">Tu peux finir ton épisode.</string>
+    <string name="episode_trop_long">Pas assez de temps pour un épisode entier.</string>
+    <string name="manque_film">Il manquera %1$s pour finir «\u00A0%2$s\u00A0».</string>
+    <string name="manque_episode">Il manquera %1$s pour finir ton épisode.</string>
+    <plurals name="directs_nombre">
+        <item quantity="one">%1$d en direct</item>
+        <item quantity="other">%1$d en direct</item>
+    </plurals>
+    <plurals name="episodes_entiers">
+        <item quantity="one">Tu peux voir %1$d épisode entier.</item>
+        <item quantity="other">Tu peux voir %1$d épisodes entiers.</item>
+    </plurals>
+    <plurals name="finir_puis">
+        <item quantity="one">Tu peux finir ton épisode et en voir %1$d autre.</item>
+        <item quantity="other">Tu peux finir ton épisode et en voir %1$d autres.</item>
+    </plurals>
     <string name="tiroir">Tiroir d\'applis</string>
     <string name="parametres_android">Paramètres Android</string>
     <string name="parametres_android_long">Paramètres d\'Android</string>

@@ -34,6 +34,9 @@ final class Direct {
     static boolean connue(String c) { return ETATS.containsKey(c); }
     static void oublierDelai() { dernier = 0; }
 
+    /** La dernière image du direct, ou null. Pour l'afficher ailleurs que dans la rangée, qui garde sa vue. */
+    static Bitmap vignette(String c) { return IMAGES.get(c); }
+
     static void montrer(String c, ImageView v) { VUES.put(c, new WeakReference<>(v)); v.setImageBitmap(IMAGES.get(c)); }
 
     /** suite n'est appelée que si une chaîne a commencé ou fini son direct. */

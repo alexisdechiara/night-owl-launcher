@@ -60,7 +60,8 @@ Aplikasi ini dirancang untuk Pixel C dengan LineageOS 22.2 (Android 15). Ini pro
 - Delapan bahasa: Inggris, Prancis, Spanyol, Portugis, Hindi, Indonesia, Rusia, dan Tionghoa sederhana. Aplikasi mengikuti bahasa tablet, dan Android 13 atau lebih baru memungkinkan memilih bahasa khusus untuk aplikasi ini. Terjemahan dibuat oleh AI dan belum ditinjau penutur asli: koreksi sangat diterima.
 - Empat tata letak, sembilan tema warna termasuk tema Android, dan tiga ukuran teks.
 - Warna utama yang mengikuti tema, hari dalam seminggu (tujuh warna bisa dipilih), atau gambar besar.
-- Akses cepat di bagian atas layar: sembilan belas tombol untuk dipilih, diurutkan dengan menyeret.
+- Akses cepat di bagian atas layar: dua puluh satu tombol untuk dipilih, diurutkan dengan menyeret.
+- Dua tombol ganda dengan balon: “Live Twitch” menumpuk gambar channel tambahanmu yang sedang live, dan “Akhir malam” menampilkan waktu sebelum timer tidur menjeda video, beserta episode yang masih muat. Jika platform tidak memberikan durasi video, hanya sisa waktu yang ditampilkan.
 - Aplikasi yang disematkan di bilah bawah.
 - Urutan, nama, dan visibilitas setiap baris, bentuk dan ukuran logo, teks yang ditampilkan.
 - Halaman status layanan: aplikasi terpasang, katalog diterima, pelacakan pemutaran aktif.
