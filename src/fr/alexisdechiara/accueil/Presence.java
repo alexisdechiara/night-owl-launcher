@@ -14,7 +14,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-/** Option éteinte au départ. Choisit, parmi les plateformes de l'accueil, celle que Discord montre à tes amis. */
+/** Option éteinte au départ. Choisit, parmi les plateformes de l'accueil et Firefox, celle que Discord montre à tes amis. */
 final class Presence {
     /** Discord refuse un texte plus long, ou d'une seule lettre. */
     private static final int LONGUEUR = 128;
@@ -55,6 +55,7 @@ final class Presence {
     static Affichage.Brute brute() { return courante() == null ? null : brute; }
 
     static boolean permise(SharedPreferences r, String paquet) {
+        if (Navigateur.est(paquet) && !Navigateur.permis(r, paquet)) return false;
         return !r.getStringSet("discordSans", Collections.emptySet()).contains(paquet) && !r.getStringSet("discretes", Collections.emptySet()).contains(paquet);
     }
 
@@ -82,15 +83,18 @@ final class Presence {
         SharedPreferences r = prive.reglages();
         if (!active(r) || prive.mode() || !Discord.connecte(s)) { arreter(s); return; }
         long t = System.currentTimeMillis();
-        boolean enPause = false;
+        boolean enPause = false, cacher = false;
         for (MediaController m : l) {
             String paquet = m.getPackageName();
-            Plat p = plat(paquet);
+            boolean web = Navigateur.est(paquet);
+            Plat p = web ? null : plat(paquet);
             PlaybackState e = m.getPlaybackState();
-            if (p == null || e == null || !permise(r, paquet)) continue;
+            if (p == null && !web || e == null || !permise(r, paquet)) continue;
             boolean joue = e.getState() == PlaybackState.STATE_PLAYING || e.getState() == PlaybackState.STATE_BUFFERING;
             if (!joue) { enPause |= courante != null && paquet.equals(courante.paquet) && e.getState() == PlaybackState.STATE_PAUSED; continue; }
-            Affichage.Brute x = lire(s, prive, p, paquet, m.getMetadata());
+            Affichage.Brute x = web ? Navigateur.lire(s, prive, paquet, m.getMetadata()) : lire(s, prive, p, paquet, m.getMetadata());
+            // Un onglet privé vient de prendre la suite : l'ancien titre ne doit pas rester.
+            if (x == null) { cacher |= courante != null && paquet.equals(courante.paquet); continue; }
             // Le même titre garde son heure de début, sinon le temps passé repartirait de zéro.
             if (brute == null || !paquet.equals(brute.paquet) || !x.titre.equals(brute.titre) || !x.info.equals(brute.info)) depuis = t;
             brute = x;
@@ -100,7 +104,7 @@ final class Presence {
             Discord.montrer(s, courante);
             return;
         }
-        if (courante != null && (!permise(r, courante.paquet) || t - vueA > (enPause ? PAUSE : FERMEE))) { arreter(s); return; }
+        if (courante != null && (cacher || !permise(r, courante.paquet) || t - vueA > (enPause ? PAUSE : FERMEE))) { arreter(s); return; }
         if (courante == null) return;
         // En pause, une barre qui avance mentirait. Les réglages changés entre-temps s'appliquent aussi.
         Lecture n = Affichage.composer(s, r, brute, courante.fin != 0 || Affichage.temps(r) != Affichage.ECOULE ? 0 : courante.debut, 0);

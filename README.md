@@ -29,6 +29,7 @@ Il a été conçu pour une Pixel C sous LineageOS 22.2 (Android 15). C'est un pr
 
 - Discord Rich Presence, éteint au départ : tes amis voient l'appli que tu utilises et l'appareil (« Twitch via Xtra sur tablette », par exemple), un badge de tablette ou de smartphone et, si tu veux, le titre, son affiche et la progression. Sans affiche, le logo de la plateforme prend sa place. L'accès rapide prend le logo de l'appli montrée, sinon celui de Discord, et ouvre les réglages.
 - L'affichage se personnalise avec un aperçu : la plateforme ou la vidéo en titre, le texte de chaque ligne, le logo ou l'affiche, le badge et le temps.
+- Les vidéos lues dans Firefox aussi, si tu l'allumes : un onglet ou une web app, avec le nom du site quand le titre de la page le donne. Le titre d'un onglet privé n'est jamais montré.
 - Tu choisis les applis à montrer. Les applis discrètes, les titres exclus et le mode privé ne sont jamais montrés.
 - Tes amis connectés, si tu l'actives : une liste avec leur photo et leur statut, un bouton rapide pour l'ami de ton choix, et trois photos avec le nombre de connectés à côté de l'heure. C'est un affichage, sans message ni appel. Discord te montre en ligne tant que l'accueil est affiché. Il ne donne pas l'activité de tes amis (leur jeu, leur musique) aux autres applis.
 
@@ -149,6 +150,7 @@ Le mode privé arrête l'historique, pas ces échanges. Quand tu ouvres un film,
 - Certaines plateformes n'ont pas de lien direct vers les titres. L'appli s'ouvre alors sur sa page de départ.
 - L'accueil ne peut pas voir si tu es connecté à un service. Tu le notes toi-même.
 - Le suivi des lectures dépend de ce que chaque plateforme communique à Android.
+- Firefox ne donne pas toujours le nom du site. Discord montre alors « Firefox » et le titre, et l'accueil ne peut pas trier les sites.
 - Sur la Pixel C, l'éclairage nocturne n'agit que si « Désactiver les superpositions matérielles » est activé dans les options pour les développeurs. Android l'oublie à chaque redémarrage.
 - Le minuteur demande une pause : une appli de vidéo peut l'ignorer. L'écran s'éteint ensuite selon le délai réglé dans Android.
 - La vraie barre des tâches d'Android ne peut pas rester affichée par une appli : celle du bas est une imitation. Les deux ont chacune leur liste d'applis, car Android réserve la sienne à son propre accueil.
