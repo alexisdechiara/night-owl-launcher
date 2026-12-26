@@ -1426,8 +1426,8 @@ public final class Home extends Activity {
         p.addView(Ui.texte(this, Mots.de(R.string.titres_aide), 18, Ui.DOUX, 1), Ui.lp(this, Ui.W, Ui.W, 0, 8));
 
         boolean coupe = prive.mode();
-        LinearLayout c = Ui.pile(this, true);
-        c.setBackground(Ui.forme(this, Ui.CARTE, 24)); c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
+        LinearLayout c = new Groupe(this);
+        c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
         p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 24));
         c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.titres_noter), !coupe, o -> basculerPrive()));
         texteDiscord(c, coupe ? Mots.de(R.string.titres_coupes) : Mots.de(R.string.titres_notes));
@@ -1767,6 +1767,7 @@ public final class Home extends Activity {
             vide = false;
             LinearLayout e = Ui.pile(this, false);
             e.setGravity(Gravity.CENTER_VERTICAL);
+            e.setTag(Groupe.LIGNE);
             e.addView(carre(x, 40, 10));
             boolean oui = !sans.contains(s);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
@@ -1928,10 +1929,14 @@ public final class Home extends Activity {
             int x = i;
             boolean oui = i == pris;
             TextView t = Ui.bouton(this, noms[i], oui ? Ui.CHOIX : Ui.SURFACE, oui ? Ui.ENCRE_CHOIX : Ui.ENCRE, 48, 16, v -> reglerDiscord(suite.apply(x)));
+            if (Ui.EXPRESSIF) {
+                t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(oui ? 0x40000000 : 0x40FFFFFF), Ui.reliee(this, oui ? Ui.SOLEIL : Ui.SURFACE, i, noms.length, oui, 24), Ui.reliee(this, -1, i, noms.length, oui, 24)));
+                if (oui) t.setTextColor(Ui.FOND);
+            }
             t.setPadding(0, 0, 0, 0);
-            t.setSelected(oui); t.setContentDescription(Mots.de(R.string.valeur_de, nom, noms[i]));
+            t.setSelected(oui); t.setContentDescription(Mots.de(R.string.valeur_de, nom, noms[i])); Perso.radio(t, oui);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
-            q.leftMargin = i == 0 ? 0 : Ui.dp(this, 8);
+            q.leftMargin = i == 0 ? 0 : Ui.dp(this, Ui.EXPRESSIF ? 2 : 8);
             l.addView(t, q);
         }
         c.addView(l, Ui.lp(this, Ui.M, Ui.W, 0, 10));
@@ -2165,7 +2170,7 @@ public final class Home extends Activity {
         if (!partis.isEmpty()) {
             LinearLayout c = carteDetente(p, Mots.de(R.string.hors_ligne));
             if (horsLigne) for (Ami a : partis) c.addView(ligneAmi(a), Ui.lp(this, Ui.M, Ui.W, 0, 6));
-            else c.addView(Ui.bouton(this, Mots.de(R.string.afficher_autres, partis.size()), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { horsLigne = true; if (refaireAmis != null) refaireAmis.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 10));
+            else c.addView(Ui.bouton(this, Mots.nombre(R.plurals.afficher_autres, partis.size(), partis.size()), Ui.SURFACE, Ui.ENCRE, 48, 17, v -> { horsLigne = true; if (refaireAmis != null) refaireAmis.run(); }), Ui.lp(this, Ui.W, Ui.W, 0, 10));
         }
         LinearLayout c = carteDetente(p, Mots.de(R.string.reglage));
         c.addView(Perso.ligneInterrupteur(this, Mots.de(R.string.amis_voir), voulus, o -> {
@@ -2180,6 +2185,7 @@ public final class Home extends Activity {
             if (o) ajouterAcces(e, "pile"); else { List<String> l = accesChoisis(); l.remove("pile"); e.putString("acces", String.join(",", l)); }
             e.apply();
             remplirRonds();
+            if (refaireAmis != null) refaireAmis.run();
         }), Ui.lp(this, Ui.M, Ui.W, 0, 0));
         texteDiscord(c, Mots.de(R.string.amis_confidentialite));
     }
@@ -2264,7 +2270,7 @@ public final class Home extends Activity {
                 refaire.run();
             });
             b.setBackground(Ui.appui(this, i == pris ? Ui.CHOIX : Ui.SURFACE, 20));
-            b.setPadding(0, 0, 0, 0); b.setSelected(i == pris);
+            b.setPadding(0, 0, 0, 0); b.setSelected(i == pris); Perso.radio(b, i == pris);
             LinearLayout.LayoutParams q = new LinearLayout.LayoutParams(0, Ui.W, 1);
             q.leftMargin = i % 4 == 0 ? 0 : Ui.dp(this, 10);
             l.addView(b, q);
@@ -2323,8 +2329,7 @@ public final class Home extends Activity {
         TextView t = Ui.texte(this, nom, 17, Ui.SOLEIL, 2);
         t.setPadding(Ui.dp(this, 16), 0, 0, 0); t.setAccessibilityHeading(true);
         p.addView(t, Ui.lp(this, Ui.W, Ui.W, 0, 24));
-        LinearLayout c = Ui.pile(this, true);
-        c.setBackground(Ui.forme(this, Ui.CARTE, 24));
+        LinearLayout c = new Groupe(this);
         c.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), Ui.dp(this, 18));
         p.addView(c, Ui.lp(this, Ui.M, Ui.W, 0, 10));
         return c;

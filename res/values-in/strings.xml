@@ -11,10 +11,7 @@
     <string name="plus_tard">Nanti</string>
     <string name="ouvrir_reglage">Buka setelan</string>
     <string name="personnaliser">Sesuaikan</string>
-    <string name="masquer">Sembunyikan</string>
     <string name="montrer">Tampilkan</string>
-    <string name="activer">Aktifkan</string>
-    <string name="active">Aktif</string>
     <string name="arreter">Hentikan</string>
     <string name="lancer">Mulai</string>
     <string name="effacer">Hapus</string>
@@ -318,7 +315,9 @@
     <string name="amis_tous">Semua temanku</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Ketuk seorang teman untuk menyimpan foto dan statusnya di akses cepat.</string>
-    <string name="afficher_autres">Tampilkan %1$d lainnya</string>
+    <plurals name="afficher_autres">
+        <item quantity="other">Tampilkan %1$d lainnya</item>
+    </plurals>
     <string name="reglage">Setelan</string>
     <string name="amis_photos">Foto bertumpuk di akses cepat</string>
     <string name="amis_confidentialite">Discord menampilkanmu online selama layar utama terbuka, dan satu menit sesudahnya. Daftar tetap di memori. Tidak ada yang ditulis ke tablet selain ID teman yang dipilih.</string>
@@ -524,7 +523,6 @@
     <string name="barre_cacher">Sembunyikan saat menggulir film ke bawah</string>
     <string name="barre_acces">Taruh akses cepat di dalamnya</string>
     <string name="meteo">Cuaca</string>
-    <string name="ville">Kota: %1$s</string>
     <string name="accueil_vie_privee">Layar utama dan privasi</string>
     <string name="accueil_defaut">Layar utama default</string>
     <string name="accueil_defaut_oui">Aplikasi ini adalah layar utamamu</string>
@@ -540,7 +538,7 @@
     <string name="encore_autoriser">Izinkan pemeriksaan malam</string>
     <string name="encore_autoriser_texte">Di daftar yang terbuka, ketuk “%1$s”, lalu aktifkan. Android menyebutnya akses luas. Layar utama hanya memakainya untuk menampilkan pertanyaan di atas video dan mematikan layar. Aplikasi tidak meminta untuk membaca layar.</string>
     <string name="services_connexions">Layanan dan koneksi</string>
-    <string name="services_aide">Ketuk layanan untuk membukanya dan masuk. Android menyembunyikan akun aplikasi lain: ketuk “Akun” untuk mencatat statusmu.</string>
+    <string name="services_aide">Ketuk layanan untuk membukanya dan masuk. Android menyembunyikan akun aplikasi lain: aktifkan tombol untuk mencatat bahwa kamu sudah masuk.</string>
     <string name="catalogues">Katalog film</string>
     <string name="catalogues_en_cours">Sedang diperbarui</string>
     <string name="catalogues_jamais">Belum pernah diterima</string>
@@ -558,7 +556,6 @@
     </plurals>
     <string name="avec_lien">%1$s, %2$d dengan tautan langsung</string>
     <string name="connecte">Sudah masuk</string>
-    <string name="compte_question">Akun?</string>
     <string name="services_autres">Layanan lain untuk diinstal</string>
     <string name="services_autres_aide">“Instal” membuka halamannya di toko aplikasimu. Setelah terinstal, aplikasi muncul sendiri di layar utama.</string>
     <string name="sans_recommandations">%1$s, tanpa rekomendasi</string>

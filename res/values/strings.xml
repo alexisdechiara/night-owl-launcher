@@ -11,10 +11,7 @@
     <string name="plus_tard">Later</string>
     <string name="ouvrir_reglage">Open the setting</string>
     <string name="personnaliser">Customize</string>
-    <string name="masquer">Hide</string>
     <string name="montrer">Show</string>
-    <string name="activer">Turn on</string>
-    <string name="active">On</string>
     <string name="arreter">Stop</string>
     <string name="lancer">Start</string>
     <string name="effacer">Clear</string>
@@ -320,7 +317,10 @@
     <string name="amis_tous">All my friends</string>
     <string name="amis_connectes">Online</string>
     <string name="ami_garder">Tap a friend to keep their picture and status in your shortcuts.</string>
-    <string name="afficher_autres">Show the other %1$d</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Show %1$d other</item>
+        <item quantity="other">Show the other %1$d</item>
+    </plurals>
     <string name="reglage">Settings</string>
     <string name="amis_photos">Stacked pictures in the shortcuts</string>
     <string name="amis_confidentialite">Discord shows you as online while the home screen is displayed, and for one minute after. The list stays in memory. Nothing is written to the tablet except the ID of the chosen friend.</string>
@@ -526,7 +526,6 @@
     <string name="barre_cacher">Hide it when scrolling down the movies</string>
     <string name="barre_acces">Put the shortcuts in it</string>
     <string name="meteo">Weather</string>
-    <string name="ville">City: %1$s</string>
     <string name="accueil_vie_privee">Home screen and privacy</string>
     <string name="accueil_defaut">Default home screen</string>
     <string name="accueil_defaut_oui">This app is your home screen</string>
@@ -542,7 +541,7 @@
     <string name="encore_autoriser">Allow the bedtime check</string>
     <string name="encore_autoriser_texte">In the list that opens, tap “%1$s”, then turn it on. Android presents it as broad access. The home screen only uses it to show the question over the video and turn off the screen. It doesn\'t ask to read the screen.</string>
     <string name="services_connexions">Services and connections</string>
-    <string name="services_aide">Tap a service to open it and sign in. Android hides the accounts of other apps: tap “Account” to note where you stand.</string>
+    <string name="services_aide">Tap a service to open it and sign in. Android hides the accounts of other apps: turn on the switch to note that you are signed in.</string>
     <string name="catalogues">Movie catalogs</string>
     <string name="catalogues_en_cours">Refreshing</string>
     <string name="catalogues_jamais">Never received</string>
@@ -561,7 +560,6 @@
     </plurals>
     <string name="avec_lien">%1$s, %2$d with a direct link</string>
     <string name="connecte">Signed in</string>
-    <string name="compte_question">Account?</string>
     <string name="services_autres">Other services to install</string>
     <string name="services_autres_aide">“Install” opens the page in your app store. Once installed, the app appears on the home screen by itself.</string>
     <string name="sans_recommandations">%1$s, without recommendations</string>

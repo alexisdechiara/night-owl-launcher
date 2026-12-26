@@ -22,6 +22,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 final class Ui {
+    /** Android 16 et plus suit Material 3 Expressive ; avant, l'accueil garde le style Material 3 d'Android 15. */
+    static final boolean EXPRESSIF = android.os.Build.VERSION.SDK_INT >= 36;
     static int FOND = 0xFF0C1A26, SURFACE = 0xFF1D3447, ENCRE = 0xFFF8F3E8, DOUX = 0xFFB5C3CE, SOLEIL = 0xFFF4B860;
     /** Fond des cartes, puis fond et texte d'un choix sélectionné. */
     static int CARTE = 0xFF152736, CHOIX = SOLEIL, ENCRE_CHOIX = FOND;
@@ -128,9 +130,9 @@ final class Ui {
     /** genre : 0 titre, 1 texte, 2 texte moyen, 3 texte fort. */
     static Typeface police(Context c, int genre) {
         if (titre == null && systeme) {
-            titre = police(c, true, 500); texte = police(c, false, 400); moyen = police(c, false, 500); fort = police(c, false, 500);
+            titre = police(c, true, EXPRESSIF ? 700 : 500); texte = police(c, false, 400); moyen = police(c, false, 500); fort = police(c, false, 500);
         } else if (titre == null) {
-            titre = police(c, "bricolage.ttf", 600); texte = police(c, "instrument.ttf", 400);
+            titre = police(c, "bricolage.ttf", EXPRESSIF ? 700 : 600); texte = police(c, "instrument.ttf", 400);
             moyen = police(c, "instrument.ttf", 500); fort = police(c, "instrument.ttf", 600);
         }
         return genre == 0 ? titre : genre == 1 ? texte : genre == 2 ? moyen : fort;
@@ -146,6 +148,14 @@ final class Ui {
     static Drawable forme(Context c, int couleur, float rayon) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(couleur); g.setCornerRadius(dp(c, rayon));
+        return g;
+    }
+
+    /** Le rang i sur n d'un groupe de boutons reliés : coins ronds aux deux bouts, et partout sur le choix pris. */
+    static GradientDrawable reliee(Context c, int couleur, int i, int n, boolean pris, float rayon) {
+        float r = dp(c, rayon), d = dp(c, 8), a = pris || i == 0 ? r : d, b = pris || i == n - 1 ? r : d;
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(couleur); g.setCornerRadii(new float[] {a, a, b, b, b, b, a, a});
         return g;
     }
 

@@ -17,6 +17,10 @@ final class Picto extends View {
 
     private int encre() { return pris ? Ui.ENCRE_CHOIX : Ui.ENCRE; }
     private int pale() { return encre() & 0xFFFFFF | 0x73000000; }
+    /** Sur une case déjà remplie de la couleur principale, l'accent passe à la couleur du texte pour rester visible. */
+    private boolean fondu() { return pris && Ui.CHOIX == Ui.SOLEIL; }
+    private int accent() { return fondu() ? Ui.ENCRE_CHOIX : Ui.SOLEIL; }
+    private int surAccent() { return fondu() ? Ui.CHOIX : Ui.FOND; }
     private void plein(int c) { p.setStyle(Paint.Style.FILL); p.setColor(c); }
     private void trait(int c, float e) { p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(e); p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeJoin(Paint.Join.ROUND); p.setColor(c); }
     private void bloc(float x, float y, float l, float h, float r) { k.drawRoundRect(x, y, x + l, y + h, r, r, p); }
@@ -38,11 +42,11 @@ final class Picto extends View {
         trait(encre(), 2.6f); k.drawCircle(36, 24, 18, p);
         double a = Math.toRadians(h % 12 * 30 - 90);
         k.drawLine(36, 24, 36 + (float) Math.cos(a) * 9, 24 + (float) Math.sin(a) * 9, p);
-        trait(Ui.SOLEIL, 2.6f); k.drawLine(36, 24, 36, 11.5f, p);
+        trait(accent(), 2.6f); k.drawLine(36, 24, 36, 11.5f, p);
     }
 
     private void part(float minutes) {
-        plein(Ui.SOLEIL & 0xFFFFFF | 0x8C000000); k.drawArc(18, 6, 54, 42, -90, minutes * 6, true, p);
+        plein(accent() & 0xFFFFFF | 0x8C000000); k.drawArc(18, 6, 54, 42, -90, minutes * 6, true, p);
         trait(encre(), 2.6f); k.drawCircle(36, 24, 18, p); k.drawLine(36, 24, 36, 11.5f, p);
     }
 
@@ -83,15 +87,15 @@ final class Picto extends View {
                 plein(encre()); p.setTypeface(Ui.police(getContext(), 2)); p.setTextAlign(Paint.Align.CENTER); p.setTextSize(19 + 8 * n);
                 k.drawText("Aa", 36, 24 + (19 + 8 * n) * .35f, p); break;
             case "fiche":
-                plein(pale()); bloc(8, 6, 56, 36, 6); plein(encre()); bloc(13, 11, 18, 26, 3); bloc(36, 13, 22, 4, 2); bloc(36, 21, 16, 4, 2); plein(Ui.SOLEIL); bloc(36, 30, 18, 7, 3.5f); break;
-            case "lancer": plein(Ui.SOLEIL); k.drawCircle(36, 24, 18, p); plein(Ui.FOND); triangle(35.5f, 24, 8); break;
+                plein(pale()); bloc(8, 6, 56, 36, 6); plein(encre()); bloc(13, 11, 18, 26, 3); bloc(36, 13, 22, 4, 2); bloc(36, 21, 16, 4, 2); plein(accent()); bloc(36, 30, 18, 7, 3.5f); break;
+            case "lancer": plein(accent()); k.drawCircle(36, 24, 18, p); plein(surAccent()); triangle(35.5f, 24, 8); break;
             case "film":
                 plein(pale()); bloc(8, 6, 56, 36, 6); plein(0xFFFFC857);
                 Path s = new Path();
                 for (int i = 0; i < 10; i++) { double a = -Math.PI / 2 + i * Math.PI / 5; float r = i % 2 == 0 ? 13 : 5.6f, x = 36 + (float) Math.cos(a) * r, y = 25 + (float) Math.sin(a) * r; if (i == 0) s.moveTo(x, y); else s.lineTo(x, y); }
                 s.close(); k.drawPath(s, p); break;
             case "reprise":
-                plein(pale()); bloc(8, 6, 56, 36, 6); plein(encre()); triangle(35.5f, 21, 8); plein(encre() & 0xFFFFFF | 0x59000000); bloc(13, 35, 46, 3.5f, 1.7f); plein(Ui.SOLEIL); bloc(13, 35, 28, 3.5f, 1.7f); break;
+                plein(pale()); bloc(8, 6, 56, 36, 6); plein(encre()); triangle(35.5f, 21, 8); plein(encre() & 0xFFFFFF | 0x59000000); bloc(13, 35, 46, 3.5f, 1.7f); plein(accent()); bloc(13, 35, 28, 3.5f, 1.7f); break;
             case "tableau": paysage(8, 6, 56, 36); soleil(47, 17, 4); break;
             case "paysage": paysage(10, 9, 52, 30); break;
             case "portrait": paysage(23, 4, 26, 40); break;
@@ -107,16 +111,16 @@ final class Picto extends View {
             case "hero": {
                 plein(pale()); bloc(8, 4, 56, 40, 5);
                 int f = encre();
-                if (n == 0) { p.setShader(new android.graphics.LinearGradient(8, 0, 64, 0, Ui.SOLEIL & 0xFFFFFF | 0x33000000, Ui.SOLEIL, android.graphics.Shader.TileMode.CLAMP)); bloc(8, 4, 56, 25, 5); p.setShader(null); plein(f); bloc(13, 14, 20, 4, 2); bloc(13, 21, 11, 4, 2); }
-                else if (n == 3) { k.save(); k.clipRect(8, 4, 64, 32); plein(Ui.SOLEIL); bloc(8, -8, 56, 39, 9); k.restore(); plein(Ui.FOND); bloc(13, 14, 20, 4, 2); bloc(13, 21, 11, 4, 2); }
-                else { plein(Ui.SOLEIL); bloc(12, 10, 48, 21, 7); plein(Ui.FOND); bloc(16, 18, 18, 4, 2); bloc(16, 24, 10, 3, 1.5f); }
+                if (n == 0) { p.setShader(new android.graphics.LinearGradient(8, 0, 64, 0, accent() & 0xFFFFFF | 0x33000000, accent(), android.graphics.Shader.TileMode.CLAMP)); bloc(8, 4, 56, 25, 5); p.setShader(null); plein(f); bloc(13, 14, 20, 4, 2); bloc(13, 21, 11, 4, 2); }
+                else if (n == 3) { k.save(); k.clipRect(8, 4, 64, 32); plein(accent()); bloc(8, -8, 56, 39, 9); k.restore(); plein(surAccent()); bloc(13, 14, 20, 4, 2); bloc(13, 21, 11, 4, 2); }
+                else { plein(accent()); bloc(12, 10, 48, 21, 7); plein(surAccent()); bloc(16, 18, 18, 4, 2); bloc(16, 24, 10, 3, 1.5f); }
                 plein(f); for (int i = 0; i < 5; i++) bloc(12 + i * 10, 35, 7, 5, 1.5f);
                 break;
             }
             case "accent":
-                if (n == 0) { plein(Ui.accentTheme); k.drawCircle(36, 24, 15, p); }
+                if (n == 0) { plein(Ui.accentTheme); k.drawCircle(36, 24, 15, p); if (pris) { trait(encre(), 2.6f); k.drawCircle(36, 24, 18, p); } }
                 else if (n == 1) for (int i = 0; i < 7; i++) { double a = -Math.PI / 2 + i * 2 * Math.PI / 7; plein(Ui.jour(getContext().getSharedPreferences("reglages", 0), i + 2)); k.drawCircle(36 + (float) Math.cos(a) * 14, 24 + (float) Math.sin(a) * 14, 5, p); }
-                else { paysage(6, 8, 40, 30); plein(Ui.SOLEIL); k.drawCircle(54, 31, 11, p); }
+                else { paysage(6, 8, 40, 30); plein(accent()); k.drawCircle(54, 31, 11, p); }
                 break;
             case "de": de(k, p, 36, 24, 36, encre(), pris ? Ui.CHOIX : Ui.SURFACE); break;
             default: break;

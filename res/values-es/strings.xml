@@ -11,10 +11,7 @@
     <string name="plus_tard">Más tarde</string>
     <string name="ouvrir_reglage">Abrir el ajuste</string>
     <string name="personnaliser">Personalizar</string>
-    <string name="masquer">Ocultar</string>
     <string name="montrer">Mostrar</string>
-    <string name="activer">Activar</string>
-    <string name="active">Activado</string>
     <string name="arreter">Detener</string>
     <string name="lancer">Iniciar</string>
     <string name="effacer">Borrar</string>
@@ -320,7 +317,10 @@
     <string name="amis_tous">Todos mis amigos</string>
     <string name="amis_connectes">En línea</string>
     <string name="ami_garder">Toca a un amigo para tener su foto y su estado en los accesos rápidos.</string>
-    <string name="afficher_autres">Mostrar los otros %1$d</string>
+    <plurals name="afficher_autres">
+        <item quantity="one">Mostrar %1$d más</item>
+        <item quantity="other">Mostrar los otros %1$d</item>
+    </plurals>
     <string name="reglage">Ajustes</string>
     <string name="amis_photos">Fotos apiladas en los accesos rápidos</string>
     <string name="amis_confidentialite">Discord te muestra en línea mientras se ve la pantalla de inicio, y un minuto después. La lista queda en memoria. No se escribe nada en la tablet salvo el identificador del amigo elegido.</string>
@@ -526,7 +526,6 @@
     <string name="barre_cacher">Ocultarla al bajar por las películas</string>
     <string name="barre_acces">Poner en ella los accesos rápidos</string>
     <string name="meteo">Tiempo</string>
-    <string name="ville">Ciudad: %1$s</string>
     <string name="accueil_vie_privee">Inicio y privacidad</string>
     <string name="accueil_defaut">Pantalla de inicio predeterminada</string>
     <string name="accueil_defaut_oui">Esta app es tu pantalla de inicio</string>
@@ -542,7 +541,7 @@
     <string name="encore_autoriser">Permitir la vigilancia nocturna</string>
     <string name="encore_autoriser_texte">En la lista que se abre, toca «%1$s» y actívalo. Android lo presenta como un acceso amplio. La pantalla de inicio solo lo usa para mostrar la pregunta sobre el vídeo y apagar la pantalla. No pide leer la pantalla.</string>
     <string name="services_connexions">Servicios y conexiones</string>
-    <string name="services_aide">Toca un servicio para abrirlo e iniciar sesión. Android oculta las cuentas de las demás apps: toca «Cuenta» para anotar cómo lo tienes.</string>
+    <string name="services_aide">Toca un servicio para abrirlo e iniciar sesión. Android oculta las cuentas de las demás apps: activa el interruptor para anotar que has iniciado sesión.</string>
     <string name="catalogues">Catálogos de películas</string>
     <string name="catalogues_en_cours">Actualizando</string>
     <string name="catalogues_jamais">Nunca recibidos</string>
@@ -561,7 +560,6 @@
     </plurals>
     <string name="avec_lien">%1$s, %2$d con enlace directo</string>
     <string name="connecte">Con sesión</string>
-    <string name="compte_question">¿Cuenta?</string>
     <string name="services_autres">Otros servicios para instalar</string>
     <string name="services_autres_aide">«Instalar» abre la ficha en tu tienda de apps. Una vez instalada, la app aparece sola en la pantalla de inicio.</string>
     <string name="sans_recommandations">%1$s, sin recomendaciones</string>
